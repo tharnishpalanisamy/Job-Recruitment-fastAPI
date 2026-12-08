@@ -7,6 +7,7 @@ class UserCreate(BaseModel):
     username: str = Field(min_length=3, max_length=50)
     email: EmailStr = Field(min_length=5, max_length=255)
     password: str = Field(min_length=8, max_length=50)
+    phone_number: int
 
     @field_validator("password")
     @classmethod
@@ -22,6 +23,12 @@ class UserCreate(BaseModel):
             )
         return value
 
+    @field_validator("phone_number")
+    @classmethod
+    def validate_phone_number(cls, value: int) -> str:
+        if len(str(value)) != 10:
+            raise ValueError("Phone number should be exactly 10 digits long")
+        return value 
 
 class UserLogin(BaseModel):
     email: EmailStr = Field(min_length=5, max_length=255)

@@ -55,6 +55,7 @@ class AuthService:
             username=user_data.username,
             email=user_data.email,
             password_hash=password_hash,
+            phone_number=user_data.phone_number,
         )
         existing_user = await self.user_repository.get_by_email(user.email)
 
