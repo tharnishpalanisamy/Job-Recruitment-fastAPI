@@ -10403,3 +10403,11 @@ fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.
 2026-12-10 18:03:06,103 | INFO | app.middleware.logging_middleware | Process timing 0.0032 seconds | Status code: 200
 2026-12-10 18:03:06,246 | INFO | app.middleware.logging_middleware | Incoming request GET /openapi.json
 2026-12-10 18:03:06,493 | INFO | app.middleware.logging_middleware | Process timing 0.2475 seconds | Status code: 200
+2026-12-10 18:11:05,370 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/public/stats
+2026-12-10 18:11:05,427 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/public/dog
+2026-12-10 18:11:05,428 | INFO | app.middleware.logging_middleware | Process timing 0.0577 seconds | Status code: 404
+2026-12-10 18:11:05,430 | INFO | app.middleware.logging_middleware | Process timing 0.0029 seconds | Status code: 404
+2026-12-10 18:12:36,154 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/public/stats
+2026-12-10 18:12:36,155 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/public/dog
+2026-12-10 18:12:36,156 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 404
+2026-12-10 18:12:36,157 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 404

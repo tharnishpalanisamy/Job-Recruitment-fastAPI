@@ -1,5 +1,3 @@
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from app.core import create_access_token, hash_password, verify_password
 from app.exceptions import (
     EmailAlreadyExists,
@@ -12,6 +10,7 @@ from app.repositories.protocols import (
 )
 from app.schemas import UserCreate
 from app.services.protocols import EmailServiceProtocol, RefreshTokenServiceProtocol
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class AuthService:
@@ -55,7 +54,6 @@ class AuthService:
             username=user_data.username,
             email=user_data.email,
             password_hash=password_hash,
-            phone_number=user_data.phone_number,
         )
         existing_user = await self.user_repository.get_by_email(user.email)
 
