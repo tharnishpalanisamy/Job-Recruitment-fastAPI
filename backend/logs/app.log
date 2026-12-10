@@ -10399,3 +10399,7 @@ Traceback (most recent call last):
     )
 fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.gmail.com on port 587: [Errno 11001] getaddrinfo failed, check your credentials or email service configuration
 2026-12-08 18:40:13,595 | INFO | app.middleware.logging_middleware | Process timing 0.7678 seconds | Status code: 201
+2026-12-10 18:03:06,100 | INFO | app.middleware.logging_middleware | Incoming request GET /docs
+2026-12-10 18:03:06,103 | INFO | app.middleware.logging_middleware | Process timing 0.0032 seconds | Status code: 200
+2026-12-10 18:03:06,246 | INFO | app.middleware.logging_middleware | Incoming request GET /openapi.json
+2026-12-10 18:03:06,493 | INFO | app.middleware.logging_middleware | Process timing 0.2475 seconds | Status code: 200
