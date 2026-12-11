@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import ClassVar
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,6 +27,13 @@ class Settings(BaseSettings):
     MAIL_SERVER: str = "smtp.gmail.com"
     MAIL_STARTTLS: bool = True
     MAIL_SSL_TLS: bool = False
+
+    REFRESH_COOKIE_NAME: ClassVar[str] = "refresh_token"
+    REFRESH_COOKIE_PATH: ClassVar[str] = "/api/v1/auth"
+    REFRESH_COOKIE_MAX_AGE: ClassVar[int] = 7 * 24 * 60 * 60
+
+    COOKIE_SECURE: ClassVar[bool] = False
+    COOKIE_SAMESITE: ClassVar[str] = "lax"
 
     ADMIN_EMAIL: str | None = None
     ADMIN_USERNAME: str | None = None

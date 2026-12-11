@@ -1,7 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
-
+from app.core import set_refresh_cookie
 from app.dependencies import get_auth_service
 from app.schemas import (
     LoginResponse,
@@ -11,6 +10,7 @@ from app.schemas import (
     UserResponse,
 )
 from app.services.protocols import AuthServiceProtocol
+from fastapi import APIRouter, Depends, Response, status
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -24,8 +24,15 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 async def login_user(
     login_data: UserLogin,
     service: Annotated[AuthServiceProtocol, Depends(get_auth_service)],
+    response: Response,
 ) -> LoginResponse:
-    return await service.authenticate_user(login_data)
+
+    result = await service.authenticate_user(login_data)
+    set_refresh_cookie(
+        response,
+        result["refresh_token"],
+    )
+    return result
 
 
 @router.post(

@@ -1,5 +1,6 @@
 import { BASE_URL } from "./api.js";
-
+import { setCurrentUser, setAccessToken } from "./authStore.js";
+import { restoreSession } from "./authGuard.js";
 const loginButton = document.getElementById("loginSubmit");
 const signupButton = document.getElementById("signupSubmit");
 const loginForm = document.getElementById("loginForm");
@@ -9,6 +10,14 @@ function showAuthToast(type, message) {
   if (typeof toastr !== "undefined") {
     toastr[type](message);
   }
+}
+
+//try restoring the existing session
+const hasSession = localStorage.getItem("hasSession") === "true";
+if (hasSession) {
+  restoreSession(); 
+  console.log('hi');
+  
 }
 
 //toastr
@@ -31,7 +40,7 @@ const loginPassword = document.getElementById("loginPassword");
 async function login(event) {
   event.preventDefault();
   const email = loginEmail.value.trim();
-  const password = loginPassword.value.trim();
+  const password = loginPassword.value;
 
   if (!emailRegex.test(email)) {
     showAuthToast("error", "Enter a valid email address.");
@@ -49,6 +58,7 @@ async function login(event) {
   try {
     const response = await fetch(`${BASE_URL}/auth/login`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -69,7 +79,9 @@ async function login(event) {
       showAuthToast("success", "Login successful.");
     }
     console.log(data);
-
+    setAccessToken(data.access_token);
+    setCurrentUser(data.user);
+    localStorage.setItem("hasSession", "true");
     return data;
   } catch (error) {
     showAuthToast("error", "Could not reach the server. Please try again.");
