@@ -1,8 +1,7 @@
-from sqlalchemy import delete, select
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from app.core import ApplicationStatus
 from app.models import Application, Job
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class ApplicationRepository:

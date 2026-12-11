@@ -1,7 +1,5 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, status
-
 from app.core import UserRole
 from app.dependencies import get_current_user, get_job_service, require_roles
 from app.models import User
@@ -13,6 +11,7 @@ from app.schemas import (
     JobUpdate,
 )
 from app.services.protocols import JobServiceProtocol
+from fastapi import APIRouter, Depends, Query, status
 
 router = APIRouter(prefix="/jobs", tags=["Jobs"])
 

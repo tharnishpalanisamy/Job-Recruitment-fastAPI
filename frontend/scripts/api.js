@@ -3,7 +3,7 @@ import {
   setAccessToken,
   setCurrentUser,
   clearAuthState,
-} from "./auth-state.js";
+} from "./authStore.js";
 
 export const BASE_URL = "http://127.0.0.1:8000/api/v1";
 
@@ -32,7 +32,8 @@ async function refreshAccessToken(failedToken) {
         }
 
         if (!response.ok) {
-          throw new Error("Unable to refresh access token");
+          clearAuthState();
+          return null;
         }
 
         const data = await response.json();

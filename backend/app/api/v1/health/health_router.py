@@ -1,9 +1,8 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
-
 from app.dependencies import get_health_service
 from app.services.protocols import HealthServiceProtocol
+from fastapi import APIRouter, Depends, status
 
 router = APIRouter(prefix="/health", tags=["Health"])
 

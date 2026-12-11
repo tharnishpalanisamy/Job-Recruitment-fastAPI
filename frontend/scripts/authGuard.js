@@ -4,10 +4,10 @@ import {
   setAccessToken,
   setCurrentUser,
   clearAuthState,
-} from "./auth-state.js";
+} from "./authStore.js";
 
 export async function restoreSession() {
-  if (localStorage.getItem("has_session") !== "true") {
+  if (!sessionStorage.getItem("hiretrackAccessToken")) {
     return false;
   }
 
@@ -33,10 +33,6 @@ export async function restoreSession() {
     }
 
     setAccessToken(data.access_token);
-
-    if (data.user) {
-      setCurrentUser(data.user);
-    }
 
     return true;
   } catch (error) {

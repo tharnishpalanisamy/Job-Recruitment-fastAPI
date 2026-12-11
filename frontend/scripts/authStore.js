@@ -1,9 +1,11 @@
-let accessToken = null;
+let accessToken = sessionStorage.getItem("hiretrackAccessToken");
 let currentUser = null;
 
 // Access token
 export function setAccessToken(token) {
   accessToken = token;
+  if (token) sessionStorage.setItem("hiretrackAccessToken", token);
+  else sessionStorage.removeItem("hiretrackAccessToken");
 }
 
 export function getAccessToken() {
@@ -13,6 +15,7 @@ export function getAccessToken() {
 // User information
 export function setCurrentUser(user) {
   currentUser = user;
+  if (user) sessionStorage.setItem("hiretrackUser", JSON.stringify(user));
 }
 
 export function getCurrentUser() {
@@ -24,5 +27,6 @@ export function clearAuthState() {
   accessToken = null;
   currentUser = null;
 
-  localStorage.removeItem("has_session");
+  sessionStorage.removeItem("hiretrackAccessToken");
+  sessionStorage.removeItem("hiretrackUser");
 }

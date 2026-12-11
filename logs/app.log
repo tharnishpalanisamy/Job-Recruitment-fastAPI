@@ -1,0 +1,1080 @@
+2026-12-11 18:55:33,804 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:33,943 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 18:55:33,944 | INFO | app.middleware.logging_middleware | Process timing 0.1398 seconds | Status code: 401
+2026-12-11 18:55:33,944 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-11 18:55:37,528 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:37,538 | INFO | app.middleware.logging_middleware | Process timing 0.0100 seconds | Status code: 422
+2026-12-11 18:55:37,539 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:55:38,469 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:38,478 | INFO | app.middleware.logging_middleware | Process timing 0.0090 seconds | Status code: 422
+2026-12-11 18:55:38,479 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:55:39,163 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:39,296 | INFO | app.middleware.logging_middleware | Process timing 0.1326 seconds | Status code: 200
+2026-12-11 18:55:39,296 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:55:39,299 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:55:39,400 | INFO | app.middleware.logging_middleware | Process timing 0.1013 seconds | Status code: 200
+2026-12-11 18:55:39,401 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:55:41,773 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:41,894 | INFO | app.middleware.logging_middleware | Process timing 0.1213 seconds | Status code: 200
+2026-12-11 18:55:41,895 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:55:42,002 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:42,117 | INFO | app.middleware.logging_middleware | Process timing 0.1154 seconds | Status code: 200
+2026-12-11 18:55:42,119 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:55:42,238 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:42,346 | INFO | app.middleware.logging_middleware | Process timing 0.1079 seconds | Status code: 200
+2026-12-11 18:55:42,347 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:55:42,350 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:42,448 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 18:55:42,449 | INFO | app.middleware.logging_middleware | Process timing 0.0994 seconds | Status code: 401
+2026-12-11 18:55:42,451 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-11 18:55:43,053 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:55:43,183 | INFO | app.middleware.logging_middleware | Process timing 0.1299 seconds | Status code: 200
+2026-12-11 18:55:43,184 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:55:43,188 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:55:43,196 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:55:43,197 | INFO | app.middleware.logging_middleware | Process timing 0.0091 seconds | Status code: 403
+2026-12-11 18:55:43,197 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:16,874 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:17,068 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 18:56:17,069 | INFO | app.middleware.logging_middleware | Process timing 0.1949 seconds | Status code: 401
+2026-12-11 18:56:17,070 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-11 18:56:18,522 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:18,529 | INFO | app.middleware.logging_middleware | Process timing 0.0077 seconds | Status code: 422
+2026-12-11 18:56:18,531 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:56:19,147 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:19,155 | INFO | app.middleware.logging_middleware | Process timing 0.0082 seconds | Status code: 422
+2026-12-11 18:56:19,156 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:56:20,061 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:20,069 | INFO | app.middleware.logging_middleware | Process timing 0.0072 seconds | Status code: 422
+2026-12-11 18:56:20,069 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:56:20,707 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:20,859 | INFO | app.middleware.logging_middleware | Process timing 0.1525 seconds | Status code: 200
+2026-12-11 18:56:20,861 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:56:20,866 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:56:20,927 | INFO | app.middleware.logging_middleware | Process timing 0.0607 seconds | Status code: 200
+2026-12-11 18:56:20,928 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:56:23,247 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:23,387 | INFO | app.middleware.logging_middleware | Process timing 0.1403 seconds | Status code: 200
+2026-12-11 18:56:23,388 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:56:23,502 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:23,626 | INFO | app.middleware.logging_middleware | Process timing 0.1245 seconds | Status code: 200
+2026-12-11 18:56:23,627 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:56:23,767 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:23,879 | INFO | app.middleware.logging_middleware | Process timing 0.1117 seconds | Status code: 200
+2026-12-11 18:56:23,880 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:56:24,000 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:24,131 | INFO | app.middleware.logging_middleware | Process timing 0.1313 seconds | Status code: 200
+2026-12-11 18:56:24,132 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:56:24,136 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:56:24,141 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,142 | INFO | app.middleware.logging_middleware | Process timing 0.0057 seconds | Status code: 403
+2026-12-11 18:56:24,142 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,144 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:56:24,150 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,150 | INFO | app.middleware.logging_middleware | Process timing 0.0065 seconds | Status code: 403
+2026-12-11 18:56:24,151 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,152 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:56:24,155 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,155 | INFO | app.middleware.logging_middleware | Process timing 0.0033 seconds | Status code: 403
+2026-12-11 18:56:24,156 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,157 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:56:24,161 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,161 | INFO | app.middleware.logging_middleware | Process timing 0.0042 seconds | Status code: 403
+2026-12-11 18:56:24,162 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,164 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:56:24,167 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,168 | INFO | app.middleware.logging_middleware | Process timing 0.0034 seconds | Status code: 403
+2026-12-11 18:56:24,168 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,169 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:56:24,172 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,172 | INFO | app.middleware.logging_middleware | Process timing 0.0030 seconds | Status code: 403
+2026-12-11 18:56:24,172 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,174 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:56:24,177 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,177 | INFO | app.middleware.logging_middleware | Process timing 0.0039 seconds | Status code: 403
+2026-12-11 18:56:24,178 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,179 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:56:24,184 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:24,184 | INFO | app.middleware.logging_middleware | Process timing 0.0049 seconds | Status code: 403
+2026-12-11 18:56:24,185 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:56:24,839 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:56:25,027 | INFO | app.middleware.logging_middleware | Process timing 0.1877 seconds | Status code: 200
+2026-12-11 18:56:25,028 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:56:25,033 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:56:25,039 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:56:25,040 | INFO | app.middleware.logging_middleware | Process timing 0.0070 seconds | Status code: 403
+2026-12-11 18:56:25,040 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:31,183 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:31,494 | INFO | app.middleware.logging_middleware | Process timing 0.3115 seconds | Status code: 200
+2026-12-11 18:57:31,498 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:31,501 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 18:57:37,035 | INFO | app.middleware.logging_middleware | Process timing 5.5340 seconds | Status code: 201
+2026-12-11 18:57:37,054 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 18:57:37,089 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:37,572 | INFO | app.middleware.logging_middleware | Process timing 0.4822 seconds | Status code: 200
+2026-12-11 18:57:37,584 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:37,597 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:57:37,865 | INFO | app.middleware.logging_middleware | Process timing 0.2681 seconds | Status code: 200
+2026-12-11 18:57:37,866 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 18:57:37,868 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:57:37,880 | INFO | app.middleware.logging_middleware | Process timing 0.0124 seconds | Status code: 200
+2026-12-11 18:57:37,881 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 18:57:38,794 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:38,802 | INFO | app.middleware.logging_middleware | Process timing 0.0080 seconds | Status code: 422
+2026-12-11 18:57:38,803 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:57:39,612 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:39,616 | INFO | app.middleware.logging_middleware | Process timing 0.0045 seconds | Status code: 422
+2026-12-11 18:57:39,617 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:57:40,215 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:40,220 | INFO | app.middleware.logging_middleware | Process timing 0.0053 seconds | Status code: 422
+2026-12-11 18:57:40,221 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:57:40,569 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:40,657 | INFO | app.middleware.logging_middleware | Process timing 0.0880 seconds | Status code: 200
+2026-12-11 18:57:40,658 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:40,660 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:57:40,693 | INFO | app.middleware.logging_middleware | Process timing 0.0323 seconds | Status code: 200
+2026-12-11 18:57:40,694 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:57:41,226 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:41,230 | INFO | app.middleware.logging_middleware | Process timing 0.0039 seconds | Status code: 422
+2026-12-11 18:57:41,230 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:57:41,610 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:41,686 | INFO | app.middleware.logging_middleware | Process timing 0.0765 seconds | Status code: 200
+2026-12-11 18:57:41,687 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:41,753 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:41,823 | INFO | app.middleware.logging_middleware | Process timing 0.0702 seconds | Status code: 200
+2026-12-11 18:57:41,824 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:41,891 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:41,962 | INFO | app.middleware.logging_middleware | Process timing 0.0710 seconds | Status code: 200
+2026-12-11 18:57:41,963 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:42,032 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:42,102 | INFO | app.middleware.logging_middleware | Process timing 0.0702 seconds | Status code: 200
+2026-12-11 18:57:42,103 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:42,104 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:57:42,108 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,108 | INFO | app.middleware.logging_middleware | Process timing 0.0039 seconds | Status code: 403
+2026-12-11 18:57:42,109 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,111 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:57:42,113 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,113 | INFO | app.middleware.logging_middleware | Process timing 0.0028 seconds | Status code: 403
+2026-12-11 18:57:42,114 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,115 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:57:42,117 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,117 | INFO | app.middleware.logging_middleware | Process timing 0.0027 seconds | Status code: 403
+2026-12-11 18:57:42,118 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,118 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:57:42,121 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,121 | INFO | app.middleware.logging_middleware | Process timing 0.0023 seconds | Status code: 403
+2026-12-11 18:57:42,121 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,122 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:57:42,124 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,124 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 403
+2026-12-11 18:57:42,124 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,126 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:57:42,129 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,129 | INFO | app.middleware.logging_middleware | Process timing 0.0031 seconds | Status code: 403
+2026-12-11 18:57:42,129 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,130 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:57:42,132 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,132 | INFO | app.middleware.logging_middleware | Process timing 0.0023 seconds | Status code: 403
+2026-12-11 18:57:42,133 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,134 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:57:42,136 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,137 | INFO | app.middleware.logging_middleware | Process timing 0.0029 seconds | Status code: 403
+2026-12-11 18:57:42,137 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:57:42,514 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:57:42,603 | INFO | app.middleware.logging_middleware | Process timing 0.0889 seconds | Status code: 200
+2026-12-11 18:57:42,604 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:57:42,606 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:57:42,610 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:57:42,610 | INFO | app.middleware.logging_middleware | Process timing 0.0045 seconds | Status code: 403
+2026-12-11 18:57:42,610 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:14,599 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:14,697 | INFO | app.middleware.logging_middleware | Process timing 0.0980 seconds | Status code: 200
+2026-12-11 18:58:14,698 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:14,699 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 18:58:18,169 | INFO | app.middleware.logging_middleware | Process timing 3.4700 seconds | Status code: 201
+2026-12-11 18:58:18,170 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 18:58:18,185 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:18,262 | INFO | app.middleware.logging_middleware | Process timing 0.0771 seconds | Status code: 200
+2026-12-11 18:58:18,262 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:18,278 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:58:18,297 | INFO | app.middleware.logging_middleware | Process timing 0.0188 seconds | Status code: 200
+2026-12-11 18:58:18,298 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:18,298 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:58:18,303 | INFO | app.middleware.logging_middleware | Process timing 0.0044 seconds | Status code: 200
+2026-12-11 18:58:18,303 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:18,873 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:18,957 | INFO | app.middleware.logging_middleware | Process timing 0.0837 seconds | Status code: 200
+2026-12-11 18:58:18,958 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:18,959 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:58:18,966 | INFO | app.middleware.logging_middleware | Process timing 0.0072 seconds | Status code: 200
+2026-12-11 18:58:18,967 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:19,304 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:19,395 | INFO | app.middleware.logging_middleware | Process timing 0.0917 seconds | Status code: 200
+2026-12-11 18:58:19,396 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:19,397 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:58:19,441 | INFO | app.middleware.logging_middleware | Process timing 0.0444 seconds | Status code: 200
+2026-12-11 18:58:19,442 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:19,962 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:20,045 | INFO | app.middleware.logging_middleware | Process timing 0.0830 seconds | Status code: 200
+2026-12-11 18:58:20,046 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:20,047 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:58:20,059 | INFO | app.middleware.logging_middleware | Process timing 0.0121 seconds | Status code: 200
+2026-12-11 18:58:20,059 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:20,648 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:20,746 | INFO | app.middleware.logging_middleware | Process timing 0.0978 seconds | Status code: 200
+2026-12-11 18:58:20,746 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:20,748 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:58:20,782 | INFO | app.middleware.logging_middleware | Process timing 0.0338 seconds | Status code: 200
+2026-12-11 18:58:20,783 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:21,335 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:21,418 | INFO | app.middleware.logging_middleware | Process timing 0.0826 seconds | Status code: 200
+2026-12-11 18:58:21,419 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:21,420 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:58:21,436 | INFO | app.middleware.logging_middleware | Process timing 0.0160 seconds | Status code: 200
+2026-12-11 18:58:21,436 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 200 OK"
+2026-12-11 18:58:21,806 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:21,901 | INFO | app.middleware.logging_middleware | Process timing 0.0956 seconds | Status code: 200
+2026-12-11 18:58:21,902 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:21,985 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:22,070 | INFO | app.middleware.logging_middleware | Process timing 0.0847 seconds | Status code: 200
+2026-12-11 18:58:22,070 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:22,140 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:22,214 | INFO | app.middleware.logging_middleware | Process timing 0.0736 seconds | Status code: 200
+2026-12-11 18:58:22,214 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:22,282 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:22,349 | INFO | app.middleware.logging_middleware | Process timing 0.0679 seconds | Status code: 200
+2026-12-11 18:58:22,350 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:22,352 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:58:22,355 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,374 | INFO | app.middleware.logging_middleware | Process timing 0.0221 seconds | Status code: 403
+2026-12-11 18:58:22,374 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,375 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:58:22,378 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,378 | INFO | app.middleware.logging_middleware | Process timing 0.0027 seconds | Status code: 403
+2026-12-11 18:58:22,378 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,379 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:58:22,381 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,381 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 403
+2026-12-11 18:58:22,382 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,383 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:58:22,385 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,385 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 403
+2026-12-11 18:58:22,385 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,386 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:58:22,388 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,389 | INFO | app.middleware.logging_middleware | Process timing 0.0026 seconds | Status code: 403
+2026-12-11 18:58:22,389 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,390 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:58:22,392 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,392 | INFO | app.middleware.logging_middleware | Process timing 0.0024 seconds | Status code: 403
+2026-12-11 18:58:22,393 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,393 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:58:22,395 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,396 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 403
+2026-12-11 18:58:22,396 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,397 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:58:22,399 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,399 | INFO | app.middleware.logging_middleware | Process timing 0.0021 seconds | Status code: 403
+2026-12-11 18:58:22,399 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:22,787 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:22,873 | INFO | app.middleware.logging_middleware | Process timing 0.0861 seconds | Status code: 200
+2026-12-11 18:58:22,874 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:22,877 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:58:22,880 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:58:22,880 | INFO | app.middleware.logging_middleware | Process timing 0.0036 seconds | Status code: 403
+2026-12-11 18:58:22,881 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:58:52,821 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:58:52,927 | INFO | app.middleware.logging_middleware | Process timing 0.1062 seconds | Status code: 200
+2026-12-11 18:58:52,928 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:58:52,929 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 18:59:14,014 | ERROR | app.services.implementations.email_service | Failed to send email 'Your Job Seeker Profile Has Been Successfully Created – Job Portal' to job_seeker@test.com
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 532, in _create_connection
+    transport, _ = await asyncio.wait_for(connect_coro, timeout=timeout)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1168, in create_connection
+    raise exceptions[0]
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 728, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 121] The semaphore timeout period has expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 47, in _configure_connection
+    await self.session.connect()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 470, in connect
+    response = await self._create_connection(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=self.timeout if timeout is Default.token else timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 538, in _create_connection
+    raise SMTPConnectError(
+        f"Error connecting to {hostname} on port {port}: {exc}"
+    ) from exc
+aiosmtplib.errors.SMTPConnectError: Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\services\implementations\email_service.py", line 41, in _send_template
+    await self.email_client.send_email(
+    ...<4 lines>...
+    )
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\client\email_client.py", line 36, in send_email
+    await self.mailer.send_message(message)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 128, in send_message
+    await self.__send_prepared_messages(prepared_messages)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 233, in __send_prepared_messages
+    async with Connection(self.config) as session:
+               ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 23, in __aenter__
+    await self._configure_connection()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 56, in _configure_connection
+    raise ConnectionErrors(
+        f"Exception raised {error}, check your credentials or email service configuration"
+    )
+fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired, check your credentials or email service configuration
+2026-12-11 18:59:14,043 | INFO | app.middleware.logging_middleware | Process timing 21.1136 seconds | Status code: 201
+2026-12-11 18:59:14,044 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:14,106 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:14,183 | INFO | app.middleware.logging_middleware | Process timing 0.0777 seconds | Status code: 200
+2026-12-11 18:59:14,184 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:14,185 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:59:14,203 | INFO | app.middleware.logging_middleware | Process timing 0.0178 seconds | Status code: 200
+2026-12-11 18:59:14,203 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:14,204 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:59:14,209 | INFO | app.middleware.logging_middleware | Process timing 0.0045 seconds | Status code: 200
+2026-12-11 18:59:14,209 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:14,753 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:14,836 | INFO | app.middleware.logging_middleware | Process timing 0.0825 seconds | Status code: 200
+2026-12-11 18:59:14,837 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:14,838 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:59:14,846 | INFO | app.middleware.logging_middleware | Process timing 0.0077 seconds | Status code: 200
+2026-12-11 18:59:14,847 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:15,203 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:15,302 | INFO | app.middleware.logging_middleware | Process timing 0.0990 seconds | Status code: 200
+2026-12-11 18:59:15,303 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:15,304 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:59:15,339 | INFO | app.middleware.logging_middleware | Process timing 0.0353 seconds | Status code: 200
+2026-12-11 18:59:15,340 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:15,846 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:15,931 | INFO | app.middleware.logging_middleware | Process timing 0.0849 seconds | Status code: 200
+2026-12-11 18:59:15,931 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:15,932 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:59:15,952 | INFO | app.middleware.logging_middleware | Process timing 0.0197 seconds | Status code: 200
+2026-12-11 18:59:15,952 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:15,973 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:16,052 | INFO | app.middleware.logging_middleware | Process timing 0.0795 seconds | Status code: 200
+2026-12-11 18:59:16,053 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:16,054 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:59:16,061 | INFO | app.middleware.logging_middleware | Process timing 0.0062 seconds | Status code: 200
+2026-12-11 18:59:16,061 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:16,396 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:16,494 | INFO | app.middleware.logging_middleware | Process timing 0.0986 seconds | Status code: 200
+2026-12-11 18:59:16,495 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:16,496 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:59:16,540 | INFO | app.middleware.logging_middleware | Process timing 0.0440 seconds | Status code: 200
+2026-12-11 18:59:16,541 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:17,040 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:17,169 | INFO | app.middleware.logging_middleware | Process timing 0.1287 seconds | Status code: 200
+2026-12-11 18:59:17,170 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:17,171 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:59:17,192 | INFO | app.middleware.logging_middleware | Process timing 0.0210 seconds | Status code: 200
+2026-12-11 18:59:17,193 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:17,209 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:17,285 | INFO | app.middleware.logging_middleware | Process timing 0.0763 seconds | Status code: 200
+2026-12-11 18:59:17,286 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:17,287 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:59:17,293 | INFO | app.middleware.logging_middleware | Process timing 0.0061 seconds | Status code: 200
+2026-12-11 18:59:17,294 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 200 OK"
+2026-12-11 18:59:17,795 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:17,896 | INFO | app.middleware.logging_middleware | Process timing 0.1009 seconds | Status code: 200
+2026-12-11 18:59:17,896 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:17,968 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:18,051 | INFO | app.middleware.logging_middleware | Process timing 0.0826 seconds | Status code: 200
+2026-12-11 18:59:18,051 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:18,125 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:18,198 | INFO | app.middleware.logging_middleware | Process timing 0.0732 seconds | Status code: 200
+2026-12-11 18:59:18,198 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:18,269 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:18,344 | INFO | app.middleware.logging_middleware | Process timing 0.0750 seconds | Status code: 200
+2026-12-11 18:59:18,345 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:18,346 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:59:18,349 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,350 | INFO | app.middleware.logging_middleware | Process timing 0.0035 seconds | Status code: 403
+2026-12-11 18:59:18,350 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,351 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:59:18,353 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,354 | INFO | app.middleware.logging_middleware | Process timing 0.0028 seconds | Status code: 403
+2026-12-11 18:59:18,354 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,355 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:59:18,358 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,358 | INFO | app.middleware.logging_middleware | Process timing 0.0029 seconds | Status code: 403
+2026-12-11 18:59:18,359 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,359 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 18:59:18,362 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,362 | INFO | app.middleware.logging_middleware | Process timing 0.0024 seconds | Status code: 403
+2026-12-11 18:59:18,362 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,363 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:59:18,365 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,365 | INFO | app.middleware.logging_middleware | Process timing 0.0023 seconds | Status code: 403
+2026-12-11 18:59:18,366 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,367 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:59:18,369 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,369 | INFO | app.middleware.logging_middleware | Process timing 0.0024 seconds | Status code: 403
+2026-12-11 18:59:18,370 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,371 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 18:59:18,373 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,374 | INFO | app.middleware.logging_middleware | Process timing 0.0026 seconds | Status code: 403
+2026-12-11 18:59:18,374 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,375 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 18:59:18,377 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,377 | INFO | app.middleware.logging_middleware | Process timing 0.0024 seconds | Status code: 403
+2026-12-11 18:59:18,378 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:18,731 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:18,824 | INFO | app.middleware.logging_middleware | Process timing 0.0930 seconds | Status code: 200
+2026-12-11 18:59:18,825 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:18,826 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 18:59:18,830 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:18,830 | INFO | app.middleware.logging_middleware | Process timing 0.0038 seconds | Status code: 403
+2026-12-11 18:59:18,831 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:19,166 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:19,267 | INFO | app.middleware.logging_middleware | Process timing 0.1011 seconds | Status code: 200
+2026-12-11 18:59:19,267 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:19,269 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:19,304 | INFO | app.middleware.logging_middleware | Process timing 0.0344 seconds | Status code: 201
+2026-12-11 18:59:19,304 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:19,650 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:19,745 | INFO | app.middleware.logging_middleware | Process timing 0.0953 seconds | Status code: 200
+2026-12-11 18:59:19,746 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:19,748 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:19,776 | INFO | app.middleware.logging_middleware | Process timing 0.0278 seconds | Status code: 201
+2026-12-11 18:59:19,776 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:20,095 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:20,186 | INFO | app.middleware.logging_middleware | Process timing 0.0903 seconds | Status code: 200
+2026-12-11 18:59:20,187 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:20,189 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:20,193 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:20,193 | INFO | app.middleware.logging_middleware | Process timing 0.0042 seconds | Status code: 403
+2026-12-11 18:59:20,194 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:20,530 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:20,623 | INFO | app.middleware.logging_middleware | Process timing 0.0923 seconds | Status code: 200
+2026-12-11 18:59:20,623 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:20,625 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:20,629 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 18:59:20,630 | INFO | app.middleware.logging_middleware | Process timing 0.0046 seconds | Status code: 403
+2026-12-11 18:59:20,630 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:20,952 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:21,049 | INFO | app.middleware.logging_middleware | Process timing 0.0974 seconds | Status code: 200
+2026-12-11 18:59:21,050 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:21,052 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:21,058 | INFO | app.middleware.logging_middleware | Process timing 0.0064 seconds | Status code: 422
+2026-12-11 18:59:21,059 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 422 Unprocessable Entity"
+2026-12-11 18:59:21,365 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:21,461 | INFO | app.middleware.logging_middleware | Process timing 0.0961 seconds | Status code: 200
+2026-12-11 18:59:21,462 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:21,536 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:21,617 | INFO | app.middleware.logging_middleware | Process timing 0.0801 seconds | Status code: 200
+2026-12-11 18:59:21,617 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:21,620 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:21,638 | INFO | app.middleware.logging_middleware | Process timing 0.0180 seconds | Status code: 201
+2026-12-11 18:59:21,638 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:21,639 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/jobs/
+2026-12-11 18:59:21,648 | INFO | app.middleware.logging_middleware | Process timing 0.0088 seconds | Status code: 200
+2026-12-11 18:59:21,648 | INFO | httpx | HTTP Request: GET http://test/api/v1/jobs/ "HTTP/1.1 200 OK"
+2026-12-11 18:59:21,990 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:22,085 | INFO | app.middleware.logging_middleware | Process timing 0.0949 seconds | Status code: 200
+2026-12-11 18:59:22,085 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:22,159 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:22,234 | INFO | app.middleware.logging_middleware | Process timing 0.0751 seconds | Status code: 200
+2026-12-11 18:59:22,235 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:22,237 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:22,257 | INFO | app.middleware.logging_middleware | Process timing 0.0198 seconds | Status code: 201
+2026-12-11 18:59:22,258 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:22,259 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/jobs/17
+2026-12-11 18:59:22,266 | INFO | app.middleware.logging_middleware | Process timing 0.0077 seconds | Status code: 200
+2026-12-11 18:59:22,267 | INFO | httpx | HTTP Request: GET http://test/api/v1/jobs/17 "HTTP/1.1 200 OK"
+2026-12-11 18:59:22,667 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:22,763 | INFO | app.middleware.logging_middleware | Process timing 0.0960 seconds | Status code: 200
+2026-12-11 18:59:22,763 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:22,765 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:22,796 | INFO | app.middleware.logging_middleware | Process timing 0.0311 seconds | Status code: 201
+2026-12-11 18:59:22,797 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:22,798 | INFO | app.middleware.logging_middleware | Incoming request PATCH /api/v1/jobs/18
+2026-12-11 18:59:22,809 | INFO | app.middleware.logging_middleware | Process timing 0.0111 seconds | Status code: 200
+2026-12-11 18:59:22,810 | INFO | httpx | HTTP Request: PATCH http://test/api/v1/jobs/18 "HTTP/1.1 200 OK"
+2026-12-11 18:59:23,136 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:23,233 | INFO | app.middleware.logging_middleware | Process timing 0.0974 seconds | Status code: 200
+2026-12-11 18:59:23,234 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:23,307 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:23,382 | INFO | app.middleware.logging_middleware | Process timing 0.0751 seconds | Status code: 200
+2026-12-11 18:59:23,382 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:23,384 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:23,404 | INFO | app.middleware.logging_middleware | Process timing 0.0201 seconds | Status code: 201
+2026-12-11 18:59:23,405 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:23,406 | INFO | app.middleware.logging_middleware | Incoming request PATCH /api/v1/jobs/19
+2026-12-11 18:59:23,411 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to edit this resouce
+2026-12-11 18:59:23,411 | INFO | app.middleware.logging_middleware | Process timing 0.0054 seconds | Status code: 403
+2026-12-11 18:59:23,412 | INFO | httpx | HTTP Request: PATCH http://test/api/v1/jobs/19 "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:23,703 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:23,799 | INFO | app.middleware.logging_middleware | Process timing 0.0955 seconds | Status code: 200
+2026-12-11 18:59:23,799 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:23,801 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:23,828 | INFO | app.middleware.logging_middleware | Process timing 0.0267 seconds | Status code: 201
+2026-12-11 18:59:23,828 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:23,829 | INFO | app.middleware.logging_middleware | Incoming request DELETE /api/v1/jobs/20
+2026-12-11 18:59:23,849 | INFO | app.middleware.logging_middleware | Process timing 0.0193 seconds | Status code: 204
+2026-12-11 18:59:23,849 | INFO | httpx | HTTP Request: DELETE http://test/api/v1/jobs/20 "HTTP/1.1 204 No Content"
+2026-12-11 18:59:23,850 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/jobs/20
+2026-12-11 18:59:23,855 | ERROR | app.exception_handlers.handler | Exception handled: Job posting with id 20 not found!
+2026-12-11 18:59:23,856 | INFO | app.middleware.logging_middleware | Process timing 0.0060 seconds | Status code: 404
+2026-12-11 18:59:23,857 | INFO | httpx | HTTP Request: GET http://test/api/v1/jobs/20 "HTTP/1.1 404 Not Found"
+2026-12-11 18:59:24,193 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:24,286 | INFO | app.middleware.logging_middleware | Process timing 0.0932 seconds | Status code: 200
+2026-12-11 18:59:24,287 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:24,360 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:24,438 | INFO | app.middleware.logging_middleware | Process timing 0.0774 seconds | Status code: 200
+2026-12-11 18:59:24,438 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:24,440 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:24,458 | INFO | app.middleware.logging_middleware | Process timing 0.0181 seconds | Status code: 201
+2026-12-11 18:59:24,459 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:24,460 | INFO | app.middleware.logging_middleware | Incoming request DELETE /api/v1/jobs/21
+2026-12-11 18:59:24,464 | ERROR | app.exception_handlers.handler | Exception handled: You are not authorized to delete this job posting
+2026-12-11 18:59:24,464 | INFO | app.middleware.logging_middleware | Process timing 0.0047 seconds | Status code: 403
+2026-12-11 18:59:24,465 | INFO | httpx | HTTP Request: DELETE http://test/api/v1/jobs/21 "HTTP/1.1 403 Forbidden"
+2026-12-11 18:59:24,802 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:24,890 | INFO | app.middleware.logging_middleware | Process timing 0.0883 seconds | Status code: 200
+2026-12-11 18:59:24,891 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:24,960 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:25,036 | INFO | app.middleware.logging_middleware | Process timing 0.0752 seconds | Status code: 200
+2026-12-11 18:59:25,036 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:25,039 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:25,056 | INFO | app.middleware.logging_middleware | Process timing 0.0167 seconds | Status code: 201
+2026-12-11 18:59:25,056 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:25,057 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 18:59:25,074 | INFO | app.middleware.logging_middleware | Process timing 0.0165 seconds | Status code: 201
+2026-12-11 18:59:25,074 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:25,075 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/application/apply
+2026-12-11 18:59:25,134 | INFO | app.middleware.logging_middleware | Process timing 0.0593 seconds | Status code: 201
+2026-12-11 18:59:25,135 | INFO | httpx | HTTP Request: POST http://test/api/v1/application/apply "HTTP/1.1 201 Created"
+2026-12-11 18:59:25,502 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:25,604 | INFO | app.middleware.logging_middleware | Process timing 0.1025 seconds | Status code: 200
+2026-12-11 18:59:25,605 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:25,687 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:25,790 | INFO | app.middleware.logging_middleware | Process timing 0.1028 seconds | Status code: 200
+2026-12-11 18:59:25,791 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:25,794 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:25,821 | INFO | app.middleware.logging_middleware | Process timing 0.0270 seconds | Status code: 201
+2026-12-11 18:59:25,822 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:25,823 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 18:59:29,324 | INFO | app.middleware.logging_middleware | Process timing 3.5006 seconds | Status code: 201
+2026-12-11 18:59:29,324 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:29,325 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/application/apply
+2026-12-11 18:59:53,960 | ERROR | app.services.implementations.email_service | Failed to send email 'New Job Application Received' to admin@test.com
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 532, in _create_connection
+    transport, _ = await asyncio.wait_for(connect_coro, timeout=timeout)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1168, in create_connection
+    raise exceptions[0]
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 728, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 121] The semaphore timeout period has expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 47, in _configure_connection
+    await self.session.connect()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 470, in connect
+    response = await self._create_connection(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=self.timeout if timeout is Default.token else timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 538, in _create_connection
+    raise SMTPConnectError(
+        f"Error connecting to {hostname} on port {port}: {exc}"
+    ) from exc
+aiosmtplib.errors.SMTPConnectError: Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\services\implementations\email_service.py", line 41, in _send_template
+    await self.email_client.send_email(
+    ...<4 lines>...
+    )
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\client\email_client.py", line 36, in send_email
+    await self.mailer.send_message(message)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 128, in send_message
+    await self.__send_prepared_messages(prepared_messages)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 233, in __send_prepared_messages
+    async with Connection(self.config) as session:
+               ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 23, in __aenter__
+    await self._configure_connection()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 56, in _configure_connection
+    raise ConnectionErrors(
+        f"Exception raised {error}, check your credentials or email service configuration"
+    )
+fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired, check your credentials or email service configuration
+2026-12-11 18:59:53,964 | INFO | app.middleware.logging_middleware | Process timing 24.6388 seconds | Status code: 201
+2026-12-11 18:59:53,965 | INFO | httpx | HTTP Request: POST http://test/api/v1/application/apply "HTTP/1.1 201 Created"
+2026-12-11 18:59:53,966 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/application/me
+2026-12-11 18:59:53,973 | INFO | app.middleware.logging_middleware | Process timing 0.0076 seconds | Status code: 200
+2026-12-11 18:59:53,974 | INFO | httpx | HTTP Request: GET http://test/api/v1/application/me "HTTP/1.1 200 OK"
+2026-12-11 18:59:54,267 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:54,360 | INFO | app.middleware.logging_middleware | Process timing 0.0932 seconds | Status code: 200
+2026-12-11 18:59:54,361 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:54,431 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 18:59:54,507 | INFO | app.middleware.logging_middleware | Process timing 0.0759 seconds | Status code: 200
+2026-12-11 18:59:54,507 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 18:59:54,511 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 18:59:54,529 | INFO | app.middleware.logging_middleware | Process timing 0.0181 seconds | Status code: 201
+2026-12-11 18:59:54,529 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:54,530 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 18:59:58,015 | INFO | app.middleware.logging_middleware | Process timing 3.4851 seconds | Status code: 201
+2026-12-11 18:59:58,016 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 18:59:58,018 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/application/apply
+2026-12-11 19:00:19,091 | ERROR | app.services.implementations.email_service | Failed to send email 'Application Submitted Successfully' to job_seeker@test.com
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 532, in _create_connection
+    transport, _ = await asyncio.wait_for(connect_coro, timeout=timeout)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1168, in create_connection
+    raise exceptions[0]
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 728, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 121] The semaphore timeout period has expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 47, in _configure_connection
+    await self.session.connect()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 470, in connect
+    response = await self._create_connection(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=self.timeout if timeout is Default.token else timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 538, in _create_connection
+    raise SMTPConnectError(
+        f"Error connecting to {hostname} on port {port}: {exc}"
+    ) from exc
+aiosmtplib.errors.SMTPConnectError: Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\services\implementations\email_service.py", line 41, in _send_template
+    await self.email_client.send_email(
+    ...<4 lines>...
+    )
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\client\email_client.py", line 36, in send_email
+    await self.mailer.send_message(message)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 128, in send_message
+    await self.__send_prepared_messages(prepared_messages)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 233, in __send_prepared_messages
+    async with Connection(self.config) as session:
+               ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 23, in __aenter__
+    await self._configure_connection()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 56, in _configure_connection
+    raise ConnectionErrors(
+        f"Exception raised {error}, check your credentials or email service configuration"
+    )
+fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired, check your credentials or email service configuration
+2026-12-11 19:00:22,858 | INFO | app.middleware.logging_middleware | Process timing 24.8402 seconds | Status code: 201
+2026-12-11 19:00:22,859 | INFO | httpx | HTTP Request: POST http://test/api/v1/application/apply "HTTP/1.1 201 Created"
+2026-12-11 19:00:22,860 | INFO | app.middleware.logging_middleware | Incoming request DELETE /api/v1/application/14
+2026-12-11 19:00:22,871 | INFO | app.middleware.logging_middleware | Process timing 0.0111 seconds | Status code: 204
+2026-12-11 19:00:22,872 | INFO | httpx | HTTP Request: DELETE http://test/api/v1/application/14 "HTTP/1.1 204 No Content"
+2026-12-11 19:00:23,228 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:00:23,327 | INFO | app.middleware.logging_middleware | Process timing 0.0991 seconds | Status code: 200
+2026-12-11 19:00:23,328 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:00:23,399 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:00:23,476 | INFO | app.middleware.logging_middleware | Process timing 0.0773 seconds | Status code: 200
+2026-12-11 19:00:23,477 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:00:23,479 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 19:00:23,495 | INFO | app.middleware.logging_middleware | Process timing 0.0165 seconds | Status code: 201
+2026-12-11 19:00:23,496 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 19:00:23,497 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 19:00:27,139 | INFO | app.middleware.logging_middleware | Process timing 3.6424 seconds | Status code: 201
+2026-12-11 19:00:27,140 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 19:00:27,141 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/application/apply
+2026-12-11 19:00:34,551 | INFO | app.middleware.logging_middleware | Process timing 7.4101 seconds | Status code: 201
+2026-12-11 19:00:34,553 | INFO | httpx | HTTP Request: POST http://test/api/v1/application/apply "HTTP/1.1 201 Created"
+2026-12-11 19:00:34,554 | INFO | app.middleware.logging_middleware | Incoming request PATCH /api/v1/application/15/update_resume
+2026-12-11 19:00:34,570 | INFO | app.middleware.logging_middleware | Process timing 0.0162 seconds | Status code: 200
+2026-12-11 19:00:34,571 | INFO | httpx | HTTP Request: PATCH http://test/api/v1/application/15/update_resume "HTTP/1.1 200 OK"
+2026-12-11 19:00:34,938 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:00:35,029 | INFO | app.middleware.logging_middleware | Process timing 0.0904 seconds | Status code: 200
+2026-12-11 19:00:35,029 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:00:35,101 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:00:35,179 | INFO | app.middleware.logging_middleware | Process timing 0.0774 seconds | Status code: 200
+2026-12-11 19:00:35,179 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:00:35,181 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 19:00:35,198 | INFO | app.middleware.logging_middleware | Process timing 0.0171 seconds | Status code: 201
+2026-12-11 19:00:35,199 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 19:00:35,200 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 19:00:38,602 | INFO | app.middleware.logging_middleware | Process timing 3.4025 seconds | Status code: 201
+2026-12-11 19:00:38,604 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 19:00:38,605 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/application/apply
+2026-12-11 19:00:45,582 | INFO | app.middleware.logging_middleware | Process timing 6.9773 seconds | Status code: 201
+2026-12-11 19:00:45,583 | INFO | httpx | HTTP Request: POST http://test/api/v1/application/apply "HTTP/1.1 201 Created"
+2026-12-11 19:00:45,584 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/application/
+2026-12-11 19:00:45,599 | INFO | app.middleware.logging_middleware | Process timing 0.0144 seconds | Status code: 200
+2026-12-11 19:00:45,599 | INFO | httpx | HTTP Request: GET http://test/api/v1/application/ "HTTP/1.1 200 OK"
+2026-12-11 19:00:45,600 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/application/
+2026-12-11 19:00:45,607 | INFO | app.middleware.logging_middleware | Process timing 0.0073 seconds | Status code: 200
+2026-12-11 19:00:45,608 | INFO | httpx | HTTP Request: GET http://test/api/v1/application/?job_id=26&limit=1&offset=0 "HTTP/1.1 200 OK"
+2026-12-11 19:00:45,934 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:00:46,033 | INFO | app.middleware.logging_middleware | Process timing 0.0985 seconds | Status code: 200
+2026-12-11 19:00:46,033 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:00:46,107 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:00:46,186 | INFO | app.middleware.logging_middleware | Process timing 0.0789 seconds | Status code: 200
+2026-12-11 19:00:46,186 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:00:46,188 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/jobs/create
+2026-12-11 19:00:46,211 | INFO | app.middleware.logging_middleware | Process timing 0.0223 seconds | Status code: 201
+2026-12-11 19:00:46,211 | INFO | httpx | HTTP Request: POST http://test/api/v1/jobs/create "HTTP/1.1 201 Created"
+2026-12-11 19:00:46,212 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 19:00:49,683 | INFO | app.middleware.logging_middleware | Process timing 3.4704 seconds | Status code: 201
+2026-12-11 19:00:49,684 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 19:00:49,684 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/application/apply
+2026-12-11 19:01:14,445 | ERROR | app.services.implementations.email_service | Failed to send email 'New Job Application Received' to recuiter@test.com
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 532, in _create_connection
+    transport, _ = await asyncio.wait_for(connect_coro, timeout=timeout)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1168, in create_connection
+    raise exceptions[0]
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 728, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Python314\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 121] The semaphore timeout period has expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 47, in _configure_connection
+    await self.session.connect()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 470, in connect
+    response = await self._create_connection(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=self.timeout if timeout is Default.token else timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 538, in _create_connection
+    raise SMTPConnectError(
+        f"Error connecting to {hostname} on port {port}: {exc}"
+    ) from exc
+aiosmtplib.errors.SMTPConnectError: Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\services\implementations\email_service.py", line 41, in _send_template
+    await self.email_client.send_email(
+    ...<4 lines>...
+    )
+  File "D:\Tharnish P\Level 2\Level 2 Assasment\Job Recruitment Project\backend\app\client\email_client.py", line 36, in send_email
+    await self.mailer.send_message(message)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 128, in send_message
+    await self.__send_prepared_messages(prepared_messages)
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\fastmail.py", line 233, in __send_prepared_messages
+    async with Connection(self.config) as session:
+               ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 23, in __aenter__
+    await self._configure_connection()
+  File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\fastapi_mail\connection.py", line 56, in _configure_connection
+    raise ConnectionErrors(
+        f"Exception raised {error}, check your credentials or email service configuration"
+    )
+fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.gmail.com on port 587: [WinError 121] The semaphore timeout period has expired, check your credentials or email service configuration
+2026-12-11 19:01:14,450 | INFO | app.middleware.logging_middleware | Process timing 24.7654 seconds | Status code: 201
+2026-12-11 19:01:14,450 | INFO | httpx | HTTP Request: POST http://test/api/v1/application/apply "HTTP/1.1 201 Created"
+2026-12-11 19:01:14,451 | INFO | app.middleware.logging_middleware | Incoming request PATCH /api/v1/application/17/status
+2026-12-11 19:01:17,974 | INFO | app.middleware.logging_middleware | Process timing 3.5227 seconds | Status code: 200
+2026-12-11 19:01:17,975 | INFO | httpx | HTTP Request: PATCH http://test/api/v1/application/17/status?status=UNDER_REVIEW "HTTP/1.1 200 OK"
+2026-12-11 19:01:38,972 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:39,071 | INFO | app.middleware.logging_middleware | Process timing 0.0989 seconds | Status code: 200
+2026-12-11 19:01:39,072 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:39,073 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 19:01:43,048 | INFO | app.middleware.logging_middleware | Process timing 3.9747 seconds | Status code: 201
+2026-12-11 19:01:43,050 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 19:01:43,065 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:43,143 | INFO | app.middleware.logging_middleware | Process timing 0.0785 seconds | Status code: 200
+2026-12-11 19:01:43,144 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:43,145 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 19:01:43,167 | INFO | app.middleware.logging_middleware | Process timing 0.0215 seconds | Status code: 200
+2026-12-11 19:01:43,167 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:43,168 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 19:01:43,173 | INFO | app.middleware.logging_middleware | Process timing 0.0049 seconds | Status code: 200
+2026-12-11 19:01:43,174 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:43,726 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:43,817 | INFO | app.middleware.logging_middleware | Process timing 0.0911 seconds | Status code: 200
+2026-12-11 19:01:43,818 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:43,819 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:01:43,826 | INFO | app.middleware.logging_middleware | Process timing 0.0073 seconds | Status code: 200
+2026-12-11 19:01:43,827 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:44,191 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:44,295 | INFO | app.middleware.logging_middleware | Process timing 0.1040 seconds | Status code: 200
+2026-12-11 19:01:44,296 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:44,297 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:01:44,339 | INFO | app.middleware.logging_middleware | Process timing 0.0421 seconds | Status code: 200
+2026-12-11 19:01:44,340 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:44,826 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:44,914 | INFO | app.middleware.logging_middleware | Process timing 0.0887 seconds | Status code: 200
+2026-12-11 19:01:44,915 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:44,916 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:01:44,935 | INFO | app.middleware.logging_middleware | Process timing 0.0196 seconds | Status code: 200
+2026-12-11 19:01:44,936 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:44,953 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:45,032 | INFO | app.middleware.logging_middleware | Process timing 0.0785 seconds | Status code: 200
+2026-12-11 19:01:45,032 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:45,033 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:01:45,054 | INFO | app.middleware.logging_middleware | Process timing 0.0210 seconds | Status code: 200
+2026-12-11 19:01:45,055 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:45,398 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:45,503 | INFO | app.middleware.logging_middleware | Process timing 0.1047 seconds | Status code: 200
+2026-12-11 19:01:45,503 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:45,505 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:01:45,555 | INFO | app.middleware.logging_middleware | Process timing 0.0493 seconds | Status code: 200
+2026-12-11 19:01:45,555 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:46,068 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:46,162 | INFO | app.middleware.logging_middleware | Process timing 0.0942 seconds | Status code: 200
+2026-12-11 19:01:46,163 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:46,164 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:01:46,186 | INFO | app.middleware.logging_middleware | Process timing 0.0225 seconds | Status code: 200
+2026-12-11 19:01:46,187 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:46,204 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:46,283 | INFO | app.middleware.logging_middleware | Process timing 0.0785 seconds | Status code: 200
+2026-12-11 19:01:46,283 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:46,284 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:01:46,289 | INFO | app.middleware.logging_middleware | Process timing 0.0055 seconds | Status code: 200
+2026-12-11 19:01:46,290 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 200 OK"
+2026-12-11 19:01:46,897 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:47,000 | INFO | app.middleware.logging_middleware | Process timing 0.1034 seconds | Status code: 200
+2026-12-11 19:01:47,001 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:47,162 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:47,243 | INFO | app.middleware.logging_middleware | Process timing 0.0808 seconds | Status code: 200
+2026-12-11 19:01:47,243 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:47,317 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:47,398 | INFO | app.middleware.logging_middleware | Process timing 0.0810 seconds | Status code: 200
+2026-12-11 19:01:47,399 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:47,487 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:47,572 | INFO | app.middleware.logging_middleware | Process timing 0.0856 seconds | Status code: 200
+2026-12-11 19:01:47,573 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:47,575 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:01:47,580 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,581 | INFO | app.middleware.logging_middleware | Process timing 0.0065 seconds | Status code: 403
+2026-12-11 19:01:47,582 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,583 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:01:47,586 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,586 | INFO | app.middleware.logging_middleware | Process timing 0.0031 seconds | Status code: 403
+2026-12-11 19:01:47,587 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,588 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:01:47,592 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,592 | INFO | app.middleware.logging_middleware | Process timing 0.0037 seconds | Status code: 403
+2026-12-11 19:01:47,592 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,594 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:01:47,598 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,598 | INFO | app.middleware.logging_middleware | Process timing 0.0044 seconds | Status code: 403
+2026-12-11 19:01:47,599 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,600 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:01:47,603 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,603 | INFO | app.middleware.logging_middleware | Process timing 0.0032 seconds | Status code: 403
+2026-12-11 19:01:47,603 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,604 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:01:47,607 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,608 | INFO | app.middleware.logging_middleware | Process timing 0.0034 seconds | Status code: 403
+2026-12-11 19:01:47,608 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,609 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:01:47,613 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,613 | INFO | app.middleware.logging_middleware | Process timing 0.0037 seconds | Status code: 403
+2026-12-11 19:01:47,614 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,615 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:01:47,617 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:47,618 | INFO | app.middleware.logging_middleware | Process timing 0.0029 seconds | Status code: 403
+2026-12-11 19:01:47,618 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:01:47,957 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:01:48,055 | INFO | app.middleware.logging_middleware | Process timing 0.0982 seconds | Status code: 200
+2026-12-11 19:01:48,056 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:01:48,058 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 19:01:48,062 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:01:48,063 | INFO | app.middleware.logging_middleware | Process timing 0.0048 seconds | Status code: 403
+2026-12-11 19:01:48,063 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:31,025 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:31,120 | INFO | app.middleware.logging_middleware | Process timing 0.0956 seconds | Status code: 200
+2026-12-11 19:02:31,121 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:31,122 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
+2026-12-11 19:02:34,764 | INFO | app.middleware.logging_middleware | Process timing 3.6417 seconds | Status code: 201
+2026-12-11 19:02:34,765 | INFO | httpx | HTTP Request: POST http://test/api/v1/job-seekers/create "HTTP/1.1 201 Created"
+2026-12-11 19:02:34,781 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:34,856 | INFO | app.middleware.logging_middleware | Process timing 0.0754 seconds | Status code: 200
+2026-12-11 19:02:34,857 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:34,858 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 19:02:34,881 | INFO | app.middleware.logging_middleware | Process timing 0.0225 seconds | Status code: 200
+2026-12-11 19:02:34,882 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:34,883 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 19:02:34,888 | INFO | app.middleware.logging_middleware | Process timing 0.0052 seconds | Status code: 200
+2026-12-11 19:02:34,888 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:35,468 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:35,551 | INFO | app.middleware.logging_middleware | Process timing 0.0834 seconds | Status code: 200
+2026-12-11 19:02:35,552 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:35,553 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:02:35,561 | INFO | app.middleware.logging_middleware | Process timing 0.0088 seconds | Status code: 200
+2026-12-11 19:02:35,562 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:35,914 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:36,008 | INFO | app.middleware.logging_middleware | Process timing 0.0936 seconds | Status code: 200
+2026-12-11 19:02:36,008 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:36,010 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:02:36,051 | INFO | app.middleware.logging_middleware | Process timing 0.0408 seconds | Status code: 200
+2026-12-11 19:02:36,051 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:36,507 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:36,592 | INFO | app.middleware.logging_middleware | Process timing 0.0855 seconds | Status code: 200
+2026-12-11 19:02:36,593 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:36,594 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:02:36,617 | INFO | app.middleware.logging_middleware | Process timing 0.0230 seconds | Status code: 200
+2026-12-11 19:02:36,617 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:36,638 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:36,715 | INFO | app.middleware.logging_middleware | Process timing 0.0767 seconds | Status code: 200
+2026-12-11 19:02:36,715 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:36,716 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:02:36,737 | INFO | app.middleware.logging_middleware | Process timing 0.0206 seconds | Status code: 200
+2026-12-11 19:02:36,737 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:37,184 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:37,275 | INFO | app.middleware.logging_middleware | Process timing 0.0910 seconds | Status code: 200
+2026-12-11 19:02:37,276 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:37,278 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:02:37,296 | INFO | app.middleware.logging_middleware | Process timing 0.0175 seconds | Status code: 200
+2026-12-11 19:02:37,296 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:37,865 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:37,955 | INFO | app.middleware.logging_middleware | Process timing 0.0896 seconds | Status code: 200
+2026-12-11 19:02:37,956 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:37,957 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:02:37,970 | INFO | app.middleware.logging_middleware | Process timing 0.0133 seconds | Status code: 200
+2026-12-11 19:02:37,970 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 200 OK"
+2026-12-11 19:02:38,314 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:38,412 | INFO | app.middleware.logging_middleware | Process timing 0.0977 seconds | Status code: 200
+2026-12-11 19:02:38,413 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:38,496 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:38,580 | INFO | app.middleware.logging_middleware | Process timing 0.0841 seconds | Status code: 200
+2026-12-11 19:02:38,581 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:38,656 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:38,736 | INFO | app.middleware.logging_middleware | Process timing 0.0807 seconds | Status code: 200
+2026-12-11 19:02:38,737 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:38,811 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:38,894 | INFO | app.middleware.logging_middleware | Process timing 0.0828 seconds | Status code: 200
+2026-12-11 19:02:38,895 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:38,896 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:02:38,900 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,900 | INFO | app.middleware.logging_middleware | Process timing 0.0040 seconds | Status code: 403
+2026-12-11 19:02:38,901 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,902 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:02:38,904 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,904 | INFO | app.middleware.logging_middleware | Process timing 0.0026 seconds | Status code: 403
+2026-12-11 19:02:38,905 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,905 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:02:38,908 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,908 | INFO | app.middleware.logging_middleware | Process timing 0.0028 seconds | Status code: 403
+2026-12-11 19:02:38,909 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,910 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-11 19:02:38,913 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,913 | INFO | app.middleware.logging_middleware | Process timing 0.0028 seconds | Status code: 403
+2026-12-11 19:02:38,913 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/job-seeker/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,914 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:02:38,917 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,917 | INFO | app.middleware.logging_middleware | Process timing 0.0028 seconds | Status code: 403
+2026-12-11 19:02:38,917 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,918 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:02:38,920 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,921 | INFO | app.middleware.logging_middleware | Process timing 0.0025 seconds | Status code: 403
+2026-12-11 19:02:38,921 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,922 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/recruiter/stats
+2026-12-11 19:02:38,924 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,925 | INFO | app.middleware.logging_middleware | Process timing 0.0027 seconds | Status code: 403
+2026-12-11 19:02:38,925 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/recruiter/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:38,926 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/admin/stats
+2026-12-11 19:02:38,929 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:38,929 | INFO | app.middleware.logging_middleware | Process timing 0.0027 seconds | Status code: 403
+2026-12-11 19:02:38,930 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/admin/stats "HTTP/1.1 403 Forbidden"
+2026-12-11 19:02:39,298 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 19:02:39,390 | INFO | app.middleware.logging_middleware | Process timing 0.0926 seconds | Status code: 200
+2026-12-11 19:02:39,391 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-12-11 19:02:39,393 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/user/stats
+2026-12-11 19:02:39,396 | ERROR | app.exception_handlers.handler | Exception handled: You are not allowed to access this resource
+2026-12-11 19:02:39,397 | INFO | app.middleware.logging_middleware | Process timing 0.0037 seconds | Status code: 403
+2026-12-11 19:02:39,397 | INFO | httpx | HTTP Request: GET http://test/api/v1/dashboard/user/stats "HTTP/1.1 403 Forbidden"

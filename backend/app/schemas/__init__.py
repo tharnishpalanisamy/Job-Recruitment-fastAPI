@@ -1,5 +1,11 @@
 from .application import ApplicationDetailedResponse, ApplicationResponse
 from .auth import RefreshTokenRequest, UserCreate, UserLogin
+from .dashboard import (
+    AdminDashboardStats,
+    JobSeekerDashboardStats,
+    RecruiterDashboardStats,
+    UserDashboardStats,
+)
 from .job import JobCreate, JobFilterParams, JobListResponse, JobResponse, JobUpdate
 from .job_seeker import (
     JobSeekerCreate,
@@ -10,6 +16,7 @@ from .job_seeker import (
 from .user import LoginResponse, UserResponse
 
 __all__ = [
+    "AdminDashboardStats",
     "ApplicationDetailedResponse",
     "ApplicationResponse",
     "JobCreate",
@@ -17,13 +24,16 @@ __all__ = [
     "JobListResponse",
     "JobResponse",
     "JobSeekerCreate",
+    "JobSeekerDashboardStats",
     "JobSeekerFilterParams",
     "JobSeekerResponse",
     "JobSeekerUpdate",
     "JobUpdate",
     "LoginResponse",
+    "RecruiterDashboardStats",
     "RefreshTokenRequest",
     "UserCreate",
+    "UserDashboardStats",
     "UserLogin",
     "UserResponse",
 ]

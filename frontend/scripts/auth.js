@@ -1,6 +1,5 @@
-import { BASE_URL } from "./api.js";
+import { apiRequest } from "./api.js";
 import { setCurrentUser, setAccessToken } from "./authStore.js";
-import { restoreSession } from "./authGuard.js";
 const loginButton = document.getElementById("loginSubmit");
 const signupButton = document.getElementById("signupSubmit");
 const loginForm = document.getElementById("loginForm");
@@ -10,14 +9,6 @@ function showAuthToast(type, message) {
   if (typeof toastr !== "undefined") {
     toastr[type](message);
   }
-}
-
-//try restoring the existing session
-const hasSession = localStorage.getItem("hasSession") === "true";
-if (hasSession) {
-  restoreSession(); 
-  console.log('hi');
-  
 }
 
 //toastr
@@ -56,9 +47,8 @@ async function login(event) {
 
   loginButton.disabled = true;
   try {
-    const response = await fetch(`${BASE_URL}/auth/login`, {
+    const response = await apiRequest("/auth/login", {
       method: "POST",
-      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -81,7 +71,7 @@ async function login(event) {
     console.log(data);
     setAccessToken(data.access_token);
     setCurrentUser(data.user);
-    localStorage.setItem("hasSession", "true");
+    window.location.href = "dashboard.html";
     return data;
   } catch (error) {
     showAuthToast("error", "Could not reach the server. Please try again.");
@@ -137,7 +127,7 @@ async function signup(event) {
   try {
     signupButton.disabled = true;
 
-    const response = await fetch(`${BASE_URL}/auth/signup`, {
+    const response = await apiRequest("/auth/signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
