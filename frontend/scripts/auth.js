@@ -1,138 +1,163 @@
-(() => {
-  // Override this when the API is hosted separately, e.g. window.HIRETRACK_API_URL.
-  const apiBase = (
-    window.HIRETRACK_API_URL || "http://127.0.0.1:8000/api/v1"
-  ).replace(/\/$/, "");
+import { BASE_URL } from "./api.js";
 
-  const showMessage = (element, message, type) => {
-    element.textContent = message;
-    element.className = `alert alert-${type}`;
-  };
+const loginButton = document.getElementById("loginSubmit");
+const signupButton = document.getElementById("signupSubmit");
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
 
-  const responseMessage = async (response) => {
-    const data = await response.json().catch(() => ({}));
-    if (Array.isArray(data.detail)) {
-      return data.detail.map((item) => item.msg).join(" ");
-    }
-    return (
-      data.detail || data.message || "Something went wrong. Please try again."
+function showAuthToast(type, message) {
+  if (typeof toastr !== "undefined") {
+    toastr[type](message);
+  }
+}
+
+//toastr
+toastr.options = {
+  closeButton: true,
+  progressBar: true,
+  positionClass: "toast-bottom-right",
+  timeOut: 3000,
+  preventDuplicates: true,
+};
+
+//regex
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const passwordRegex =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+// login
+const loginEmail = document.getElementById("loginEmail");
+const loginPassword = document.getElementById("loginPassword");
+async function login(event) {
+  event.preventDefault();
+  const email = loginEmail.value.trim();
+  const password = loginPassword.value.trim();
+
+  if (!emailRegex.test(email)) {
+    showAuthToast("error", "Enter a valid email address.");
+    return;
+  }
+  if (!passwordRegex.test(password)) {
+    showAuthToast(
+      "error",
+      "Password must be at least 8 characters and include uppercase, lowercase, number, and special character.",
     );
-  };
+    return;
+  }
 
-  const handleSubmit = (
-    form,
-    endpoint,
-    submitButton,
-    messageBox,
-    onSuccess,
-  ) => {
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      messageBox.classList.add("d-none");
-      if (!form.reportValidity()) return;
-
-      const payload = Object.fromEntries(new FormData(form).entries());
-      submitButton.disabled = true;
-      const originalText = submitButton.textContent;
-      submitButton.textContent = "Please wait…";
-
-      try {
-        const response = await fetch(`${apiBase}/auth/${endpoint}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        if (!response.ok) {
-          showMessage(messageBox, await responseMessage(response), "danger");
-          return;
-        }
-
-        const result = await response.json().catch(() => ({}));
-        onSuccess(result);
-      } catch (error) {
-        showMessage(
-          messageBox,
-          "Unable to reach the server. Check your connection and try again.",
-          "danger",
-        );
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = originalText;
-      }
+  loginButton.disabled = true;
+  try {
+    const response = await fetch(`${BASE_URL}/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password,
+      }),
     });
-  };
 
-  const loginForm = document.getElementById("loginForm");
-  const signupForm = document.getElementById("signupForm");
-  if (!loginForm || !signupForm) return;
-
-  handleSubmit(
-    loginForm,
-    "login",
-    document.getElementById("loginSubmit"),
-    document.getElementById("loginMessage"),
-    (result) => {
-      if (result.access_token)
-        localStorage.setItem("access_token", result.access_token);
-      if (result.refresh_token)
-        localStorage.setItem("refresh_token", result.refresh_token);
-      if (result.user)
-        localStorage.setItem("user", JSON.stringify(result.user));
-      showMessage(
-        document.getElementById("loginMessage"),
-        "Login successful.",
-        "success",
+    const data = await response.json();
+    if (!response.ok) {
+      showAuthToast(
+        "error",
+        data.detail || "Login failed. Check your email and password.",
       );
-      window.setTimeout(
-        () =>
-          bootstrap.Modal.getOrCreateInstance(
-            document.getElementById("loginModal"),
-          ).hide(),
-        800,
-      );
-    },
-  );
+      return;
+    } else {
+      showAuthToast("success", "Login successful.");
+    }
+    console.log(data);
 
-  const signupPassword = document.getElementById("signupPassword");
-  const signupConfirmPassword = document.getElementById("signupConfirmPassword");
-  signupForm.addEventListener(
-    "submit",
-    (event) => {
-      if (signupPassword.value !== signupConfirmPassword.value) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        showMessage(
-          document.getElementById("signupMessage"),
-          "Passwords do not match. Please check them and try again.",
-          "danger",
-        );
-        signupConfirmPassword.focus();
-      }
-    },
-    true,
-  );
+    return data;
+  } catch (error) {
+    showAuthToast("error", "Could not reach the server. Please try again.");
+  } finally {
+    loginButton.disabled = false;
+  }
+}
 
-  handleSubmit(
-    signupForm,
-    "signup",
-    document.getElementById("signupSubmit"),
-    document.getElementById("signupMessage"),
-    () => {
-      showMessage(
-        document.getElementById("signupMessage"),
-        "Account created. You can now log in.",
-        "success",
+loginForm.addEventListener("submit", async (event) => {
+  await login(event);
+});
+
+//signup
+const signupUsername = document.getElementById("signupUsername");
+const signupEmail = document.getElementById("signupEmail");
+const signupPassword = document.getElementById("signupPassword");
+const signupConfirmPassword = document.getElementById("signupConfirmPassword");
+
+async function signup(event) {
+  event.preventDefault();
+
+  const username = signupUsername.value.trim();
+  const email = signupEmail.value.trim();
+  const password = signupPassword.value;
+  const confirmPassword = signupConfirmPassword.value;
+
+  if (!usernameRegex.test(username)) {
+    showAuthToast(
+      "error",
+      "Username must be 3-20 characters and contain only letters, numbers, or underscores.",
+    );
+    return;
+  }
+
+  if (!emailRegex.test(email)) {
+    showAuthToast("error", "Enter a valid email address.");
+    return;
+  }
+
+  if (!passwordRegex.test(password)) {
+    showAuthToast(
+      "error",
+      "Password must be at least 8 characters and include uppercase, lowercase, number, and special character.",
+    );
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showAuthToast("error", "Passwords do not match.");
+    return;
+  }
+
+  try {
+    signupButton.disabled = true;
+
+    const response = await fetch(`${BASE_URL}/auth/signup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        username,
+        email,
+        password,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showAuthToast(
+        "error",
+        data.detail || "Account creation failed. Please try again.",
       );
-      signupForm.reset();
-      window.setTimeout(() => {
-        bootstrap.Modal.getOrCreateInstance(
-          document.getElementById("signupModal"),
-        ).hide();
-        bootstrap.Modal.getOrCreateInstance(
-          document.getElementById("loginModal"),
-        ).show();
-      }, 1000);
-    },
-  );
-})();
+      return;
+    }
+
+    showAuthToast(
+      "success",
+      "Account created successfully. You can now log in.",
+    );
+
+    signupForm.reset();
+  } catch (error) {
+    showAuthToast("error", "Could not reach the server. Please try again.");
+  } finally {
+    signupButton.disabled = false;
+  }
+}
+
+signupForm.addEventListener("submit", signup);

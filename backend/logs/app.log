@@ -10411,3 +10411,181 @@ fastapi_mail.errors.ConnectionErrors: Exception raised Error connecting to smtp.
 2026-12-10 18:12:36,155 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/public/dog
 2026-12-10 18:12:36,156 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 404
 2026-12-10 18:12:36,157 | INFO | app.middleware.logging_middleware | Process timing 0.0022 seconds | Status code: 404
+2026-12-11 10:20:09,031 | INFO | app.middleware.logging_middleware | Incoming request GET /docs
+2026-12-11 10:20:09,046 | INFO | app.middleware.logging_middleware | Process timing 0.0149 seconds | Status code: 200
+2026-12-11 10:20:09,533 | INFO | app.middleware.logging_middleware | Incoming request GET /openapi.json
+2026-12-11 10:20:10,175 | INFO | app.middleware.logging_middleware | Process timing 0.6425 seconds | Status code: 200
+2026-12-11 10:37:30,236 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/auth/login
+2026-12-11 10:37:30,258 | INFO | app.middleware.logging_middleware | Process timing 0.0278 seconds | Status code: 200
+2026-12-11 10:37:30,329 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:30,878 | INFO | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-11 10:37:30,880 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 10:37:30,900 | INFO | sqlalchemy.engine.Engine | select current_schema()
+2026-12-11 10:37:30,901 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 10:37:30,908 | INFO | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-11 10:37:30,909 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 10:37:30,913 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:30,967 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:30,969 | INFO | sqlalchemy.engine.Engine | [generated in 0.00226s] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:31,207 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:31,211 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:31,220 | INFO | app.middleware.logging_middleware | Process timing 0.8902 seconds | Status code: 401
+2026-12-11 10:37:39,472 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:39,481 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:39,483 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:39,484 | INFO | sqlalchemy.engine.Engine | [cached since 8.518s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:39,490 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:39,492 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:39,494 | INFO | app.middleware.logging_middleware | Process timing 0.0222 seconds | Status code: 401
+2026-12-11 10:37:40,460 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:40,471 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:40,473 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:40,474 | INFO | sqlalchemy.engine.Engine | [cached since 9.507s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:40,477 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:40,480 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:40,482 | INFO | app.middleware.logging_middleware | Process timing 0.0221 seconds | Status code: 401
+2026-12-11 10:37:41,014 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:41,024 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:41,026 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:41,029 | INFO | sqlalchemy.engine.Engine | [cached since 10.06s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:41,035 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:41,037 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:41,038 | INFO | app.middleware.logging_middleware | Process timing 0.0241 seconds | Status code: 401
+2026-12-11 10:37:41,318 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:41,328 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:41,329 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:41,331 | INFO | sqlalchemy.engine.Engine | [cached since 10.36s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:41,336 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:41,338 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:41,340 | INFO | app.middleware.logging_middleware | Process timing 0.0213 seconds | Status code: 401
+2026-12-11 10:37:41,549 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:41,559 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:41,561 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:41,562 | INFO | sqlalchemy.engine.Engine | [cached since 10.6s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:41,567 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:41,569 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:41,571 | INFO | app.middleware.logging_middleware | Process timing 0.0210 seconds | Status code: 401
+2026-12-11 10:37:41,766 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:41,774 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:41,776 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:41,777 | INFO | sqlalchemy.engine.Engine | [cached since 10.81s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:41,782 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:41,784 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:41,786 | INFO | app.middleware.logging_middleware | Process timing 0.0197 seconds | Status code: 401
+2026-12-11 10:37:41,966 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:41,976 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:41,978 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:41,978 | INFO | sqlalchemy.engine.Engine | [cached since 11.01s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:41,982 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:41,985 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:41,986 | INFO | app.middleware.logging_middleware | Process timing 0.0203 seconds | Status code: 401
+2026-12-11 10:37:44,182 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:37:44,190 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:37:44,191 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:37:44,192 | INFO | sqlalchemy.engine.Engine | [cached since 13.23s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:37:44,198 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:37:44,200 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:37:44,202 | INFO | app.middleware.logging_middleware | Process timing 0.0198 seconds | Status code: 401
+2026-12-11 10:38:00,910 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 10:38:00,920 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 10:38:00,921 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 10:38:00,922 | INFO | sqlalchemy.engine.Engine | [cached since 29.96s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 10:38:00,926 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-11 10:38:00,929 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
+2026-12-11 10:38:00,930 | INFO | app.middleware.logging_middleware | Process timing 0.0205 seconds | Status code: 401
+2026-12-11 11:02:59,423 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/auth/signup
+2026-12-11 11:02:59,429 | INFO | app.middleware.logging_middleware | Process timing 0.0071 seconds | Status code: 200
+2026-12-11 11:02:59,440 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/signup
+2026-12-11 11:02:59,581 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 11:02:59,585 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 11:02:59,586 | INFO | sqlalchemy.engine.Engine | [cached since 1529s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 11:02:59,614 | INFO | sqlalchemy.engine.Engine | INSERT INTO users (username, email, password_hash, role) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::user_role_enum) RETURNING users.id, users.created_at, users.updated_at
+2026-12-11 11:02:59,615 | INFO | sqlalchemy.engine.Engine | [generated in 0.00219s] ('tharnishpalanisamy', 'tharnishpalanisamy3@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$u1zPqYyHfuHKLNTcuZhovg$L3MJymjA+ZjSOeUHD50x7z94xKePA8Cfn9rDXeRC4EI', 'user')
+2026-12-11 11:02:59,680 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::INTEGER
+2026-12-11 11:02:59,681 | INFO | sqlalchemy.engine.Engine | [generated in 0.00128s] (1,)
+2026-12-11 11:02:59,685 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-12-11 11:03:05,122 | INFO | app.middleware.logging_middleware | Process timing 5.6818 seconds | Status code: 201
+2026-12-11 11:09:25,030 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/auth/login
+2026-12-11 11:09:25,032 | INFO | app.middleware.logging_middleware | Process timing 0.0023 seconds | Status code: 200
+2026-12-11 11:09:25,042 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 11:09:25,052 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 11:09:25,055 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 11:09:25,055 | INFO | sqlalchemy.engine.Engine | [cached since 1914s ago] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 11:09:25,175 | INFO | sqlalchemy.engine.Engine | INSERT INTO refresh_tokens (user_id, token_hash, expires_at, revoked_at, replaced_by_id, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::TIMESTAMP WITH TIME ZONE, $4::TIMESTAMP WITH TIME ZONE, $5::INTEGER, $6::TIMESTAMP WITH TIME ZONE) RETURNING refresh_tokens.id
+2026-12-11 11:09:25,176 | INFO | sqlalchemy.engine.Engine | [generated in 0.00160s] (1, '3fa7d93b88320f4bea4d63b5b89cbeaea5a638ce2d3515f79c8f870e2e58014e', datetime.datetime(2026, 12, 18, 5, 39, 25, 164047, tzinfo=datetime.timezone.utc), None, None, datetime.datetime(2026, 12, 11, 4, 50, 6, 273854, tzinfo=datetime.timezone.utc))
+2026-12-11 11:09:25,211 | INFO | sqlalchemy.engine.Engine | SELECT refresh_tokens.id, refresh_tokens.user_id, refresh_tokens.token_hash, refresh_tokens.expires_at, refresh_tokens.revoked_at, refresh_tokens.replaced_by_id, refresh_tokens.created_at 
+FROM refresh_tokens 
+WHERE refresh_tokens.id = $1::INTEGER
+2026-12-11 11:09:25,211 | INFO | sqlalchemy.engine.Engine | [generated in 0.00096s] (1,)
+2026-12-11 11:09:25,215 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-12-11 11:09:25,218 | INFO | app.middleware.logging_middleware | Process timing 0.1758 seconds | Status code: 200
+2026-12-11 11:19:53,105 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/auth/login
+2026-12-11 11:19:53,106 | INFO | app.middleware.logging_middleware | Process timing 0.0010 seconds | Status code: 200
+2026-12-11 11:19:53,118 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 11:19:53,364 | INFO | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-11 11:19:53,365 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 11:19:53,367 | INFO | sqlalchemy.engine.Engine | select current_schema()
+2026-12-11 11:19:53,368 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 11:19:53,370 | INFO | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-11 11:19:53,371 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 11:19:53,374 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 11:19:53,392 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 11:19:53,393 | INFO | sqlalchemy.engine.Engine | [generated in 0.00101s] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 11:19:53,649 | INFO | sqlalchemy.engine.Engine | INSERT INTO refresh_tokens (user_id, token_hash, expires_at, revoked_at, replaced_by_id, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::TIMESTAMP WITH TIME ZONE, $4::TIMESTAMP WITH TIME ZONE, $5::INTEGER, $6::TIMESTAMP WITH TIME ZONE) RETURNING refresh_tokens.id
+2026-12-11 11:19:53,650 | INFO | sqlalchemy.engine.Engine | [generated in 0.00133s] (1, '4e20d98fdbb2c516854240e633996187643da7324b07a1e3a5c9854732d4609a', datetime.datetime(2026, 12, 18, 5, 49, 53, 646241, tzinfo=datetime.timezone.utc), None, None, datetime.datetime(2026, 12, 11, 5, 49, 36, 245139, tzinfo=datetime.timezone.utc))
+2026-12-11 11:19:53,657 | INFO | sqlalchemy.engine.Engine | SELECT refresh_tokens.id, refresh_tokens.user_id, refresh_tokens.token_hash, refresh_tokens.expires_at, refresh_tokens.revoked_at, refresh_tokens.replaced_by_id, refresh_tokens.created_at 
+FROM refresh_tokens 
+WHERE refresh_tokens.id = $1::INTEGER
+2026-12-11 11:19:53,658 | INFO | sqlalchemy.engine.Engine | [generated in 0.00075s] (2,)
+2026-12-11 11:19:53,665 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-12-11 11:19:53,674 | INFO | app.middleware.logging_middleware | Process timing 0.5558 seconds | Status code: 200
+2026-12-11 12:11:50,539 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/auth/login
+2026-12-11 12:11:50,541 | INFO | app.middleware.logging_middleware | Process timing 0.0023 seconds | Status code: 200
+2026-12-11 12:11:50,557 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-11 12:11:50,763 | INFO | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-11 12:11:50,764 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 12:11:50,825 | INFO | sqlalchemy.engine.Engine | select current_schema()
+2026-12-11 12:11:50,825 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 12:11:50,836 | INFO | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-11 12:11:50,836 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-11 12:11:50,840 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-11 12:11:50,855 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-11 12:11:50,856 | INFO | sqlalchemy.engine.Engine | [generated in 0.00128s] ('tharnishpalanisamy3@gmail.com',)
+2026-12-11 12:11:51,243 | INFO | sqlalchemy.engine.Engine | INSERT INTO refresh_tokens (user_id, token_hash, expires_at, revoked_at, replaced_by_id, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::TIMESTAMP WITH TIME ZONE, $4::TIMESTAMP WITH TIME ZONE, $5::INTEGER, $6::TIMESTAMP WITH TIME ZONE) RETURNING refresh_tokens.id
+2026-12-11 12:11:51,244 | INFO | sqlalchemy.engine.Engine | [generated in 0.00081s] (1, 'f0060c62af360e1ba283c15522309b334abde481c5c0d2bfc288956f3da7a290', datetime.datetime(2026, 12, 18, 6, 41, 51, 241813, tzinfo=datetime.timezone.utc), None, None, datetime.datetime(2026, 12, 11, 6, 37, 50, 878276, tzinfo=datetime.timezone.utc))
+2026-12-11 12:11:51,302 | INFO | sqlalchemy.engine.Engine | SELECT refresh_tokens.id, refresh_tokens.user_id, refresh_tokens.token_hash, refresh_tokens.expires_at, refresh_tokens.revoked_at, refresh_tokens.replaced_by_id, refresh_tokens.created_at 
+FROM refresh_tokens 
+WHERE refresh_tokens.id = $1::INTEGER
+2026-12-11 12:11:51,302 | INFO | sqlalchemy.engine.Engine | [generated in 0.00079s] (3,)
+2026-12-11 12:11:51,305 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-12-11 12:11:51,313 | INFO | app.middleware.logging_middleware | Process timing 0.7558 seconds | Status code: 200
