@@ -1,12 +1,42 @@
-import { apiRequest } from "./api.js";
+import { apiRequest } from "../core/api.js";
 import {
   getAccessToken,
   getCurrentUser,
   setCurrentUser,
   clearAuthState,
-} from "./authStore.js";
+} from "../core/authStore.js";
 
 const main = document.querySelector("#mainContent");
+const $ = (selector, root = document) => root.querySelector(selector);
+const esc = (value = "") =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+const pretty = (value = "") =>
+  String(value)
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+const date = (value) => (value ? new Date(value).toLocaleDateString() : "�");
+const money = (value) =>
+  value == null
+    ? "Not listed"
+    : new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0,
+      }).format(value);
+const params = (values) =>
+  new URLSearchParams(
+    Object.entries(values).filter(([, value]) => value !== "" && value != null),
+  );
+function message(error) {
+  return error?.message || "Something went wrong. Please try again.";
+}
 const role = {
   USER: "user",
   SEEKER: "job_seeker",
@@ -44,48 +74,18 @@ let jobs = [];
 let applications = [];
 let jobPage = 0;
 const PAGE_SIZE = 20;
-const $ = (selector, root = document) => root.querySelector(selector);
-const esc = (value = "") =>
-  String(value).replace(
-    /[&<>"']/g,
-    (char) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        char
-      ],
-  );
-const pretty = (value = "") =>
-  String(value)
-    .toLowerCase()
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-const date = (value) => (value ? new Date(value).toLocaleDateString() : "—");
-const money = (value) =>
-  value == null
-    ? "Not listed"
-    : new Intl.NumberFormat(undefined, {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: 0,
-      }).format(value);
-const params = (values) =>
-  new URLSearchParams(
-    Object.entries(values).filter(([, value]) => value !== "" && value != null),
-  );
-
 function failRedirect() {
   clearAuthState();
-  location.replace("../index.html");
+  location.replace("../../index.html");
 }
 function go(view) {
-  const destination =
-    view === "overview"
-      ? "../pages/user-dashboard.html"
-      : `../pages/user-dashboard.html?view=${encodeURIComponent(view)}`;
-  history.pushState({ view }, "", destination);
-  renderRoute();
-}
-function message(error) {
-  return error?.message || "Something went wrong. Please try again.";
+  const paths = {
+    overview: "dashboard",
+    jobs: "jobs",
+    applications: "applications",
+    profile: "profile",
+  };
+  location.href = `${paths[view] || "dashboard"}.html`;
 }
 async function request(path, options) {
   let response;
@@ -130,12 +130,11 @@ function configureNav(view) {
   nav.innerHTML = (menus[user.role] || menus.user)
     .map(
       ([key, label, icon]) =>
-        `<button class="side-link ${key === view ? "active" : ""}" data-view="${key}"><i class="bi ${icon}"></i><span>${label}</span></button>`,
+        `<a class="side-link ${key === view ? "active" : ""}" href="../job-seeker/${{ overview: "dashboard", jobs: "jobs", applications: "applications", profile: "profile" }[key]}.html"><i class="bi ${icon}"></i><span>${label}</span></a>`,
     )
     .join("");
-  nav.querySelectorAll("[data-view]").forEach((button) =>
-    button.addEventListener("click", () => {
-      go(button.dataset.view);
+  nav.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
       $("#sidebar").classList.remove("open");
       $("#sidebarScrim").classList.remove("open");
     }),
@@ -155,7 +154,7 @@ function empty(icon, title, detail) {
 }
 function setError(error) {
   main.innerHTML = `<div class="error-state"><i class="bi bi-exclamation-circle fs-3"></i><p>${esc(message(error))}</p><button class="btn btn-outline-primary" id="retryButton">Try again</button></div>`;
-  $("#retryButton")?.addEventListener("click", renderRoute);
+  $("#retryButton")?.addEventListener("click", () => location.reload());
 }
 function panel(title, body, action = "") {
   return `<section class="panel"><div class="panel-head"><h2>${esc(title)}</h2>${action}</div>${body}</section>`;
@@ -213,7 +212,7 @@ function bindJobActions() {
         await request(`/jobs/${button.dataset.jobDelete}`, {
           method: "DELETE",
         });
-        await renderRoute();
+        location.reload();
       } catch (error) {
         setError(error);
       }
@@ -232,13 +231,24 @@ async function showJob(id) {
 }
 function openModal(content) {
   const modal = document.createElement("div");
-  modal.className = "detail-modal";
-  modal.innerHTML = `<section class="detail-box">${content}</section>`;
-  document.body.append(modal);
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal || event.target.closest("[data-close]"))
-      modal.remove();
+  modal.className = "modal fade detail-modal";
+  modal.tabIndex = -1;
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body detail-box">${content}</div></div></div>`;
+  modal.querySelectorAll("[data-close]").forEach((button) => {
+    button.removeAttribute("data-close");
+    button.setAttribute("data-bs-dismiss", "modal");
+    button.setAttribute("aria-label", "Close");
+    button.setAttribute("type", "button");
   });
+  document.body.append(modal);
+  const instance = new bootstrap.Modal(modal);
+  modal.addEventListener("hidden.bs.modal", () => {
+    instance.dispose();
+    modal.remove();
+  });
+  instance.show();
+  return modal;
 }
 async function showApply(id) {
   if (user.role !== role.SEEKER) return;
@@ -257,8 +267,10 @@ async function showApply(id) {
     if (button) button.disabled = true;
     try {
       await request("/application/apply", { method: "POST", body: data });
-      document.querySelector(".detail-modal")?.remove();
-      await renderRoute();
+      bootstrap.Modal.getInstance(
+        document.querySelector(".detail-modal"),
+      )?.hide();
+      location.reload();
     } catch (error) {
       if (button) button.disabled = false;
       const info = document.createElement("p");
@@ -307,8 +319,10 @@ async function showJobForm(job = null) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      document.querySelector(".detail-modal")?.remove();
-      await renderRoute();
+      bootstrap.Modal.getInstance(
+        document.querySelector(".detail-modal"),
+      )?.hide();
+      location.reload();
     } catch (error) {
       const alert = document.createElement("div");
       alert.className = "alert alert-danger mt-3";
@@ -433,7 +447,7 @@ function bindStatusActions() {
         await request(`/application/${select.dataset.status}/status?${query}`, {
           method: "PATCH",
         });
-        await renderRoute();
+        location.reload();
       } catch (error) {
         alert(message(error));
         select.value = "";
@@ -542,7 +556,7 @@ async function profilePage() {
         });
         user.role = role.SEEKER;
         setUser(user);
-        await renderRoute();
+        await renderPage();
       } catch (error) {
         const alert = document.createElement("div");
         alert.className = "alert alert-danger mt-3";
@@ -616,30 +630,10 @@ async function recruiterApplicants() {
   main.innerHTML = `${heading("Applicants", "Review applications for your job postings and update their status.")}${panel("Applicant pipeline", rows)}`;
   bindStatusActions();
 }
-async function renderRoute() {
-  const view = new URLSearchParams(location.search).get("view") || "overview";
-  const allowed = (menus[user.role] || menus.user).map(([key]) => key);
-  if (!allowed.includes(view)) {
-    go("overview");
-    return;
-  }
-  configureNav(view);
-  $("#pageCrumb").textContent = pretty(view);
-  main.innerHTML = `<div class="loading-state"><span class="spinner-border spinner-border-sm me-2"></span>Loading your workspace…</div>`;
-  try {
-    if (view === "overview") await overview();
-    else if (view === "jobs") await browseJobs();
-    else if (view === "applications" && user.role === role.SEEKER)
-      await applicationsPage();
-    else if (view === "applicants" && user.role === role.RECRUITER)
-      await recruiterApplicants();
-    else if (view === "applications" && user.role === role.ADMIN)
-      await applicationsPage();
-    else await profilePage();
-  } catch (error) {
-    setError(error);
-  }
-  main.focus({ preventScroll: true });
+async function renderPage() {
+  document.querySelector("#pageCrumb").textContent = pretty("jobs");
+  main.innerHTML = `<div class="loading-state"><span class="spinner-border spinner-border-sm me-2"></span>Loading your workspace...</div>`;
+  try { await browseJobs(); } catch (error) { setError(error); }
 }
 
 async function start() {
@@ -652,42 +646,29 @@ async function start() {
       clearAuthState();
     }
   }
-  if (
-    !getAccessToken() ||
-    !user ||
-    !menus[user.role] ||
-    !allowedRoles.includes(user.role)
-  ) {
+  if (!getAccessToken() || !user) {
+    failRedirect();
+    return;
+  }
+  try {
+    const account = await request("/auth/me");
+    user = account;
+    setCurrentUser(account);
+  } catch (error) {
+    setError(error);
+    return;
+  }
+  if (!menus[user.role] || !allowedRoles.includes(user.role)) {
     failRedirect();
     return;
   }
   setUser(user);
-  await renderRoute();
+  await renderPage();
 }
-window.addEventListener("popstate", renderRoute);
-$("#menuToggle").addEventListener("click", () => {
-  $("#sidebar").classList.add("open");
-  $("#sidebarScrim").classList.add("open");
-});
-$("#sidebarScrim").addEventListener("click", () => {
-  $("#sidebar").classList.remove("open");
-  $("#sidebarScrim").classList.remove("open");
-});
-$("#logoutButton").addEventListener("click", async () => {
-  const result = await Swal.fire({
-    title: "Sign out?",
-    text: "Are you sure you want to sign out of your account?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonText: "Sign out",
-    cancelButtonText: "Stay signed in",
-    confirmButtonColor: "#dc3545",
-    reverseButtons: true,
-  });
+window.hiretrackComponentsReady.then(start);
 
-  if (!result.isConfirmed) return;
 
-  clearAuthState();
-  location.replace("../index.html");
-});
-start();
+
+
+
+

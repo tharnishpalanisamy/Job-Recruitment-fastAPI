@@ -129,13 +129,13 @@ A Recruiter can create jobs and manage jobs they created. Recruiters can list ap
 
 ## 5.4 Admin
 
-An Admin can create, update, and delete jobs and can list applications across recruiters. The routes also allow admins to request application status updates, but the service currently requires the admin's ID to match the job creator's ID. As a result, an admin cannot update status for a job created by someone else. The API does not currently provide user-management endpoints.
+An Admin can manage jobs and application statuses across recruiters, view platform statistics, and manage accounts through the admin user endpoints. Admins can create accounts, update user details and roles, deactivate or reactivate accounts, and delete accounts that have no linked jobs or seeker profile. Job status can be changed by admins; reopening a job requires at least one vacancy. Admin actions on users, jobs, and application statuses are recorded in the audit log.
 
 # 6 Database Design 
 
 The application uses PostgreSQL as its relational database management system. SQLAlchemy ORM is used to define database models and manage database operations.
 
-The database consists of five primary tables designed to manage user accounts, job seeker profiles, job vacancies, job applications, and refresh tokens.
+The database uses tables for user accounts, job seeker profiles, job vacancies, job applications, refresh tokens, and admin audit events.
 
 # 6.1 Database Tables
 
@@ -150,6 +150,7 @@ Stores registered user account information and authentication details.
 | email | VARCHAR(255) | Unique, Indexed, Not Null |
 | password_hash | VARCHAR(255) | Not Null |
 | role | ENUM | Not Null, Default `user` |
+| is_active | BOOLEAN | Not Null, Default `true` |
 | created_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
 | updated_at | TIMESTAMP WITH TIME ZONE | Nullable, Default CURRENT_TIMESTAMP |
 
@@ -232,6 +233,10 @@ Stores hashed refresh tokens, their expiry and revocation times, and the link to
 | replaced_by_id | INTEGER | Self-referencing Foreign Key, Nullable |
 | created_at | TIMESTAMP WITH TIME ZONE | Not Null |
 
+6) Admin Audit Logs Table (admin_audit_logs)
+
+Stores admin actions and their affected record IDs. The details JSON contains changed fields without credentials.
+
 
 
 # 6.2 Database Relationships 
@@ -297,20 +302,27 @@ The profile creation route is available to accounts with the `USER` role and ass
 |---|---|---|---|
 | POST | `/api/v1/application/apply` | Job seeker | Apply using multipart form fields `job_id` and `resume` |
 | GET | `/api/v1/application/me` | Job seeker | List own applications |
-| GET | `/api/v1/application/` | Recruiter or admin | List applications; recruiters see applications for their jobs |
+| GET | `/api/v1/application/` | Recruiter or admin | List applications with filters and pagination; recruiters see applications for their jobs |
 | GET | `/api/v1/application/{application_id}` | Job seeker, recruiter, or admin | Get application details, subject to ownership checks for job seekers and recruiters |
 | DELETE | `/api/v1/application/{application_id}` | Job seeker, recruiter, or admin | Delete an application, subject to role and ownership rules |
 | PATCH | `/api/v1/application/{application_id}/update_resume` | Job seeker | Replace resume while application is still `APPLIED` |
-| PATCH | `/api/v1/application/{application_id}/status?status={status}` | Recruiter or admin | Update status using allowed transition rules; service also requires the caller to have created the job |
+| PATCH | `/api/v1/application/{application_id}/status?status={status}` | Recruiter or admin | Update status using allowed transition rules; recruiters must own the job, admins can manage all jobs |
 
-There are no user-management CRUD routes or resume-download route in the current API. Application responses differ by endpoint; the detailed recruiter/admin list response includes the stored resume path. Recruiters are restricted to their own jobs. Although the status route accepts admins, the service checks that the caller created the job, so an admin cannot update status on another user's job.
+| GET | `/api/v1/dashboard/admin/stats` | Admin | Platform totals for users, jobs, and applications |
+| GET | `/api/v1/admin/users` | Admin | Search and paginate user accounts; optionally filter by role |
+| POST | `/api/v1/admin/users` | Admin | Create a user or recruiter account |
+| PATCH | `/api/v1/admin/users/{user_id}` | Admin | Update account details, role, or active state |
+| DELETE | `/api/v1/admin/users/{user_id}` | Admin | Delete an account without linked recruitment records |
+| GET | `/api/v1/admin/audit-logs` | Admin | Review recent admin actions |
+
+The detailed recruiter/admin application list response includes applicant and job details. Resume files are available through the application resume endpoint and are subject to ownership checks for recruiters and job seekers.
 
 
 # 8. Authentication Flow
 
 A user signs up with a username, email address, and password. The password is hashed before it is stored. Public signup assigns the `user` role; the signup request cannot set a role.
 
-On login, the API verifies the password and returns a short-lived JWT access token and a refresh token. Protected routes expect the access token in the `Authorization: Bearer <token>` header. The token contains the user ID and role. The users table does not currently include an account activity flag.
+On login, the API verifies the password and returns a short-lived JWT access token and a refresh token. Protected routes expect the access token in the `Authorization: Bearer <token>` header. The token contains the user ID and role. Admins can deactivate an account; inactive accounts cannot log in or use protected routes.
 
 Refresh tokens are generated randomly. The database stores only their SHA-256 hashes, along with expiry and revocation details. Refreshing rotates the token: the old token is revoked and linked to its replacement. Reuse of a revoked token revokes the user's remaining refresh tokens. Logging out revokes the supplied refresh token; an already issued access token remains usable until it expires.
 

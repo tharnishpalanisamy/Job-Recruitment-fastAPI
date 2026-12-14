@@ -1,12 +1,42 @@
-import { apiRequest } from "./api.js";
+import { apiRequest } from "../core/api.js";
 import {
   getAccessToken,
   getCurrentUser,
   setCurrentUser,
   clearAuthState,
-} from "./authStore.js";
+} from "../core/authStore.js";
 
 const main = document.querySelector("#mainContent");
+const $ = (selector, root = document) => root.querySelector(selector);
+const esc = (value = "") =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+const pretty = (value = "") =>
+  String(value)
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+const date = (value) => (value ? new Date(value).toLocaleDateString() : "�");
+const money = (value) =>
+  value == null
+    ? "Not listed"
+    : new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0,
+      }).format(value);
+const params = (values) =>
+  new URLSearchParams(
+    Object.entries(values).filter(([, value]) => value !== "" && value != null),
+  );
+function message(error) {
+  return error?.message || "Something went wrong. Please try again.";
+}
 const role = {
   USER: "user",
   SEEKER: "job_seeker",
@@ -29,7 +59,7 @@ const menus = {
     ["overview", "Overview", "bi-grid"],
     ["jobs", "Jobs", "bi-briefcase"],
     ["applicants", "Applicants", "bi-people"],
-    ["profile", "Profile", "bi-person"],
+    ["profile", "Company / profile", "bi-person"],
   ],
   admin: [
     ["overview", "Overview", "bi-grid"],
@@ -37,55 +67,25 @@ const menus = {
     ["applications", "Application management", "bi-file-earmark-text"],
   ],
 };
-const allowedRoles = ["recruiter"];
+const allowedRoles = ["user", "job_seeker"];
 let user = getCurrentUser();
 let profile = null;
 let jobs = [];
 let applications = [];
 let jobPage = 0;
 const PAGE_SIZE = 20;
-const $ = (selector, root = document) => root.querySelector(selector);
-const esc = (value = "") =>
-  String(value).replace(
-    /[&<>"']/g,
-    (char) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        char
-      ],
-  );
-const pretty = (value = "") =>
-  String(value)
-    .toLowerCase()
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-const date = (value) => (value ? new Date(value).toLocaleDateString() : "—");
-const money = (value) =>
-  value == null
-    ? "Not listed"
-    : new Intl.NumberFormat(undefined, {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: 0,
-      }).format(value);
-const params = (values) =>
-  new URLSearchParams(
-    Object.entries(values).filter(([, value]) => value !== "" && value != null),
-  );
-
 function failRedirect() {
   clearAuthState();
-  location.replace("../index.html");
+  location.replace("../../index.html");
 }
 function go(view) {
-  const destination =
-    view === "overview"
-      ? "../pages/recruiter-dashboard.html"
-      : `../pages/recruiter-dashboard.html?view=${encodeURIComponent(view)}`;
-  history.pushState({ view }, "", destination);
-  renderRoute();
-}
-function message(error) {
-  return error?.message || "Something went wrong. Please try again.";
+  const paths = {
+    overview: "dashboard",
+    jobs: "jobs",
+    applications: "applications",
+    profile: "profile",
+  };
+  location.href = `${paths[view] || "dashboard"}.html`;
 }
 async function request(path, options) {
   let response;
@@ -130,12 +130,11 @@ function configureNav(view) {
   nav.innerHTML = (menus[user.role] || menus.user)
     .map(
       ([key, label, icon]) =>
-        `<button class="side-link ${key === view ? "active" : ""}" data-view="${key}"><i class="bi ${icon}"></i><span>${label}</span></button>`,
+        `<a class="side-link ${key === view ? "active" : ""}" href="../job-seeker/${{ overview: "dashboard", jobs: "jobs", applications: "applications", profile: "profile" }[key]}.html"><i class="bi ${icon}"></i><span>${label}</span></a>`,
     )
     .join("");
-  nav.querySelectorAll("[data-view]").forEach((button) =>
-    button.addEventListener("click", () => {
-      go(button.dataset.view);
+  nav.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
       $("#sidebar").classList.remove("open");
       $("#sidebarScrim").classList.remove("open");
     }),
@@ -155,7 +154,7 @@ function empty(icon, title, detail) {
 }
 function setError(error) {
   main.innerHTML = `<div class="error-state"><i class="bi bi-exclamation-circle fs-3"></i><p>${esc(message(error))}</p><button class="btn btn-outline-primary" id="retryButton">Try again</button></div>`;
-  $("#retryButton")?.addEventListener("click", renderRoute);
+  $("#retryButton")?.addEventListener("click", () => location.reload());
 }
 function panel(title, body, action = "") {
   return `<section class="panel"><div class="panel-head"><h2>${esc(title)}</h2>${action}</div>${body}</section>`;
@@ -195,14 +194,11 @@ function bindJobActions() {
   main
     .querySelectorAll("[data-job-edit]")
     .forEach((button) =>
-      button.addEventListener("click", async () => {
-        try {
-          const job = await request(`/jobs/${button.dataset.jobEdit}`);
-          await showJobForm(job);
-        } catch (error) {
-          setError(error);
-        }
-      }),
+      button.addEventListener("click", () =>
+        showJobForm(
+          jobs.find((job) => String(job.id) === button.dataset.jobEdit),
+        ),
+      ),
     );
   main.querySelectorAll("[data-job-delete]").forEach((button) =>
     button.addEventListener("click", async () => {
@@ -216,7 +212,7 @@ function bindJobActions() {
         await request(`/jobs/${button.dataset.jobDelete}`, {
           method: "DELETE",
         });
-        await renderRoute();
+        location.reload();
       } catch (error) {
         setError(error);
       }
@@ -235,37 +231,52 @@ async function showJob(id) {
 }
 function openModal(content) {
   const modal = document.createElement("div");
-  modal.className = "detail-modal";
-  modal.innerHTML = `<section class="detail-box">${content}</section>`;
-  document.body.append(modal);
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal || event.target.closest("[data-close]"))
-      modal.remove();
+  modal.className = "modal fade detail-modal";
+  modal.tabIndex = -1;
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body detail-box">${content}</div></div></div>`;
+  modal.querySelectorAll("[data-close]").forEach((button) => {
+    button.removeAttribute("data-close");
+    button.setAttribute("data-bs-dismiss", "modal");
+    button.setAttribute("aria-label", "Close");
+    button.setAttribute("type", "button");
   });
+  document.body.append(modal);
+  const instance = new bootstrap.Modal(modal);
+  modal.addEventListener("hidden.bs.modal", () => {
+    instance.dispose();
+    modal.remove();
+  });
+  instance.show();
+  return modal;
 }
 async function showApply(id) {
   if (user.role !== role.SEEKER) return;
   const job = await request(`/jobs/${id}`);
   openModal(
-    `<button class="icon-button float-end" data-close><i class="bi bi-x-lg"></i></button><h2>Apply for ${esc(job.title)}</h2><p class="text-secondary">Choose a resume file. Accepted file types and size are checked by the server.</p><form id="applyForm"><label class="form-label" for="resumeFile">Resume</label><input class="form-control" id="resumeFile" type="file" required accept=".pdf,.doc,.docx"><div class="d-flex justify-content-end gap-2 mt-3"><button class="btn btn-outline-secondary" type="button" data-close>Cancel</button><button class="btn btn-primary">Submit application</button></div></form>`,
+    `<button class="icon-button float-end" data-close><i class="bi bi-x-lg"></i></button><h2>Apply for ${esc(job.title)}</h2><p class="text-secondary">Choose a resume file. Accepted file types and size are checked by the server.</p><form id="applyForm"><label class="form-label" for="resumeFile">Resume</label><input class="form-control" id="resumeFile" type="file" required accept=".pdf,.doc,.docx"><div class="d-flex justify-content-end gap-2 mt-3"><button class="btn btn-outline-secondary" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Submit application</button></div></form>`,
   );
   $("#applyForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData();
     data.append("job_id", id);
     data.append("resume", $("#resumeFile").files[0]);
-    const button = event.currentTarget.querySelector("button[type=submit]");
-    button.disabled = true;
+    const form = event.currentTarget;
+    const button =
+      event.submitter || form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
     try {
       await request("/application/apply", { method: "POST", body: data });
-      document.querySelector(".detail-modal")?.remove();
-      await renderRoute();
+      bootstrap.Modal.getInstance(
+        document.querySelector(".detail-modal"),
+      )?.hide();
+      location.reload();
     } catch (error) {
-      button.disabled = false;
+      if (button) button.disabled = false;
       const info = document.createElement("p");
       info.className = "text-danger mt-3";
       info.textContent = message(error);
-      event.currentTarget.append(info);
+      form.append(info);
     }
   });
 }
@@ -308,8 +319,10 @@ async function showJobForm(job = null) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      document.querySelector(".detail-modal")?.remove();
-      await renderRoute();
+      bootstrap.Modal.getInstance(
+        document.querySelector(".detail-modal"),
+      )?.hide();
+      location.reload();
     } catch (error) {
       const alert = document.createElement("div");
       alert.className = "alert alert-danger mt-3";
@@ -423,7 +436,7 @@ function statusSelect(app) {
   const allowed = transitions[app.status] || [];
   return allowed.length
     ? `<select class="form-select form-select-sm" data-status="${app.id}" aria-label="Update application ${app.id}"><option value="">Change…</option>${allowed.map((value) => `<option value="${value}">${pretty(value)}</option>`).join("")}</select>`
-    : "";
+    : "—";
 }
 function bindStatusActions() {
   main.querySelectorAll("[data-status]").forEach((select) =>
@@ -434,7 +447,7 @@ function bindStatusActions() {
         await request(`/application/${select.dataset.status}/status?${query}`, {
           method: "PATCH",
         });
-        await renderRoute();
+        location.reload();
       } catch (error) {
         alert(message(error));
         select.value = "";
@@ -453,11 +466,7 @@ async function browseJobs() {
     experience_max: $("#experienceMaxFilter")?.value || "",
     salary_min: $("#salaryMinFilter")?.value || "",
     salary_max: $("#salaryMaxFilter")?.value || "",
-    location:
-      user.role === role.RECRUITER
-        ? ""
-        : $("#locationFilter")?.value.trim() || "",
-    status: $("#jobStatusFilter")?.value || "",
+    location: $("#locationFilter")?.value.trim() || "",
     employment_type: $("#typeFilter")?.value || "",
     created_at: $("#createdAtFilter")?.value || "",
   });
@@ -469,7 +478,7 @@ async function browseJobs() {
   const appliedIds = new Set(apps.map((app) => app.job_id));
   const field = (id, label, value, type = "text", step = "1") =>
     `<div class="filter-field"><label for="${id}">${label}</label><input class="form-control" id="${id}" type="${type}" value="${esc(value)}" ${type === "number" ? `min="0" step="${step}"` : ""}></div>`;
-  main.innerHTML = `${heading(user.role === role.RECRUITER ? "Job postings" : user.role === role.ADMIN ? "Job management" : "Browse jobs", "Search current job postings and review the details.", isManager ? `<button class="btn btn-primary" id="createJob"><i class="bi bi-plus-lg me-1"></i>Create job</button>` : "")}<section class="panel"><form class="job-filters" id="searchForm"><div class="filter-primary"><div class="search-wrap"><i class="bi bi-search"></i><input class="form-control" id="jobSearch" placeholder="Search job titles" value="${esc(filters.title)}"></div>${user.role === role.RECRUITER ? `<div class="filter-field"><label for="jobStatusFilter">Job status</label><select class="form-select" id="jobStatusFilter"><option value="">All jobs</option><option value="OPEN" ${filters.status === "OPEN" ? "selected" : ""}>Open</option><option value="CLOSED" ${filters.status === "CLOSED" ? "selected" : ""}>Closed</option></select></div><div class="filter-field"><label for="typeFilter">Employment type</label><select class="form-select" id="typeFilter"><option value="">Any type</option>${["full_time", "part_time", "contract", "internship"].map((value) => `<option value="${value}" ${filters.employment_type === value ? "selected" : ""}>${pretty(value)}</option>`).join("")}</select></div>` : `${field("locationFilter", "Location", filters.location)}<div class="filter-field"><label for="typeFilter">Employment type</label><select class="form-select" id="typeFilter"><option value="">Any type</option>${["full_time", "part_time", "contract", "internship"].map((value) => `<option value="${value}" ${filters.employment_type === value ? "selected" : ""}>${pretty(value)}</option>`).join("")}</select></div>`}</div>${user.role === role.RECRUITER ? "" : `<details class="filter-more" ${Object.values(filters).some(Boolean) ? "open" : ""}><summary><i class="bi bi-sliders me-1"></i>More filters</summary><div class="filter-grid">${field("requirementsFilter", "Requirements keyword", filters.requirements)}${field("qualificationFilter", "Qualification", filters.qualification)}${field("experienceMinFilter", "Minimum experience (years)", filters.experience_min, "number", "0.1")}${field("experienceMaxFilter", "Maximum experience (years)", filters.experience_max, "number", "0.1")}${field("salaryMinFilter", "Minimum salary", filters.salary_min, "number")}${field("salaryMaxFilter", "Maximum salary", filters.salary_max, "number")}${field("createdAtFilter", "Posted on or after", filters.created_at, "date")}</div></details>`}<div class="filter-actions"><button class="btn btn-primary"><i class="bi bi-search me-1"></i>Apply filters</button><button class="btn btn-outline-secondary" type="button" id="clearJobFilters">Clear all</button></div></form>${list.length ? `<div class="job-grid">${list.map((job) => jobCard(job, appliedIds)).join("")}</div>` : empty("bi-search", "No matching jobs", "Try changing your search or filters.")}<div class="pagination-row"><span>Page ${jobPage + 1} · ${list.length} results</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="previousPage" ${jobPage === 0 ? "disabled" : ""}>Previous</button><button class="btn btn-sm btn-outline-secondary" id="nextPage" ${list.length < PAGE_SIZE ? "disabled" : ""}>Next</button></div></div></section>`;
+  main.innerHTML = `${heading(user.role === role.RECRUITER ? "Job postings" : user.role === role.ADMIN ? "Job management" : "Browse jobs", "Search current job postings and review the details.", isManager ? `<button class="btn btn-primary" id="createJob"><i class="bi bi-plus-lg me-1"></i>Create job</button>` : "")}<section class="panel"><form class="job-filters" id="searchForm"><div class="filter-primary"><div class="search-wrap"><i class="bi bi-search"></i><input class="form-control" id="jobSearch" placeholder="Search job titles" value="${esc(filters.title)}"></div>${field("locationFilter", "Location", filters.location)}<div class="filter-field"><label for="typeFilter">Employment type</label><select class="form-select" id="typeFilter"><option value="">Any type</option>${["full_time", "part_time", "contract", "internship"].map((value) => `<option value="${value}" ${filters.employment_type === value ? "selected" : ""}>${pretty(value)}</option>`).join("")}</select></div></div><details class="filter-more" ${Object.values(filters).some(Boolean) ? "open" : ""}><summary><i class="bi bi-sliders me-1"></i>More filters</summary><div class="filter-grid">${field("requirementsFilter", "Requirements keyword", filters.requirements)}${field("qualificationFilter", "Qualification", filters.qualification)}${field("experienceMinFilter", "Minimum experience (years)", filters.experience_min, "number", "0.1")}${field("experienceMaxFilter", "Maximum experience (years)", filters.experience_max, "number", "0.1")}${field("salaryMinFilter", "Minimum salary", filters.salary_min, "number")}${field("salaryMaxFilter", "Maximum salary", filters.salary_max, "number")}${field("createdAtFilter", "Posted on or after", filters.created_at, "date")}</div></details><div class="filter-actions"><button class="btn btn-primary"><i class="bi bi-search me-1"></i>Apply filters</button><button class="btn btn-outline-secondary" type="button" id="clearJobFilters">Clear all</button></div></form>${list.length ? `<div class="job-grid">${list.map((job) => jobCard(job, appliedIds)).join("")}</div>` : empty("bi-search", "No matching jobs", "Try changing your search or filters.")}<div class="pagination-row"><span>Page ${jobPage + 1} · ${list.length} results</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="previousPage" ${jobPage === 0 ? "disabled" : ""}>Previous</button><button class="btn btn-sm btn-outline-secondary" id="nextPage" ${list.length < PAGE_SIZE ? "disabled" : ""}>Next</button></div></div></section>`;
   $("#searchForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     jobPage = 0;
@@ -547,7 +556,7 @@ async function profilePage() {
         });
         user.role = role.SEEKER;
         setUser(user);
-        await renderRoute();
+        await renderPage();
       } catch (error) {
         const alert = document.createElement("div");
         alert.className = "alert alert-danger mt-3";
@@ -598,107 +607,33 @@ async function profilePage() {
   });
 }
 async function recruiterApplicants() {
-  const page = Number(
-    new URLSearchParams(location.search).get("applicantPage") || 0,
-  );
-  const filters = new URLSearchParams({
-    limit: String(PAGE_SIZE),
-    offset: String(page * PAGE_SIZE),
-  });
-  [
-    "search",
-    "status",
-    "qualification",
-    "experience_min",
-    "experience_max",
-    "applied_from",
-    "applied_to",
-  ].forEach((k) => {
-    const el = $("#app-" + k);
-    if (el?.value) filters.set(k, el.value);
-  });
-  applications = await request(`/application/?${filters}`);
+  applications = await loadOwnJobsApplications();
+  let seekers = [];
+  try {
+    seekers = await request("/job-seekers/?limit=100&offset=0");
+  } catch {
+    /* Application rows remain useful without optional profile lookup. */
+  }
+  const seekerById = new Map(seekers.map((person) => [person.id, person]));
   const rows = applications.length
-    ? `<div class="table-wrap"><table class="table"><thead><tr><th>Applicant</th><th>Job</th><th>Qualification / experience</th><th>Applied</th><th>Status</th><th>Resume</th><th>Actions</th></tr></thead><tbody>${applications.map((app) => `<tr><td><strong>${esc(app.applicant_name)}</strong><div>${esc(app.applicant_email || "—")}</div></td><td>${esc(app.job_title)}</td><td>${esc(app.qualification || "—")} · ${app.experience_years == null ? "—" : esc(app.experience_years + " yrs")}</td><td>${date(app.applied_at)}</td><td>${statusBadge(app.status)}<div class="mt-2">${statusSelect(app)}</div></td><td><a class="btn btn-sm btn-outline-primary" href="#" data-resume="${app.id}">${esc((app.resume_filename || "").replaceAll("_", " "))}</a></td><td><button class="btn btn-sm btn-outline-secondary" data-app-detail="${app.id}">Details</button></td></tr>`).join("")}</tbody></table></div>`
+    ? `<div class="table-wrap"><table class="table"><thead><tr><th>Applicant</th><th>Job seeker ID</th><th>Job ID</th><th>Resume</th><th>Applied</th><th>Status</th><th>Next step</th></tr></thead><tbody>${applications
+        .map((app) => {
+          const person = seekerById.get(app.job_seeker_id);
+          return `<tr><td>${person ? esc(person.full_name) : "Applicant"}</td><td>#${app.job_seeker_id}</td><td>#${app.job_id}</td><td>${esc(app.resume_filename)}</td><td>${date(app.applied_at)}</td><td>${statusBadge(app.status)}</td><td>${statusSelect(app)}</td></tr>`;
+        })
+        .join("")}</tbody></table></div>`
     : empty(
         "bi-people",
-        "No applicants found",
-        "Try adjusting your search or filters.",
+        "No applicants yet",
+        "Applications for your job postings will appear here.",
       );
-  main.innerHTML = `${heading("Applicants", "Review applications for your job postings and update their status.")}<section class="panel"><form id="appFilters" class="filter-grid"><input class="form-control" id="app-search" placeholder="Name, email or job"><select class="form-select" id="app-status"><option value="">Any status</option>${["APPLIED", "UNDER_REVIEW", "SHORTLISTED", "SELECTED", "REJECTED"].map((s) => `<option>${s}</option>`).join("")}</select><input class="form-control" id="app-qualification" placeholder="Qualification"><input class="form-control" id="app-experience_min" type="number" min="0" placeholder="Min years"><input class="form-control" id="app-experience_max" type="number" min="0" placeholder="Max years"><input class="form-control" id="app-applied_from" type="date"><input class="form-control" id="app-applied_to" type="date"><button class="btn btn-primary">Search</button></form>${rows}<div class="pagination-row"><span>${applications.length} results · page ${page + 1}</span><div><button class="btn btn-sm btn-outline-secondary" id="appPrev" ${page === 0 ? "disabled" : ""}>Previous</button> <button class="btn btn-sm btn-outline-secondary" id="appNext" ${applications.length < PAGE_SIZE ? "disabled" : ""}>Next</button></div></div></section>`;
-  main.querySelectorAll("[data-resume]").forEach((a) =>
-    a.addEventListener("click", async (e) => {
-      e.preventDefault();
-      try {
-        const response = await apiRequest(
-          `/application/${a.dataset.resume}/resume`,
-        );
-        if (!response.ok) throw new Error("Resume access failed");
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        window.open(url, "_blank");
-      } catch (err) {
-        Swal.fire({ icon: "error", text: message(err) });
-      }
-    }),
-  );
-  main.querySelector("#appFilters").addEventListener("submit", (e) => {
-    e.preventDefault();
-    history.replaceState({}, "", "?view=applicants&applicantPage=0");
-    recruiterApplicants().catch(setError);
-  });
-  $("#appPrev").onclick = () => {
-    if (page > 0) {
-      history.replaceState(
-        {},
-        "",
-        `?view=applicants&applicantPage=${page - 1}`,
-      );
-      recruiterApplicants();
-    }
-  };
-  $("#appNext").onclick = () => {
-    history.replaceState({}, "", `?view=applicants&applicantPage=${page + 1}`);
-    recruiterApplicants();
-  };
-  main.querySelectorAll("[data-app-detail]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        const a = applications.find(
-          (x) => x.id === Number(b.dataset.appDetail),
-        );
-        await Swal.fire({
-          title: esc(a.applicant_name),
-          html: `<p>${esc(a.applicant_email || "—")} · ${esc(a.phone || "—")}</p><p>${esc(a.qualification || "—")} · ${esc(a.specialization || "—")}</p><p>${esc(a.experience_years ?? "—")} yrs · ${esc(a.current_company || "—")} · ${esc(a.current_designation || "—")}</p><p>${esc(a.job_title)} · ${date(a.applied_at)}</p><a href="#" data-modal-resume="${a.id}">Preview / download resume</a>`,
-        });
-      }),
-  );
+  main.innerHTML = `${heading("Applicants", "Review applications for your job postings and update their status.")}${panel("Applicant pipeline", rows)}`;
   bindStatusActions();
 }
-async function renderRoute() {
-  const view = new URLSearchParams(location.search).get("view") || "overview";
-  const allowed = (menus[user.role] || menus.user).map(([key]) => key);
-  if (!allowed.includes(view)) {
-    go("overview");
-    return;
-  }
-  configureNav(view);
-  $("#pageCrumb").textContent = pretty(view);
-  main.innerHTML = `<div class="loading-state"><span class="spinner-border spinner-border-sm me-2"></span>Loading your workspace…</div>`;
-  try {
-    if (view === "overview") await overview();
-    else if (view === "jobs") await browseJobs();
-    else if (view === "applications" && user.role === role.SEEKER)
-      await applicationsPage();
-    else if (view === "applicants" && user.role === role.RECRUITER)
-      await recruiterApplicants();
-    else if (view === "applications" && user.role === role.ADMIN)
-      await applicationsPage();
-    else await profilePage();
-  } catch (error) {
-    setError(error);
-  }
-  main.focus({ preventScroll: true });
+async function renderPage() {
+  document.querySelector("#pageCrumb").textContent = pretty("applications");
+  main.innerHTML = `<div class="loading-state"><span class="spinner-border spinner-border-sm me-2"></span>Loading your workspace...</div>`;
+  try { await applicationsPage(); } catch (error) { setError(error); }
 }
 
 async function start() {
@@ -711,42 +646,29 @@ async function start() {
       clearAuthState();
     }
   }
-  if (
-    !getAccessToken() ||
-    !user ||
-    !menus[user.role] ||
-    !allowedRoles.includes(user.role)
-  ) {
+  if (!getAccessToken() || !user) {
+    failRedirect();
+    return;
+  }
+  try {
+    const account = await request("/auth/me");
+    user = account;
+    setCurrentUser(account);
+  } catch (error) {
+    setError(error);
+    return;
+  }
+  if (!menus[user.role] || !allowedRoles.includes(user.role)) {
     failRedirect();
     return;
   }
   setUser(user);
-  await renderRoute();
+  await renderPage();
 }
-window.addEventListener("popstate", renderRoute);
-$("#menuToggle").addEventListener("click", () => {
-  $("#sidebar").classList.add("open");
-  $("#sidebarScrim").classList.add("open");
-});
-$("#sidebarScrim").addEventListener("click", () => {
-  $("#sidebar").classList.remove("open");
-  $("#sidebarScrim").classList.remove("open");
-});
-$("#logoutButton").addEventListener("click", async () => {
-  const result = await Swal.fire({
-    title: "Sign out?",
-    text: "Are you sure you want to sign out of your account?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonText: "Sign out",
-    cancelButtonText: "Stay signed in",
-    confirmButtonColor: "#dc3545",
-    reverseButtons: true,
-  });
+window.hiretrackComponentsReady.then(start);
 
-  if (!result.isConfirmed) return;
 
-  clearAuthState();
-  location.replace("../index.html");
-});
-start();
+
+
+
+

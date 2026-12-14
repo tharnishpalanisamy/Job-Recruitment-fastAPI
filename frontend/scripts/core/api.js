@@ -7,6 +7,22 @@ import {
 
 export const BASE_URL = "http://127.0.0.1:8000/api/v1";
 
+export async function request(endpoint, options = {}) {
+  let response;
+  try {
+    response = await apiRequest(endpoint, options);
+  } catch {
+    throw new Error("Could not reach the server. Check your connection and try again.");
+  }
+  if (!response.ok) {
+    let body = {};
+    try { body = await response.json(); } catch { /* empty response */ }
+    throw new Error(Array.isArray(body.detail) ? body.detail.map((item) => item.msg).join("; ") : body.detail || `Request failed (${response.status}).`);
+  }
+  if (response.status === 204) return null;
+  return response.json();
+}
+
 let refreshPromise = null;
 
 async function refreshAccessToken(failedToken) {
@@ -101,3 +117,4 @@ export async function apiRequest(endpoint, options = {}) {
 
   return makeRequest(newToken);
 }
+
