@@ -1,5 +1,24 @@
 import { apiRequest } from "./api.js";
 import { setCurrentUser, setAccessToken } from "./authStore.js";
+
+document.querySelectorAll(".password-toggle[data-password-target]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const passwordInput = document.getElementById(button.dataset.passwordTarget);
+    if (!passwordInput) return;
+
+    const shouldShow = passwordInput.type === "password";
+    passwordInput.type = shouldShow ? "text" : "password";
+    button.setAttribute("aria-pressed", String(shouldShow));
+    button.setAttribute("aria-label", shouldShow ? "Hide password" : "Show password");
+
+    const icon = button.querySelector("i");
+    if (icon) {
+      icon.classList.toggle("bi-eye", !shouldShow);
+      icon.classList.toggle("bi-eye-slash", shouldShow);
+    }
+  });
+});
+
 const loginButton = document.getElementById("loginSubmit");
 const signupButton = document.getElementById("signupSubmit");
 const loginForm = document.getElementById("loginForm");
@@ -71,7 +90,13 @@ async function login(event) {
     console.log(data);
     setAccessToken(data.access_token);
     setCurrentUser(data.user);
-    window.location.href = "dashboard.html";
+    const dashboardByRole = {
+      user: "pages/user-dashboard.html",
+      job_seeker: "pages/user-dashboard.html",
+      recruiter: "pages/recruiter-dashboard.html",
+      admin: "pages/admin-dashboard.html",
+    };
+    window.location.href = dashboardByRole[data.user.role] || "pages/user-dashboard.html";
     return data;
   } catch (error) {
     showAuthToast("error", "Could not reach the server. Please try again.");

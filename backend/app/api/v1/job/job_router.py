@@ -38,7 +38,7 @@ async def get_all_jobs(
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ) -> list[JobListResponse]:
-    return await service.get_all_jobs(filters, limit, offset)
+    return await service.get_all_jobs(filters, limit, offset, user)
 
 
 @router.get("/{job_id}", summary="Get job by id", response_model=JobResponse)

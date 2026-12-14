@@ -26,9 +26,17 @@ class JobService:
         return result
 
     async def get_all_jobs(
-        self, filters: JobFilterParams, limit: int, offset: int
+        self, filters: JobFilterParams, limit: int, offset: int, user: User | None = None
     ) -> list[Job]:
-        result = await self.job_repository.get_all(filters, limit, offset)
+        recruiter_id = (
+            user.id if user is not None and user.role == UserRole.RECRUITER else None
+        )
+        if recruiter_id is None:
+            result = await self.job_repository.get_all(filters, limit, offset)
+        else:
+            result = await self.job_repository.get_all(
+                filters, limit, offset, recruiter_id
+            )
 
         return result
 

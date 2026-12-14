@@ -20,11 +20,13 @@ class JobRepository:
         return job
 
     async def get_all(
-        self, filters: JobFilterParams, limit: int, offset: int
+        self, filters: JobFilterParams, limit: int, offset: int, created_by: int | None = None
     ) -> list[Job]:
         query = select(Job)
 
         conditions = []
+        if created_by is not None:
+            conditions.append(Job.created_by == created_by)
         if filters.title is not None:
             conditions.append(Job.title.ilike(f"%{filters.title}%"))
         if filters.requirements is not None:
