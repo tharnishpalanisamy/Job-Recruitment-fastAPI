@@ -227,7 +227,7 @@ async function loadDashboard() {
 }
 
 async function startDashboard() {
-  await window.hiretrackComponentsReady;
+  await window.hiretrackComponentsReady; 
 
   const user = requireRole(["user"]);
   if (!user) return;

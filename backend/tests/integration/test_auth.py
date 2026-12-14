@@ -18,6 +18,20 @@ async def test_signup_success(client):
 
 
 @pytest.mark.asyncio
+async def test_signup_stores_email_lowercase(client):
+    payload = {
+        "username": "caseuser",
+        "email": "CaseUser@Example.COM",
+        "password": "Test@123",
+    }
+
+    response = await client.post(f"{AUTH_URL}/signup", json=payload)
+
+    assert response.status_code == 201
+    assert response.json()["email"] == "caseuser@example.com"
+
+
+@pytest.mark.asyncio
 async def test_signup_duplicate_email(client):
 
     payload = {

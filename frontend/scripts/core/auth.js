@@ -2,11 +2,6 @@ import { apiRequest } from "./api.js";
 import { setCurrentUser, setAccessToken } from "./authStore.js";
 const savedToken = sessionStorage.getItem("hiretrackAccessToken");
 const savedUser = JSON.parse(sessionStorage.getItem("hiretrackUser") || "null");
-if (savedToken && savedUser) {
-  const savedPages = { user: "pages/user/dashboard.html", job_seeker: "pages/job-seeker/dashboard.html", recruiter: "pages/recruiter/dashboard.html", admin: "pages/admin/dashboard.html" };
-  if (savedPages[savedUser.role]) window.location.replace(savedPages[savedUser.role]);
-}
-
 document.querySelectorAll(".password-toggle[data-password-target]").forEach((button) => {
   button.addEventListener("click", () => {
     const passwordInput = document.getElementById(button.dataset.passwordTarget);
@@ -125,7 +120,7 @@ async function signup(event) {
   event.preventDefault();
 
   const username = signupUsername.value.trim();
-  const email = signupEmail.value.trim();
+  const email = signupEmail.value.trim().toLowerCase();
   const password = signupPassword.value;
   const confirmPassword = signupConfirmPassword.value;
 

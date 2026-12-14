@@ -31,7 +31,10 @@ async function createJobSeekerProfile(event) {
     if (!payload[name]) payload[name] = null;
   });
 
+  const originalButtonContent = submitButton.innerHTML;
   submitButton.disabled = true;
+  submitButton.setAttribute("aria-busy", "true");
+  submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Creating profile…';
   document.querySelector("#profileMessage").hidden = true;
 
   try {
@@ -40,12 +43,18 @@ async function createJobSeekerProfile(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    // The dashboard role guard reads the cached account. Reflect the role
+    // promotion completed by the successful profile creation request.
+    const currentUser = JSON.parse(sessionStorage.getItem("hiretrackUser") || "null");
+    if (currentUser) setCurrentUser({ ...currentUser, role: "job_seeker" });
     form.hidden = true;
     document.querySelector("#profileNextStep").hidden = false;
     showMessage("Your job seeker profile was created successfully.", "success");
   } catch (error) {
     showMessage(error.message || "Could not create your profile. Please try again.", "danger");
     submitButton.disabled = false;
+    submitButton.removeAttribute("aria-busy");
+    submitButton.innerHTML = originalButtonContent;
   }
 }
 

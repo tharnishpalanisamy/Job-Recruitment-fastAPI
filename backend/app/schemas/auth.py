@@ -8,6 +8,13 @@ class UserCreate(BaseModel):
     email: EmailStr = Field(min_length=5, max_length=255)
     password: str = Field(min_length=8, max_length=50)
 
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        if isinstance(value, str):
+            return value.lower()
+        return value
+
     @field_validator("password")
     @classmethod
     def validate_password(cls, value: str) -> str:
