@@ -11,9 +11,23 @@
 <body data-role="admin" data-view="users">
   <div class="app-shell">
     <div data-component="sidebar"></div>
-    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1"></main></div>
+    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1">
+      <div class="page-heading"><div><h1>User management</h1><p>Create accounts, update roles, deactivate accounts, and remove accounts without linked recruitment data.</p></div><button class="btn btn-primary" id="createAdminUser" type="button"><i class="bi bi-person-plus me-1"></i>Add user</button></div>
+      <div class="alert alert-danger" id="usersError" role="alert" hidden></div>
+      <section class="panel" aria-label="User accounts">
+        <form id="userFilters" class="job-filters"><div class="filter-primary"><div class="filter-field"><label for="userSearch">Search name or email</label><input class="form-control" id="userSearch"></div><div class="filter-field"><label for="userRoleFilter">Role</label><select class="form-select" id="userRoleFilter"><option value="">All roles</option><option value="user">User</option><option value="job_seeker">Job seeker</option><option value="recruiter">Recruiter</option><option value="admin">Admin</option></select></div><div class="filter-actions"><button class="btn btn-primary" type="submit">Search</button></div></div></form>
+        <div class="empty-state" id="usersEmpty" hidden>No users found. Try another search or role filter.</div>
+        <div class="table-wrap" id="usersTable"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Account</th><th>Created</th><th>Actions</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="loading-state">Loading users…</td></tr></tbody></table></div>
+        <div class="pagination-row"><span id="userPageSummary">Loading…</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="previousUsers" type="button" disabled>Previous</button><button class="btn btn-sm btn-outline-secondary" id="nextUsers" type="button" disabled>Next</button></div></div>
+      </section>
+    </main></div>
   </div>
   <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <div class="modal fade" id="newUserModal" tabindex="-1" aria-labelledby="newUserTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body detail-box">
+    <div class="d-flex justify-content-between"><h2 id="newUserTitle">Create account</h2><button class="icon-button" type="button" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+    <div class="alert alert-danger" id="newUserError" role="alert" hidden></div>
+    <form id="newUserForm"><div class="form-grid"><div class="form-group"><label for="newUsername">Username</label><input class="form-control" id="newUsername" name="username" required minlength="3" maxlength="50"></div><div class="form-group"><label for="newEmail">Email</label><input class="form-control" id="newEmail" name="email" type="email" required></div><div class="form-group"><label for="newPassword">Temporary password</label><input class="form-control" id="newPassword" name="password" type="password" required minlength="8" maxlength="50"></div><div class="form-group"><label for="newRole">Role</label><select class="form-select" id="newRole" name="role"><option value="user">User</option><option value="job_seeker">Job seeker</option><option value="recruiter">Recruiter</option><option value="admin">Admin</option></select></div></div><button class="btn btn-primary mt-3" id="newUserSubmit" type="submit">Create account</button></form>
+  </div></div></div></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script type="module" src="../../scripts/core/components.js"></script>

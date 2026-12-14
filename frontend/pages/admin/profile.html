@@ -11,7 +11,13 @@
 <body data-role="admin" data-view="profile">
   <div class="app-shell">
     <div data-component="sidebar"></div>
-    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1"></main></div>
+    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1">
+      <div class="page-heading"><div><h1>Profile / settings</h1><p>View the account details for your admin workspace.</p></div></div>
+      <div class="alert alert-danger" id="profileError" role="alert" hidden></div>
+      <section class="panel" aria-labelledby="adminAccountHeading"><div class="panel-head"><h2 id="adminAccountHeading">Account</h2></div>
+        <div class="profile-grid"><div><span class="field-label">Username</span><div class="field-value" id="accountUsername">Loading…</div></div><div><span class="field-label">Email</span><div class="field-value" id="accountEmail">Loading…</div></div><div><span class="field-label">Role</span><div class="field-value" id="accountRole">Admin</div></div></div>
+      </section>
+    </main></div>
   </div>
   <div class="sidebar-scrim" id="sidebarScrim"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

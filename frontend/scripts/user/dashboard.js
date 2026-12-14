@@ -9,7 +9,7 @@ const moneyFormat = new Intl.NumberFormat("en-IN", {
 });
 
 function showUser(user) {
-  const name = user.username || user.email || "Account";
+  const name = user.username || "Account";
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "User";
@@ -55,7 +55,6 @@ function addJobMeta(container, icon, label) {
   const item = document.createElement("span");
   const symbol = document.createElement("i");
   symbol.className = `bi ${icon}`;
-  symbol.setAttribute("aria-hidden", "true");
   item.append(symbol, document.createTextNode(` ${label}`));
   container.appendChild(item);
 }
@@ -66,7 +65,6 @@ function showEmptyJobs() {
 
   const icon = document.createElement("i");
   icon.className = "bi bi-briefcase";
-  icon.setAttribute("aria-hidden", "true");
 
   const title = document.createElement("strong");
   title.textContent = "No jobs found";
@@ -98,7 +96,6 @@ function renderJobs(jobs) {
     icon.className = "job-icon";
     const briefcase = document.createElement("i");
     briefcase.className = "bi bi-briefcase";
-    briefcase.setAttribute("aria-hidden", "true");
     icon.appendChild(briefcase);
 
     const summary = document.createElement("div");

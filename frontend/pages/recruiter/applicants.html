@@ -11,9 +11,50 @@
 <body data-role="recruiter" data-view="applicants">
   <div class="app-shell">
     <div data-component="sidebar"></div>
-    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1"></main></div>
+    <div class="main-column">
+      <div data-component="navbar"></div>
+      <main class="content" id="mainContent" tabindex="-1">
+        <div class="page-heading"><div><h1>Applicants</h1><p>Review applications for your job postings and update their status.</p></div></div>
+        <div class="alert alert-danger" id="applicantsError" role="alert" hidden></div>
+        <section class="panel" aria-label="Applicant pipeline">
+          <form id="applicantFilters" class="filter-grid">
+            <div class="filter-field"><label for="appSearch">Name, email or job</label><input class="form-control" id="appSearch" name="search"></div>
+            <div class="filter-field"><label for="appStatus">Application status</label><select class="form-select" id="appStatus" name="status"><option value="">Any status</option><option value="APPLIED">Applied</option><option value="UNDER_REVIEW">Under review</option><option value="SHORTLISTED">Shortlisted</option><option value="SELECTED">Selected</option><option value="REJECTED">Rejected</option></select></div>
+            <div class="filter-field"><label for="appQualification">Qualification</label><input class="form-control" id="appQualification" name="qualification"></div>
+            <div class="filter-field"><label for="appExperienceMin">Minimum experience (years)</label><input class="form-control" id="appExperienceMin" name="experience_min" type="number" min="0" step="0.1"></div>
+            <div class="filter-field"><label for="appExperienceMax">Maximum experience (years)</label><input class="form-control" id="appExperienceMax" name="experience_max" type="number" min="0" step="0.1"></div>
+            <div class="filter-field"><label for="appAppliedFrom">Applied from</label><input class="form-control" id="appAppliedFrom" name="applied_from" type="date"></div>
+            <div class="filter-field"><label for="appAppliedTo">Applied to</label><input class="form-control" id="appAppliedTo" name="applied_to" type="date"></div>
+            <div class="filter-actions"><button class="btn btn-primary" type="submit">Search</button><a class="btn btn-outline-secondary" href="applicants.html">Clear filters</a></div>
+          </form>
+          <div id="applicantResults" aria-busy="true">
+            <div class="empty-state" id="applicantsEmpty" hidden>No applicants found. Try adjusting your search or filters.</div>
+            <div class="table-wrap" id="applicantTable"><table class="table"><thead><tr><th>Applicant</th><th>Job</th><th>Qualification / experience</th><th>Applied</th><th>Status</th><th>Resume</th><th>Actions</th></tr></thead><tbody id="applicantRows"><tr><td colspan="7" class="loading-state">Loading applicants…</td></tr></tbody></table></div>
+          </div>
+          <div class="d-flex justify-content-center mt-3" id="retryApplicantsRow" hidden><button class="btn btn-outline-primary" id="retryApplicants" type="button">Try again</button></div>
+          <div class="pagination-row"><span id="applicantPageSummary">Loading…</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="applicantPrevious" type="button" disabled>Previous</button><button class="btn btn-sm btn-outline-secondary" id="applicantNext" type="button" disabled>Next</button></div></div>
+        </section>
+      </main>
+    </div>
   </div>
   <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <div class="modal fade" id="applicantDetailsModal" tabindex="-1" aria-labelledby="applicantName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body detail-box">
+      <div class="d-flex justify-content-between"><div><h2 id="applicantName">Applicant</h2><p id="applicantEmail" class="text-secondary"></p></div><button class="icon-button" type="button" data-bs-dismiss="modal" aria-label="Close applicant details"><i class="bi bi-x-lg"></i></button></div>
+      <div class="profile-grid">
+        <div><span class="field-label">Phone</span><div class="field-value" id="applicantPhone">—</div></div>
+        <div><span class="field-label">Qualification</span><div class="field-value" id="applicantQualification">—</div></div>
+        <div><span class="field-label">Specialization</span><div class="field-value" id="applicantSpecialization">—</div></div>
+        <div><span class="field-label">Experience</span><div class="field-value" id="applicantExperience">—</div></div>
+        <div><span class="field-label">Current company</span><div class="field-value" id="applicantCompany">—</div></div>
+        <div><span class="field-label">Current designation</span><div class="field-value" id="applicantDesignation">—</div></div>
+        <div><span class="field-label">Job</span><div class="field-value" id="applicantJob">—</div></div>
+        <div><span class="field-label">Applied</span><div class="field-value" id="applicantApplied">—</div></div>
+        <div><span class="field-label">Status</span><div class="field-value" id="applicantDetailStatus"></div></div>
+      </div>
+      <button class="btn btn-outline-primary mt-3" id="applicantResume" type="button">Open resume</button>
+    </div></div></div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script type="module" src="../../scripts/core/components.js"></script>
