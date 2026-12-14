@@ -19,10 +19,89 @@
       <div data-component="sidebar"></div>
       <div class="main-column">
         <div data-component="navbar"></div>
-        <main class="content" id="mainContent" tabindex="-1"></main>
+        <main class="content" id="mainContent" tabindex="-1">
+          <div class="page-heading">
+            <div>
+              <h1>Your dashboard</h1>
+              <p id="welcomeMessage">A quick look at jobs and hiring activity.</p>
+            </div>
+          </div>
+
+          <div class="alert alert-danger error-state" id="dashboardError" role="alert" hidden>
+            <p class="mb-3" id="dashboardErrorText"></p>
+            <button class="btn btn-outline-danger" id="retryDashboard" type="button">Try again</button>
+          </div>
+
+          <div id="dashboardContent">
+            <section class="stat-grid" aria-label="Recruitment statistics">
+              <article class="stat-card">
+                <div class="stat-title">Open jobs</div>
+                <div class="stat-value" id="jobCount">—</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-title">Selected applications</div>
+                <div class="stat-value" id="selectedCount">—</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-title">Recruiters</div>
+                <div class="stat-value" id="recruiterCount">—</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-title">Jobs created today</div>
+                <div class="stat-value" id="jobsCreatedTodayCount">—</div>
+              </article>
+            </section>
+
+            <div class="alert-inline">
+              <strong>Looking to apply?</strong>
+              Create a job seeker profile to unlock applications and tracking.
+              <a class="btn btn-sm btn-primary ms-2" href="profile.html">Create profile</a>
+            </div>
+
+            <section class="panel" aria-labelledby="recentJobsHeading">
+              <div class="panel-head">
+                <h2 id="recentJobsHeading">Recently posted jobs</h2>
+                <a class="btn btn-sm btn-outline-primary" href="jobs.html">Browse all</a>
+              </div>
+              <div class="job-grid" id="recentJobs" aria-live="polite">
+                <div class="loading-state">Loading recently posted jobs…</div>
+              </div>
+            </section>
+          </div>
+        </main>
       </div>
     </div>
     <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <div class="modal fade detail-modal" id="jobDetailsModal" tabindex="-1" aria-labelledby="jobDetailsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-body detail-box">
+            <div class="d-flex justify-content-between gap-3">
+              <div>
+                <h2 id="jobDetailsTitle">Job details</h2>
+                <p class="text-secondary" id="jobDetailsSummary"></p>
+              </div>
+              <button class="icon-button" type="button" data-bs-dismiss="modal" aria-label="Close job details">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="job-meta">
+              <span class="badge-status" id="jobDetailsStatus"></span>
+              <span id="jobDetailsType"></span>
+              <span id="jobDetailsSalary"></span>
+              <span id="jobDetailsExperience"></span>
+            </div>
+            <p class="text-danger" id="jobDetailsError" role="alert" hidden></p>
+            <h3 class="fs-6 mt-4">About the role</h3>
+            <p id="jobDetailsDescription"></p>
+            <h3 class="fs-6 mt-4">Requirements</h3>
+            <p id="jobDetailsRequirements"></p>
+            <p class="text-small"><span id="jobDetailsVacancies"></span> · <span id="jobDetailsPosted"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="../../scripts/core/components.js"></script>
