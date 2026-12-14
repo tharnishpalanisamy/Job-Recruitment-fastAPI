@@ -50,7 +50,7 @@ const loginEmail = document.getElementById("loginEmail");
 const loginPassword = document.getElementById("loginPassword");
 async function login(event) {
   event.preventDefault();
-  const email = loginEmail.value.trim();
+  const email = loginEmail.value.trim().toLowerCase();
   const password = loginPassword.value;
 
   if (!emailRegex.test(email)) {
