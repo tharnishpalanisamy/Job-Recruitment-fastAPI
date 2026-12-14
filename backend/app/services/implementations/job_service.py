@@ -4,9 +4,9 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core import UserRole
+from app.core import JobStatus, UserRole
 from app.exceptions import JobNotFoundException, NotAuthorizedException
-from app.models import Application, Job, User
+from app.models import AdminAuditLog, Application, Job, User
 from app.repositories.protocols import JobRepositoryProtocol
 from app.schemas import JobCreate, JobFilterParams, JobUpdate
 
@@ -22,6 +22,8 @@ class JobService:
         job = Job(**job_data.model_dump(), created_by=user.id)
 
         result = await self.job_repository.create(job)
+        if user.role == UserRole.ADMIN:
+            self.db.add(AdminAuditLog(admin_id=user.id, action="job.created", entity_type="job", entity_id=result.id, details={"title": result.title}))
         await self.db.commit()
         return result
 
@@ -57,8 +59,14 @@ class JobService:
             raise JobNotFoundException(f"Job posting with id {job_id} not found!")
 
         fields = job_data.model_dump(exclude_unset=True)
+        if user.role == UserRole.ADMIN and "status" in fields:
+            requested_status = fields["status"]
+            if requested_status == JobStatus.OPEN and existing_job.vacancies <= 0:
+                raise NotAuthorizedException("Add at least one vacancy before reopening this job")
 
         result = await self.job_repository.update(existing_job, fields)
+        if user.role == UserRole.ADMIN and fields:
+            self.db.add(AdminAuditLog(admin_id=user.id, action="job.updated", entity_type="job", entity_id=job_id, details={key: value.value if hasattr(value, "value") else value for key, value in fields.items()}))
         await self.db.commit()
 
         return result
@@ -83,6 +91,8 @@ class JobService:
         resume_paths = result.all()
 
         await self.job_repository.delete_by_id(job_id)
+        if user.role == UserRole.ADMIN:
+            self.db.add(AdminAuditLog(admin_id=user.id, action="job.deleted", entity_type="job", entity_id=job_id, details={"title": existing_job.title}))
         await self.db.commit()
 
         for resume_path in resume_paths:

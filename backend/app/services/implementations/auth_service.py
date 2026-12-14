@@ -36,6 +36,8 @@ class AuthService:
 
         if not authenticated:
             raise InvalidCredentialsException("Invalid username or password ")
+        if not user.is_active:
+            raise InvalidCredentialsException("This account has been deactivated")
 
         access_token = create_access_token(user.id, user.role)
 
@@ -80,6 +82,8 @@ class AuthService:
             raise InvalidRefreshTokenException(
                 "This refresh token is no longer valid. Please sign in again."
             )
+        if not user.is_active:
+            raise InvalidRefreshTokenException("This account has been deactivated")
 
         access_token = create_access_token(user.id, user.role)
 

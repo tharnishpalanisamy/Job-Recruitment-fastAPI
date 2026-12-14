@@ -1,7 +1,8 @@
 from typing import Annotated
 
 from app.core import clear_refresh_cookie, set_refresh_cookie
-from app.dependencies import get_auth_service
+from app.dependencies import get_auth_service, get_current_user
+from app.models import User
 from app.exceptions import InvalidRefreshTokenException
 from app.schemas import (
     LoginResponse,
@@ -15,6 +16,13 @@ from fastapi import APIRouter, Body, Depends, Request, Response, status
 from app.core.config import setting
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+@router.get("/me", response_model=UserResponse, summary="Get current account")
+async def get_current_account(
+    user: Annotated[User, Depends(get_current_user)],
+) -> User:
+    return user
 
 
 @router.post(

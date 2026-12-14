@@ -13,7 +13,7 @@ from app.exceptions import (
     JobProfileNotFoundException,
     NotAuthorizedException,
 )
-from app.models import Application, User
+from app.models import AdminAuditLog, Application, User
 from app.repositories.protocols import (
     ApplicationRepositoryProtocol,
     JobRepositoryProtocol,
@@ -124,14 +124,32 @@ class ApplicationService:
                 )
         return result
 
-    async def get_current_user_applications(self, user: User) -> list[Application]:
+    async def get_current_user_applications(self, user: User) -> list[dict]:
         job_seeker = await self.job_seeker_repository.get_by_user_id(user.id)
         if job_seeker is None:
             raise JobProfileNotFoundException("User do not have a job seeker profile ")
-        result = await self.application_repository.get_all_by_job_seeker_id(
+        result = await self.application_repository.get_detailed_by_job_seeker_id(
             job_seeker.id
         )
-        return result
+        return [
+            {
+                "id": app.id, "job_id": app.job_id, "job_seeker_id": app.job_seeker_id,
+                "resume_filename": app.resume_filename, "status": app.status,
+                "applied_at": app.applied_at,
+                "applicant_name": seeker.full_name if seeker else (person.username if person else "Applicant"),
+                "applicant_email": person.email if person else None,
+                "phone": seeker.phone if seeker else None,
+                "date_of_birth": seeker.date_of_birth if seeker else None,
+                "qualification": seeker.qualification if seeker else None,
+                "specialization": seeker.specialization if seeker else None,
+                "experience_years": float(seeker.experience_years) if seeker else None,
+                "current_company": seeker.current_company if seeker else None,
+                "current_designation": seeker.current_designation if seeker else None,
+                "current_salary": seeker.current_salary if seeker else None,
+                "job_title": job.title,
+            }
+            for app, job, seeker, person in result
+        ]
 
     async def get_all_applications(
         self, user: User, job_id: int | None, limit: int, offset: int,
@@ -191,11 +209,12 @@ class ApplicationService:
 
         if job is None:
             raise JobNotFoundException(f"Job with id {application.job_id} not found !")
-        if job.created_by != user.id:
+        if user.role == UserRole.RECRUITER and job.created_by != user.id:
             raise NotAuthorizedException(
                 "You are not allowed to perform this operation "
             )
         title = job.title
+        previous_status = ApplicationStatus(application.status)
 
         self._validate_status_transition(
             ApplicationStatus(application.status),
@@ -210,6 +229,9 @@ class ApplicationService:
             await self.job_repository.reduce_vacancy(job)
 
         result = await self.application_repository.update_status(application, status)
+
+        if user.role == UserRole.ADMIN:
+            self.db.add(AdminAuditLog(admin_id=user.id, action="application.status_changed", entity_type="application", entity_id=application_id, details={"from": previous_status.value, "to": status.value, "job_id": job.id}))
 
         await self.db.commit()
 

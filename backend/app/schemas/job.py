@@ -109,6 +109,7 @@ class JobUpdate(BaseModel):
     location: str | None = Field(min_length=2, max_length=150, default=None)
 
     vacancies: int | None = Field(ge=1, default=None)
+    status: JobStatus | None = None
 
     @model_validator(mode="after")
     def validate_ranges(self) -> "JobUpdate":

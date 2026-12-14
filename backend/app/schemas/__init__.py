@@ -1,4 +1,4 @@
-from .application import ApplicationDetailedResponse, ApplicationResponse
+from .application import ApplicationDetailedResponse, ApplicationResponse, CurrentUserApplicationResponse
 from .auth import RefreshTokenRequest, UserCreate, UserLogin
 from .dashboard import (
     AdminDashboardStats,
@@ -13,12 +13,16 @@ from .job_seeker import (
     JobSeekerResponse,
     JobSeekerUpdate,
 )
-from .user import LoginResponse, UserResponse
+from .user import AdminAuditLogResponse, AdminUserCreate, AdminUserUpdate, LoginResponse, UserResponse
 
 __all__ = [
     "AdminDashboardStats",
+    "AdminAuditLogResponse",
+    "AdminUserCreate",
+    "AdminUserUpdate",
     "ApplicationDetailedResponse",
     "ApplicationResponse",
+    "CurrentUserApplicationResponse",
     "JobCreate",
     "JobFilterParams",
     "JobListResponse",

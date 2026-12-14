@@ -1,8 +1,8 @@
-from sqlalchemy import select, update
+from sqlalchemy import delete, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import UserRole
-from app.models import User
+from app.models import RefreshToken, User
 
 
 class UserRepository:
@@ -30,3 +30,29 @@ class UserRepository:
         query = update(User).where(User.id == id).values(role=role).returning(User)
         result = await self.db.execute(query)
         return result.scalar_one_or_none()
+
+    async def list_users(self, limit: int, offset: int, search: str | None = None, role: UserRole | None = None) -> list[User]:
+        query = select(User)
+        if role is not None:
+            query = query.where(User.role == role)
+        if search:
+            term = f"%{search.strip()}%"
+            query = query.where(or_(User.username.ilike(term), User.email.ilike(term)))
+        result = await self.db.execute(query.order_by(User.id.desc()).limit(limit).offset(offset))
+        return list(result.scalars().all())
+
+    async def update_user(self, user: User, fields: dict[str, object]) -> User:
+        for field, value in fields.items():
+            setattr(user, field, value)
+        await self.db.flush()
+        await self.db.refresh(user)
+        return user
+
+    async def delete_user(self, user: User) -> None:
+        await self.db.execute(
+            update(RefreshToken)
+            .where(RefreshToken.user_id == user.id)
+            .values(replaced_by_id=None)
+        )
+        await self.db.execute(delete(User).where(User.id == user.id))
+        await self.db.flush()

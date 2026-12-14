@@ -19,6 +19,18 @@ class ApplicationRepository:
         result = await self.db.scalars(query)
         return result.all()
 
+    async def get_detailed_by_job_seeker_id(self, id: int):
+        query = (
+            select(Application, Job, JobSeeker, User)
+            .join(Job, Application.job_id == Job.id)
+            .join(JobSeeker, Application.job_seeker_id == JobSeeker.id, isouter=True)
+            .join(User, JobSeeker.user_id == User.id, isouter=True)
+            .where(Application.job_seeker_id == id)
+            .order_by(Application.applied_at.desc())
+        )
+        result = await self.db.execute(query)
+        return result.all()
+
     async def get_existing_application(
         self, job_seeker_id: int, job_id: int
     ) -> Application | None:

@@ -32,3 +32,7 @@ class ApplicationDetailedResponse(BaseModel):
     current_designation: str | None = None
     current_salary: int | None = None
     job_title: str
+
+
+class CurrentUserApplicationResponse(ApplicationDetailedResponse):
+    pass

@@ -4,7 +4,7 @@ from typing import Annotated
 from app.core import ApplicationStatus, UserRole
 from app.dependencies import get_application_service, require_roles
 from app.models import User
-from app.schemas import ApplicationDetailedResponse, ApplicationResponse
+from app.schemas import ApplicationDetailedResponse, ApplicationResponse, CurrentUserApplicationResponse
 from app.services.protocols import ApplicationServiceProtocol
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
 from fastapi.responses import FileResponse
@@ -29,12 +29,12 @@ async def apply(
 
 
 @router.get(
-    "/me", summary="get users applications", response_model=list[ApplicationResponse]
+    "/me", summary="get users applications", response_model=list[CurrentUserApplicationResponse]
 )
 async def get_current_user_applications(
     user: Annotated[User, Depends(require_roles(UserRole.JOB_SEEKER))],
     service: Annotated[ApplicationServiceProtocol, Depends(get_application_service)],
-) -> list[ApplicationResponse]:
+) -> list[CurrentUserApplicationResponse]:
     return await service.get_current_user_applications(user)
 
 
