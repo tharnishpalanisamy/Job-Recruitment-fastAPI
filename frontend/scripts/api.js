@@ -25,14 +25,13 @@ async function refreshAccessToken(failedToken) {
           credentials: "include",
         });
 
-        if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
           clearAuthState();
           window.location.replace("/frontend/index.html");
           return null;
         }
 
         if (!response.ok) {
-          clearAuthState();
           return null;
         }
 
@@ -92,7 +91,12 @@ export async function apiRequest(endpoint, options = {}) {
   const newToken = await refreshAccessToken(token);
 
   if (!newToken) {
-    return response;
+    // A temporary refresh-service failure must not end the user's session.
+    // Auth failures already clear state and redirect inside refreshAccessToken.
+    return new Response(
+      JSON.stringify({ detail: "Session refresh failed. Please try again." }),
+      { status: 503, headers: { "Content-Type": "application/json" } },
+    );
   }
 
   return makeRequest(newToken);

@@ -2,7 +2,6 @@ import { apiRequest } from "./api.js";
 import {
   getAccessToken,
   getCurrentUser,
-  setAccessToken,
   setCurrentUser,
   clearAuthState,
 } from "./authStore.js";
@@ -30,7 +29,7 @@ const menus = {
     ["overview", "Overview", "bi-grid"],
     ["jobs", "Jobs", "bi-briefcase"],
     ["applicants", "Applicants", "bi-people"],
-    ["profile", "Company / profile", "bi-person"],
+    ["profile", "profile", "bi-person"],
   ],
   admin: [
     ["overview", "Overview", "bi-grid"],
@@ -75,7 +74,6 @@ const params = (values) =>
 
 function failRedirect() {
   clearAuthState();
-  sessionStorage.removeItem("hiretrackUser");
   location.replace("../index.html");
 }
 function go(view) {
@@ -197,11 +195,14 @@ function bindJobActions() {
   main
     .querySelectorAll("[data-job-edit]")
     .forEach((button) =>
-      button.addEventListener("click", () =>
-        showJobForm(
-          jobs.find((job) => String(job.id) === button.dataset.jobEdit),
-        ),
-      ),
+      button.addEventListener("click", async () => {
+        try {
+          const job = await request(`/jobs/${button.dataset.jobEdit}`);
+          await showJobForm(job);
+        } catch (error) {
+          setError(error);
+        }
+      }),
     );
   main.querySelectorAll("[data-job-delete]").forEach((button) =>
     button.addEventListener("click", async () => {
@@ -323,9 +324,10 @@ async function overview() {
   const isRecruiter = user.role === role.RECRUITER;
   const isAdmin = user.role === role.ADMIN;
   const jobsPromise = loadJobs();
-  const userStatsPromise = user.role === role.USER
-    ? request("/dashboard/user/stats")
-    : Promise.resolve(null);
+  const userStatsPromise =
+    user.role === role.USER
+      ? request("/dashboard/user/stats")
+      : Promise.resolve(null);
   const applicationsPromise = isSeeker
     ? loadApplications()
     : isRecruiter || isAdmin
@@ -461,15 +463,34 @@ async function browseJobs() {
     user.role === role.SEEKER ? loadApplications() : Promise.resolve([]),
   ]);
   const appliedIds = new Set(apps.map((app) => app.job_id));
-  const field = (id, label, value, type = "text", step = "1") => `<div class="filter-field"><label for="${id}">${label}</label><input class="form-control" id="${id}" type="${type}" value="${esc(value)}" ${type === "number" ? `min="0" step="${step}"` : ""}></div>`;
-  main.innerHTML = `${heading(user.role === role.RECRUITER ? "Job postings" : user.role === role.ADMIN ? "Job management" : "Browse jobs", "Search current job postings and review the details.", isManager ? `<button class="btn btn-primary" id="createJob"><i class="bi bi-plus-lg me-1"></i>Create job</button>` : "")}<section class="panel"><form class="job-filters" id="searchForm"><div class="filter-primary"><div class="search-wrap"><i class="bi bi-search"></i><input class="form-control" id="jobSearch" placeholder="Search job titles" value="${esc(filters.title)}"></div>${field("locationFilter", "Location", filters.location)}<div class="filter-field"><label for="typeFilter">Employment type</label><select class="form-select" id="typeFilter"><option value="">Any type</option>${["full_time", "part_time", "contract", "internship"].map((value) => `<option value="${value}" ${filters.employment_type === value ? "selected" : ""}>${pretty(value)}</option>`).join("")}</select></div></div><details class="filter-more" ${Object.values(filters).some(Boolean) ? "open" : ""}><summary><i class="bi bi-sliders me-1"></i>More filters</summary><div class="filter-grid">${field("requirementsFilter", "Requirements keyword", filters.requirements)}${field("qualificationFilter", "Qualification", filters.qualification)}${field("experienceMinFilter", "Minimum experience (years)", filters.experience_min, "number", "0.1")}${field("experienceMaxFilter", "Maximum experience (years)", filters.experience_max, "number", "0.1")}${field("salaryMinFilter", "Minimum salary", filters.salary_min, "number")}${field("salaryMaxFilter", "Maximum salary", filters.salary_max, "number")}${field("createdAtFilter", "Posted on or after", filters.created_at, "date")}</div></details><div class="filter-actions"><button class="btn btn-primary"><i class="bi bi-search me-1"></i>Apply filters</button><button class="btn btn-outline-secondary" type="button" id="clearJobFilters">Clear all</button></div></form>${list.length ? `<div class="job-grid">${list.map((job) => jobCard(job, appliedIds)).join("")}</div>` : empty("bi-search", "No matching jobs", "Try changing your search or filters.")}<div class="pagination-row"><span>Page ${jobPage + 1} � ${list.length} results</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="previousPage" ${jobPage === 0 ? "disabled" : ""}>Previous</button><button class="btn btn-sm btn-outline-secondary" id="nextPage" ${list.length < PAGE_SIZE ? "disabled" : ""}>Next</button></div></div></section>`;
-  $("#searchForm").addEventListener("submit", async (event) => { event.preventDefault(); jobPage = 0; await browseJobs(); });
-  $("#clearJobFilters").addEventListener("click", async () => { jobPage = 0; main.querySelectorAll("#searchForm input").forEach((input) => { input.value = ""; }); $("#typeFilter").value = ""; await browseJobs(); });
-  $("#previousPage").addEventListener("click", async () => { jobPage--; await browseJobs(); });
-  $("#nextPage").addEventListener("click", async () => { jobPage++; await browseJobs(); });
+  const field = (id, label, value, type = "text", step = "1") =>
+    `<div class="filter-field"><label for="${id}">${label}</label><input class="form-control" id="${id}" type="${type}" value="${esc(value)}" ${type === "number" ? `min="0" step="${step}"` : ""}></div>`;
+  main.innerHTML = `${heading(user.role === role.RECRUITER ? "Job postings" : user.role === role.ADMIN ? "Job management" : "Browse jobs", "Search current job postings and review the details.", isManager ? `<button class="btn btn-primary" id="createJob"><i class="bi bi-plus-lg me-1"></i>Create job</button>` : "")}<section class="panel"><form class="job-filters" id="searchForm"><div class="filter-primary"><div class="search-wrap"><i class="bi bi-search"></i><input class="form-control" id="jobSearch" placeholder="Search job titles" value="${esc(filters.title)}"></div>${field("locationFilter", "Location", filters.location)}<div class="filter-field"><label for="typeFilter">Employment type</label><select class="form-select" id="typeFilter"><option value="">Any type</option>${["full_time", "part_time", "contract", "internship"].map((value) => `<option value="${value}" ${filters.employment_type === value ? "selected" : ""}>${pretty(value)}</option>`).join("")}</select></div></div><details class="filter-more" ${Object.values(filters).some(Boolean) ? "open" : ""}><summary><i class="bi bi-sliders me-1"></i>More filters</summary><div class="filter-grid">${field("requirementsFilter", "Requirements keyword", filters.requirements)}${field("qualificationFilter", "Qualification", filters.qualification)}${field("experienceMinFilter", "Minimum experience (years)", filters.experience_min, "number", "0.1")}${field("experienceMaxFilter", "Maximum experience (years)", filters.experience_max, "number", "0.1")}${field("salaryMinFilter", "Minimum salary", filters.salary_min, "number")}${field("salaryMaxFilter", "Maximum salary", filters.salary_max, "number")}${field("createdAtFilter", "Posted on or after", filters.created_at, "date")}</div></details><div class="filter-actions"><button class="btn btn-primary"><i class="bi bi-search me-1"></i>Apply filters</button><button class="btn btn-outline-secondary" type="button" id="clearJobFilters">Clear all</button></div></form>${list.length ? `<div class="job-grid">${list.map((job) => jobCard(job, appliedIds)).join("")}</div>` : empty("bi-search", "No matching jobs", "Try changing your search or filters.")}<div class="pagination-row"><span>Page ${jobPage + 1} · ${list.length} results</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="previousPage" ${jobPage === 0 ? "disabled" : ""}>Previous</button><button class="btn btn-sm btn-outline-secondary" id="nextPage" ${list.length < PAGE_SIZE ? "disabled" : ""}>Next</button></div></div></section>`;
+  $("#searchForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    jobPage = 0;
+    await browseJobs();
+  });
+  $("#clearJobFilters").addEventListener("click", async () => {
+    jobPage = 0;
+    main.querySelectorAll("#searchForm input").forEach((input) => {
+      input.value = "";
+    });
+    $("#typeFilter").value = "";
+    await browseJobs();
+  });
+  $("#previousPage").addEventListener("click", async () => {
+    jobPage--;
+    await browseJobs();
+  });
+  $("#nextPage").addEventListener("click", async () => {
+    jobPage++;
+    await browseJobs();
+  });
   $("#createJob")?.addEventListener("click", () => showJobForm());
   bindJobActions();
-}async function applicationsPage() {
+}
+async function applicationsPage() {
   const recruiter = user.role === role.RECRUITER;
   applications =
     recruiter || user.role === role.ADMIN
@@ -478,20 +499,7 @@ async function browseJobs() {
   main.innerHTML = `${heading(recruiter ? "Applications" : "My applications", recruiter ? "Applications for jobs you are authorized to manage." : "Review submitted applications and their current status.")}${panel("Application records", applicationTable(applications, recruiter))}`;
   bindStatusActions();
 }
-function profileFields(data = {}) {
-  const values = [
-    ["Full name", "full_name"],
-    ["Phone", "phone"],
-    ["Date of birth", "date_of_birth"],
-    ["Qualification", "qualification"],
-    ["Specialization", "specialization"],
-    ["Experience", "experience_years", " years"],
-    ["Current company", "current_company"],
-    ["Current designation", "current_designation"],
-    ["Current salary", "current_salary"],
-  ];
-  return `<div class="profile-grid">${values.map(([label, key, suffix = ""]) => `<div><span class="field-label">${label}</span><div class="field-value">${esc(data[key] == null || data[key] === "" ? "—" : `${data[key]}${suffix}`)}</div></div>`).join("")}</div>`;
-}
+
 async function profilePage() {
   if (user.role === role.USER) {
     main.innerHTML = `${heading("Become a job seeker", "Create your profile to apply for jobs and track applications.")}${panel(
@@ -642,10 +650,15 @@ async function start() {
       user = JSON.parse(storedUser);
       setCurrentUser(user);
     } catch {
-      sessionStorage.removeItem("hiretrackUser");
+      clearAuthState();
     }
   }
-  if (!getAccessToken() || !user || !menus[user.role] || !allowedRoles.includes(user.role)) {
+  if (
+    !getAccessToken() ||
+    !user ||
+    !menus[user.role] ||
+    !allowedRoles.includes(user.role)
+  ) {
     failRedirect();
     return;
   }
@@ -676,9 +689,6 @@ $("#logoutButton").addEventListener("click", async () => {
   if (!result.isConfirmed) return;
 
   clearAuthState();
-  sessionStorage.clear();
   location.replace("../index.html");
 });
 start();
-
-

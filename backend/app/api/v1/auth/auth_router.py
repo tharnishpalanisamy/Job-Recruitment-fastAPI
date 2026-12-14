@@ -1,7 +1,8 @@
 from typing import Annotated
 
-from app.core import set_refresh_cookie
+from app.core import clear_refresh_cookie, set_refresh_cookie
 from app.dependencies import get_auth_service
+from app.exceptions import InvalidRefreshTokenException
 from app.schemas import (
     LoginResponse,
     RefreshTokenRequest,
@@ -10,7 +11,8 @@ from app.schemas import (
     UserResponse,
 )
 from app.services.protocols import AuthServiceProtocol
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Body, Depends, Request, Response, status
+from app.core.config import setting
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -50,15 +52,40 @@ async def signup_user(
 
 @router.post("/refresh")
 async def refresh_token(
-    payload: RefreshTokenRequest,
+    request: Request,
+    response: Response,
     service: Annotated[AuthServiceProtocol, Depends(get_auth_service)],
+    payload: RefreshTokenRequest | None = Body(default=None),
 ) -> dict[str, str]:
-    return await service.refresh_tokens(payload.refresh_token)
+    # Refresh tokens are held in an HttpOnly cookie. Accept the old request
+    # body too so existing API clients can continue to refresh during migration.
+    token = (payload.refresh_token if payload else None) or request.cookies.get(
+        setting.REFRESH_COOKIE_NAME
+    )
+    if not token:
+        raise InvalidRefreshTokenException("This refresh token is not valid.")
+
+    try:
+        result = await service.refresh_tokens(token)
+    except InvalidRefreshTokenException:
+        clear_refresh_cookie(response)
+        raise
+
+    set_refresh_cookie(response, result["refresh_token"])
+    return {key: value for key, value in result.items() if key != "refresh_token"}
 
 
 @router.post("/logout", summary="Logout", status_code=status.HTTP_200_OK)
 async def logout_user(
-    payload: RefreshTokenRequest,
+    request: Request,
+    response: Response,
     service: Annotated[AuthServiceProtocol, Depends(get_auth_service)],
+    payload: RefreshTokenRequest | None = Body(default=None),
 ) -> dict[str, str]:
-    return await service.logout(payload.refresh_token)
+    token = (payload.refresh_token if payload else None) or request.cookies.get(
+        setting.REFRESH_COOKIE_NAME
+    )
+    if token:
+        await service.logout(token)
+    clear_refresh_cookie(response)
+    return {"message": "Logged out successfully."}

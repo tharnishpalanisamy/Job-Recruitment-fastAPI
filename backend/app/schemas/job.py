@@ -88,6 +88,7 @@ class JobFilterParams(BaseModel):
     salary_min: float | None = Field(ge=0, default=None)
     salary_max: float | None = Field(gt=0, default=None)
     employment_type: EmploymentType | None = Field(default=None)
+    status: JobStatus | None = Field(default=None)
     location: str | None = Field(default=None, max_length=150)
     created_at: date | None = Field(default=None)
 

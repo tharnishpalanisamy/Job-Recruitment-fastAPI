@@ -1,11 +1,10 @@
 from datetime import datetime, time, timedelta, timezone
 
-from sqlalchemy import delete, or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from app.core import JobStatus
 from app.models import Job
 from app.schemas import JobFilterParams
+from sqlalchemy import delete, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class JobRepository:
@@ -60,6 +59,9 @@ class JobRepository:
 
         if filters.employment_type is not None:
             conditions.append(Job.employment_type == filters.employment_type)
+
+        if filters.status is not None:
+            conditions.append(Job.status == filters.status)
 
         if filters.location is not None:
             conditions.append(Job.location.ilike(f"%{filters.location}%"))
