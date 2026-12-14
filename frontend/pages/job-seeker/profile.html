@@ -11,7 +11,32 @@
 <body data-role="job_seeker" data-view="profile">
   <div class="app-shell">
     <div data-component="sidebar"></div>
-    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1"></main></div>
+    <div class="main-column">
+      <div data-component="navbar"></div>
+      <main class="content" id="mainContent" tabindex="-1">
+        <div class="page-heading"><div><h1>Your profile</h1><p>Keep the details recruiters see up to date.</p></div></div>
+        <div class="alert" id="profileMessage" role="status" aria-live="polite" hidden></div>
+        <div class="alert alert-danger" id="profileError" role="alert" hidden></div>
+        <section class="panel" aria-labelledby="profileHeading">
+          <div class="panel-head"><h2 id="profileHeading">Job seeker profile</h2><button class="btn btn-sm btn-outline-primary" id="retryProfile" type="button">Reload profile</button></div>
+          <div class="loading-state" id="profileLoading">Loading your profile…</div>
+          <form id="profileForm" hidden>
+            <div class="form-grid">
+              <div class="form-group"><label for="fullName">Full name</label><input class="form-control" id="fullName" name="full_name" type="text" minlength="2" maxlength="150" /></div>
+              <div class="form-group"><label for="phone">Phone (10 digits)</label><input class="form-control" id="phone" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit phone number." /></div>
+              <div class="form-group"><label for="dateOfBirth">Date of birth</label><input class="form-control" id="dateOfBirth" name="date_of_birth" type="date" /></div>
+              <div class="form-group"><label for="qualification">Qualification</label><input class="form-control" id="qualification" name="qualification" type="text" maxlength="150" /></div>
+              <div class="form-group"><label for="specialization">Specialization</label><input class="form-control" id="specialization" name="specialization" type="text" maxlength="150" /></div>
+              <div class="form-group"><label for="experienceYears">Experience (years)</label><input class="form-control" id="experienceYears" name="experience_years" type="number" min="0" step="0.1" /></div>
+              <div class="form-group"><label for="currentCompany">Current company</label><input class="form-control" id="currentCompany" name="current_company" type="text" maxlength="150" /></div>
+              <div class="form-group"><label for="currentDesignation">Current designation</label><input class="form-control" id="currentDesignation" name="current_designation" type="text" maxlength="150" /></div>
+              <div class="form-group"><label for="currentSalary">Current salary</label><input class="form-control" id="currentSalary" name="current_salary" type="number" min="0" step="1" /></div>
+            </div>
+            <button class="btn btn-primary mt-3" id="saveProfile" type="submit">Save profile</button>
+          </form>
+        </section>
+      </main>
+    </div>
   </div>
   <div class="sidebar-scrim" id="sidebarScrim"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

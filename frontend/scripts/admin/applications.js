@@ -3,7 +3,13 @@ import { requireRole } from "../core/guards.js";
 import { setCurrentUser } from "../core/authStore.js";
 
 const pageSize = 20;
-const filterNames = ["search", "job_id", "status", "applied_from", "applied_to"];
+const filterNames = [
+  "search",
+  "job_id",
+  "status",
+  "applied_from",
+  "applied_to",
+];
 let applications = [];
 
 function showUser(user) {
@@ -11,8 +17,12 @@ function showUser(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Admin";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
 }
 
 function formatDate(value) {
@@ -22,28 +32,38 @@ function formatDate(value) {
 }
 
 function formatStatus(value) {
-  return String(value || "Unknown").toLowerCase().replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return String(value || "Unknown")
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function makeBadge(value) {
   const badge = document.createElement("span");
   badge.className = "badge-status";
   const status = String(value || "unknown").toLowerCase();
-  if (["applied", "under_review", "shortlisted", "selected", "rejected"].includes(status)) {
-    badge.classList.add(`badge-${status === "under_review" ? "review" : status}`);
+  if (
+    ["applied", "under_review", "shortlisted", "selected", "rejected"].includes(
+      status,
+    )
+  ) {
+    badge.classList.add(
+      `badge-${status === "under_review" ? "review" : status}`,
+    );
   }
   badge.textContent = formatStatus(value);
   return badge;
 }
 
 function makeStatusSelect(application) {
-  const next = {
-    APPLIED: ["UNDER_REVIEW"],
-    UNDER_REVIEW: ["SHORTLISTED", "REJECTED"],
-    SHORTLISTED: ["SELECTED", "REJECTED"],
-    SELECTED: [],
-    REJECTED: [],
-  }[application.status] || [];
+  const next =
+    {
+      APPLIED: ["UNDER_REVIEW"],
+      UNDER_REVIEW: ["SHORTLISTED", "REJECTED"],
+      SHORTLISTED: ["SELECTED", "REJECTED"],
+      SELECTED: [],
+      REJECTED: [],
+    }[application.status] || [];
   if (!next.length) return document.createTextNode("—");
   const select = document.createElement("select");
   select.className = "form-select form-select-sm";
@@ -63,7 +83,9 @@ function makeStatusSelect(application) {
     select.disabled = true;
     try {
       const query = new URLSearchParams({ status: select.value });
-      await request(`/application/${application.id}/status?${query}`, { method: "PATCH" });
+      await request(`/application/${application.id}/status?${query}`, {
+        method: "PATCH",
+      });
       await loadApplications();
     } catch (error) {
       showError(error);
@@ -85,12 +107,16 @@ function renderApplications() {
   const body = document.querySelector("#applicationRows");
   body.replaceChildren();
   document.querySelector("#applicationsEmpty").hidden = applications.length > 0;
-  document.querySelector("#applicationsTable").hidden = applications.length === 0;
+  document.querySelector("#applicationsTable").hidden =
+    applications.length === 0;
 
   applications.forEach((application) => {
     const row = document.createElement("tr");
     addCell(row, `#${application.id}`);
-    const applicant = addCell(row, application.applicant_name || `Applicant #${application.job_seeker_id}`);
+    const applicant = addCell(
+      row,
+      application.applicant_name || `Applicant #${application.job_seeker_id}`,
+    );
     applicant.classList.add("fw-semibold");
     addCell(row, application.job_title || `Job #${application.job_id}`);
     addCell(row, formatDate(application.applied_at));
@@ -113,10 +139,14 @@ function renderApplications() {
     body.appendChild(row);
   });
 
-  const page = Number(new URLSearchParams(location.search).get("applicationPage") || 0);
-  document.querySelector("#applicationPageSummary").textContent = `Page ${page + 1} · ${applications.length} records`;
+  const page = Number(
+    new URLSearchParams(location.search).get("applicationPage") || 0,
+  );
+  document.querySelector("#applicationPageSummary").textContent =
+    `Page ${page + 1} · ${applications.length} records`;
   document.querySelector("#previousApplications").disabled = page === 0;
-  document.querySelector("#nextApplications").disabled = applications.length < pageSize;
+  document.querySelector("#nextApplications").disabled =
+    applications.length < pageSize;
 }
 
 function showError(error) {
@@ -133,18 +163,23 @@ async function openResume(id) {
     window.open(url, "_blank", "noopener");
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch (error) {
-    Swal.fire({ icon: "error", text: error.message || "Could not open this resume." });
+    Swal.fire({
+      icon: "error",
+      text: error.message || "Could not open this resume.",
+    });
   }
 }
 
 function detailField(id, value) {
-  document.querySelector(`#${id}`).textContent = value == null || value === "" ? "Not provided" : value;
+  document.querySelector(`#${id}`).textContent =
+    value == null || value === "" ? "Not provided" : value;
 }
 
 async function showDetails(application) {
   const modalElement = document.querySelector("#applicationDetailsModal");
   const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
-  document.querySelector("#applicationDetailsTitle").textContent = `Application #${application.id}`;
+  document.querySelector("#applicationDetailsTitle").textContent =
+    `Application #${application.id}`;
   document.querySelector("#applicationDetailsError").hidden = true;
   detailField("applicationApplicant", application.applicant_name);
   detailField("applicationEmail", application.applicant_email);
@@ -152,36 +187,66 @@ async function showDetails(application) {
   detailField("applicationDob", formatDate(application.date_of_birth));
   detailField("applicationQualification", application.qualification);
   detailField("applicationSpecialization", application.specialization);
-  detailField("applicationExperience", application.experience_years == null ? null : `${application.experience_years} years`);
+  detailField(
+    "applicationExperience",
+    application.experience_years == null
+      ? null
+      : `${application.experience_years} years`,
+  );
   detailField("applicationCompany", application.current_company);
   detailField("applicationDesignation", application.current_designation);
-  detailField("applicationSalary", application.current_salary == null ? null : new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(application.current_salary));
+  detailField(
+    "applicationSalary",
+    application.current_salary == null
+      ? null
+      : new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(application.current_salary),
+  );
   detailField("applicationApplied", formatDate(application.applied_at));
   detailField("applicationResumeName", application.resume_filename);
-  document.querySelector("#applicationDetailStatus").replaceChildren(makeBadge(application.status));
-  document.querySelector("#applicationJobTitle").textContent = application.job_title || `Job #${application.job_id}`;
+  document
+    .querySelector("#applicationDetailStatus")
+    .replaceChildren(makeBadge(application.status));
+  document.querySelector("#applicationJobTitle").textContent =
+    application.job_title || `Job #${application.job_id}`;
   modal.show();
 
   try {
     const job = await request(`/jobs/${application.job_id}`);
     detailField("applicationJobLocation", job.location);
     detailField("applicationJobQualification", job.qualification);
-    detailField("applicationJobType", String(job.employment_type || "").replaceAll("_", " "));
-    const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-    const jobSalary = job.salary_min == null && job.salary_max == null
-      ? "Salary not listed"
-      : `${job.salary_min == null ? "" : currency.format(job.salary_min)}${job.salary_min != null && job.salary_max != null ? " – " : ""}${job.salary_max == null ? "" : currency.format(job.salary_max)}`;
+    detailField(
+      "applicationJobType",
+      String(job.employment_type || "").replaceAll("_", " "),
+    );
+    const currency = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    });
+    const jobSalary =
+      job.salary_min == null && job.salary_max == null
+        ? "Salary not listed"
+        : `${job.salary_min == null ? "" : currency.format(job.salary_min)}${job.salary_min != null && job.salary_max != null ? " – " : ""}${job.salary_max == null ? "" : currency.format(job.salary_max)}`;
     detailField("applicationJobSalary", jobSalary);
-    detailField("applicationJobExperience", `${job.experience_min ?? 0}–${job.experience_max ?? "Any"} years`);
+    detailField(
+      "applicationJobExperience",
+      `${job.experience_min ?? 0}–${job.experience_max ?? "Any"} years`,
+    );
     detailField("applicationJobVacancies", job.vacancies);
     detailField("applicationJobStatus", job.status);
     detailField("applicationJobDescription", job.description);
     detailField("applicationJobRequirements", job.requirements);
   } catch (error) {
-    document.querySelector("#applicationDetailsError").textContent = error.message || "Could not load job details.";
+    document.querySelector("#applicationDetailsError").textContent =
+      error.message || "Could not load job details.";
     document.querySelector("#applicationDetailsError").hidden = false;
   }
-  document.querySelector("#applicationDetailsResume").onclick = () => openResume(application.id);
+  document.querySelector("#applicationDetailsResume").onclick = () =>
+    openResume(application.id);
 }
 
 function restoreFilters() {
@@ -202,10 +267,18 @@ async function loadApplications() {
   const error = document.querySelector("#applicationsError");
   error.hidden = true;
   document.querySelector("#retryApplicationsRow").hidden = true;
-  const page = Number(new URLSearchParams(location.search).get("applicationPage") || 0);
-  const query = new URLSearchParams({ limit: String(pageSize), offset: String(page * pageSize) });
+  const page = Number(
+    new URLSearchParams(location.search).get("applicationPage") || 0,
+  );
+  const query = new URLSearchParams({
+    limit: String(pageSize),
+    offset: String(page * pageSize),
+  });
   const url = new URLSearchParams(location.search);
-  filterNames.forEach((name) => { const value = url.get(name); if (value) query.set(name, value); });
+  filterNames.forEach((name) => {
+    const value = url.get(name);
+    if (value) query.set(name, value);
+  });
   try {
     const data = await request(`/application/?${query}`);
     applications = Array.isArray(data) ? data : [];
@@ -221,35 +294,53 @@ async function startPage() {
   const storedUser = requireRole(["admin"]);
   if (!storedUser) return;
   const user = await request("/auth/me");
-  if (user.role !== "admin") { location.replace("../../index.html"); return; }
+  if (user.role !== "admin") {
+    location.replace("../../index.html");
+    return;
+  }
   setCurrentUser(user);
   showUser(user);
   restoreFilters();
-  document.querySelector("#applicationFilters").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const url = new URL(location.href);
-    filterNames.forEach((name) => {
-      const value = document.querySelector(`[name="${name}"]`).value;
-      if (value) url.searchParams.set(name, value);
-      else url.searchParams.delete(name);
+  document
+    .querySelector("#applicationFilters")
+    .addEventListener("submit", (event) => {
+      event.preventDefault();
+      const url = new URL(location.href);
+      filterNames.forEach((name) => {
+        const value = document.querySelector(`[name="${name}"]`).value;
+        if (value) url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      });
+      url.searchParams.set("applicationPage", "0");
+      location.assign(url);
     });
-    url.searchParams.set("applicationPage", "0");
-    location.assign(url);
-  });
-  document.querySelector("#clearApplicationFilters").addEventListener("click", () => location.assign("applications.html"));
-  document.querySelector("#previousApplications").addEventListener("click", () => {
-    const page = Number(new URLSearchParams(location.search).get("applicationPage") || 0);
-    if (page > 0) changePage(page - 1);
-  });
+  document
+    .querySelector("#clearApplicationFilters")
+    .addEventListener("click", () => location.assign("applications.html"));
+  document
+    .querySelector("#previousApplications")
+    .addEventListener("click", () => {
+      const page = Number(
+        new URLSearchParams(location.search).get("applicationPage") || 0,
+      );
+      if (page > 0) changePage(page - 1);
+    });
   document.querySelector("#nextApplications").addEventListener("click", () => {
-    const page = Number(new URLSearchParams(location.search).get("applicationPage") || 0);
+    const page = Number(
+      new URLSearchParams(location.search).get("applicationPage") || 0,
+    );
     changePage(page + 1);
   });
-  document.querySelector("#retryApplications").addEventListener("click", loadApplications);
+  document
+    .querySelector("#retryApplications")
+    .addEventListener("click", loadApplications);
   await loadApplications();
 }
 
 startPage().catch((error) => {
   const alert = document.querySelector("#applicationsError");
-  if (alert) { alert.textContent = error.message || "Could not load applications."; alert.hidden = false; }
+  if (alert) {
+    alert.textContent = error.message || "Could not load applications.";
+    alert.hidden = false;
+  }
 });

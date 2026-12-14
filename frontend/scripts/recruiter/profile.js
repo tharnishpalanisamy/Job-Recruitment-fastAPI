@@ -7,8 +7,12 @@ function displayAccount(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Recruiter";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
   document.querySelector("#accountUsername").textContent = user.username || "—";
   document.querySelector("#accountEmail").textContent = user.email || "—";
   document.querySelector("#accountRole").textContent = "Recruiter";
