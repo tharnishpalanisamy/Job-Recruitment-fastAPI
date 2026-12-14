@@ -21,7 +21,7 @@ const pretty = (value = "") =>
     .toLowerCase()
     .replaceAll("_", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
-const date = (value) => (value ? new Date(value).toLocaleDateString() : "—");
+const date = (value) => (value ? new Date(value).toLocaleDateString() : "ï¿½");
 const money = (value) =>
   value == null
     ? "Not listed"
@@ -79,7 +79,12 @@ function failRedirect() {
   location.replace("../../index.html");
 }
 function go(view) {
-  const paths = { overview: "dashboard", jobs: "jobs", applicants: "applicants", profile: "profile" };
+  const paths = {
+    overview: "dashboard",
+    jobs: "jobs",
+    applicants: "applicants",
+    profile: "profile",
+  };
   location.href = `${paths[view] || "dashboard"}.html`;
 }
 async function request(path, options) {
@@ -125,7 +130,7 @@ function configureNav(view) {
   nav.innerHTML = (menus[user.role] || menus.user)
     .map(
       ([key, label, icon]) =>
-        `<a class="side-link ${key === view ? "active" : ""}" href="../recruiter/${({ overview: "dashboard", jobs: "jobs", applicants: "applicants", profile: "profile" })[key]}.html"><i class="bi ${icon}"></i><span>${label}</span></a>`,
+        `<a class="side-link ${key === view ? "active" : ""}" href="../recruiter/${{ overview: "dashboard", jobs: "jobs", applicants: "applicants", profile: "profile" }[key]}.html"><i class="bi ${icon}"></i><span>${label}</span></a>`,
     )
     .join("");
   nav.querySelectorAll("a").forEach((link) =>
@@ -658,15 +663,21 @@ async function recruiterApplicants() {
   );
   main.querySelector("#appFilters").addEventListener("submit", (e) => {
     e.preventDefault();
-    const currentUrl = new URL(location.href); currentUrl.searchParams.set("applicantPage", "0"); location.assign(currentUrl);
+    const currentUrl = new URL(location.href);
+    currentUrl.searchParams.set("applicantPage", "0");
+    location.assign(currentUrl);
   });
   $("#appPrev").onclick = () => {
     if (page > 0) {
-      const currentUrl = new URL(location.href); currentUrl.searchParams.set("applicantPage", String(page - 1)); location.assign(currentUrl);
+      const currentUrl = new URL(location.href);
+      currentUrl.searchParams.set("applicantPage", String(page - 1));
+      location.assign(currentUrl);
     }
   };
   $("#appNext").onclick = () => {
-    const currentUrl = new URL(location.href); currentUrl.searchParams.set("applicantPage", String(page + 1)); location.assign(currentUrl);
+    const currentUrl = new URL(location.href);
+    currentUrl.searchParams.set("applicantPage", String(page + 1));
+    location.assign(currentUrl);
   };
   main.querySelectorAll("[data-app-detail]").forEach(
     (b) =>
@@ -685,7 +696,11 @@ async function recruiterApplicants() {
 async function renderPage() {
   document.querySelector("#pageCrumb").textContent = pretty("applicants");
   main.innerHTML = `<div class="loading-state"><span class="spinner-border spinner-border-sm me-2"></span>Loading your workspace...</div>`;
-  try { await recruiterApplicants(); } catch (error) { setError(error); }
+  try {
+    await recruiterApplicants();
+  } catch (error) {
+    setError(error);
+  }
 }
 
 async function start() {
@@ -711,12 +726,3 @@ async function start() {
   await renderPage();
 }
 window.hiretrackComponentsReady.then(start);
-
-
-
-
-
-
-
-
-

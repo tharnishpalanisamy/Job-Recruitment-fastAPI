@@ -1,4 +1,4 @@
-import { apiRequest } from "../core/api.js";
+ï»¿import { apiRequest } from "../core/api.js";
 import {
   getAccessToken,
   getCurrentUser,
@@ -21,7 +21,7 @@ const pretty = (value = "") =>
     .toLowerCase()
     .replaceAll("_", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
-const date = (value) => (value ? new Date(value).toLocaleDateString() : "—");
+const date = (value) => (value ? new Date(value).toLocaleDateString() : "ï¿½");
 const money = (value) =>
   value == null
     ? "Not listed"
