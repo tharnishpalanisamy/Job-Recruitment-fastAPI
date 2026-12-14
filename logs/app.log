@@ -1,4 +1,4 @@
-2026-12-11 18:55:33,804 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+ï»¿2026-12-11 18:55:33,804 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
 2026-12-11 18:55:33,943 | ERROR | app.exception_handlers.handler | Exception handled: Invalid username or password 
 2026-12-11 18:55:33,944 | INFO | app.middleware.logging_middleware | Process timing 0.1398 seconds | Status code: 401
 2026-12-11 18:55:33,944 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 401 Unauthorized"
@@ -288,7 +288,7 @@
 2026-12-11 18:58:52,927 | INFO | app.middleware.logging_middleware | Process timing 0.1062 seconds | Status code: 200
 2026-12-11 18:58:52,928 | INFO | httpx | HTTP Request: POST http://test/api/v1/auth/login "HTTP/1.1 200 OK"
 2026-12-11 18:58:52,929 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/job-seekers/create
-2026-12-11 18:59:14,014 | ERROR | app.services.implementations.email_service | Failed to send email 'Your Job Seeker Profile Has Been Successfully Created – Job Portal' to job_seeker@test.com
+2026-12-11 18:59:14,014 | ERROR | app.services.implementations.email_service | Failed to send email 'Your Job Seeker Profile Has Been Successfully Created ï¿½ Job Portal' to job_seeker@test.com
 Traceback (most recent call last):
   File "C:\Users\G2Tech\AppData\Roaming\Python\Python314\site-packages\aiosmtplib\smtp.py", line 532, in _create_connection
     transport, _ = await asyncio.wait_for(connect_coro, timeout=timeout)

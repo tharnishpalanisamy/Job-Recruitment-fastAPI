@@ -14,8 +14,10 @@ class ApplicationServiceProtocol(Protocol):
     async def get_current_user_applications(self, user: User) -> list[Application]: ...
 
     async def get_all_applications(
-        self, user: User, job_id: int | None, limit: int, offset: int
+        self, user: User, job_id: int | None, limit: int, offset: int, *filters
     ) -> list[Application]: ...
+
+    async def get_resume(self, user: User, application_id: int): ...
 
     async def update_application_status_by_id(
         self, user: User, application_id: int, status: ApplicationStatus

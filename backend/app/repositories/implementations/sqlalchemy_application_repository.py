@@ -1,6 +1,6 @@
 from app.core import ApplicationStatus
-from app.models import Application, Job
-from sqlalchemy import delete, select
+from app.models import Application, Job, JobSeeker, User
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
@@ -33,17 +33,29 @@ class ApplicationRepository:
         return await self.db.scalar(query)
 
     async def get_all(
-        self, recruiter_id: int | None, job_id: int | None, limit: int, offset: int
-    ) -> list[Application]:
-        query = select(Application).join(Job, Application.job_id == Job.id)
+        self, recruiter_id: int | None, job_id: int | None, limit: int, offset: int,
+        search: str | None = None, status: ApplicationStatus | None = None,
+        qualification: str | None = None, experience_min: float | None = None,
+        experience_max: float | None = None, applied_from=None, applied_to=None,
+    ):
+        query = select(Application, Job, JobSeeker, User).join(Job, Application.job_id == Job.id).join(JobSeeker, Application.job_seeker_id == JobSeeker.id, isouter=True).join(User, JobSeeker.user_id == User.id, isouter=True)
 
         if recruiter_id is not None:
             query = query.where(Job.created_by == recruiter_id)
 
         if job_id is not None:
             query = query.where(Application.job_id == job_id)
-        query = query.order_by(Application.applied_at.asc()).limit(limit).offset(offset)
-        result = await self.db.scalars(query)
+        if search:
+            term = f"%{search.strip()}%"
+            query = query.where(or_(JobSeeker.full_name.ilike(term), User.email.ilike(term), Job.title.ilike(term)))
+        if status is not None: query = query.where(Application.status == status)
+        if qualification: query = query.where(JobSeeker.qualification.ilike(f"%{qualification}%"))
+        if experience_min is not None: query = query.where(JobSeeker.experience_years >= experience_min)
+        if experience_max is not None: query = query.where(JobSeeker.experience_years <= experience_max)
+        if applied_from is not None: query = query.where(func.date(Application.applied_at) >= applied_from)
+        if applied_to is not None: query = query.where(func.date(Application.applied_at) <= applied_to)
+        query = query.order_by(Application.applied_at.desc()).limit(limit).offset(offset)
+        result = await self.db.execute(query)
         return result.all()
 
     async def update_status(

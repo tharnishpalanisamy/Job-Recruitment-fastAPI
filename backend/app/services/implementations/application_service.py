@@ -1,8 +1,5 @@
-import logging
+﻿import logging
 from pathlib import Path
-
-from fastapi import UploadFile
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import ApplicationStatus, JobStatus, UserRole
 from app.exceptions import (
@@ -25,6 +22,8 @@ from app.repositories.protocols import (
 )
 from app.services.protocols import EmailServiceProtocol
 from app.utilities import ALLOWED_TRANSITIONS, save_resume
+from fastapi import UploadFile
+from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
 
@@ -135,18 +134,44 @@ class ApplicationService:
         return result
 
     async def get_all_applications(
-        self, user: User, job_id: int | None, limit: int, offset: int
-    ) -> list[Application]:
+        self, user: User, job_id: int | None, limit: int, offset: int,
+        search=None, status=None, qualification=None, experience_min=None,
+        experience_max=None, applied_from=None, applied_to=None,
+    ):
         recruiter_id = None
 
         if user.role == UserRole.RECRUITER:
             recruiter_id = user.id
 
         result = await self.application_repository.get_all(
-            recruiter_id, job_id, limit, offset
+            recruiter_id, job_id, limit, offset, search, status, qualification,
+            experience_min, experience_max, applied_from, applied_to
         )
-
-        return result
+        return [
+            {
+                "id": app.id, "job_id": app.job_id, "job_seeker_id": app.job_seeker_id,
+                "resume_filename": app.resume_filename, "status": app.status,
+                "applied_at": app.applied_at,
+                "applicant_name": seeker.full_name if seeker else (person.username if person else "Applicant"),
+                "applicant_email": person.email if person else None,
+                "phone": seeker.phone if seeker else None,
+                "date_of_birth": seeker.date_of_birth if seeker else None,
+                "qualification": seeker.qualification if seeker else None,
+                "specialization": seeker.specialization if seeker else None,
+                "experience_years": float(seeker.experience_years) if seeker else None,
+                "current_company": seeker.current_company if seeker else None,
+                "current_designation": seeker.current_designation if seeker else None,
+                "current_salary": seeker.current_salary if seeker else None,
+                "job_title": job.title,
+            }
+            for app, job, seeker, person in result
+        ]
+    async def get_resume(self, user: User, application_id: int):
+        app = await self.get_application_by_id(user, application_id)
+        path = Path(app.resume_path)
+        if not path.is_file():
+            raise ApplicationNotFoundException("Resume not found")
+        return app, path
 
     async def update_application_status_by_id(
         self, user: User, application_id: int, status: ApplicationStatus
@@ -332,5 +357,7 @@ class ApplicationService:
                 raise NotAuthorizedException(
                     "You are not allowed to access this resouce"
                 )
+        if user.role == UserRole.ADMIN:
+            pass
 
         return application

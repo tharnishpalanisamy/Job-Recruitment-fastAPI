@@ -586,27 +586,17 @@ async function profilePage() {
   });
 }
 async function recruiterApplicants() {
-  applications = await loadOwnJobsApplications();
-  let seekers = [];
-  try {
-    seekers = await request("/job-seekers/?limit=100&offset=0");
-  } catch {
-    /* Application rows remain useful without optional profile lookup. */
-  }
-  const seekerById = new Map(seekers.map((person) => [person.id, person]));
-  const rows = applications.length
-    ? `<div class="table-wrap"><table class="table"><thead><tr><th>Applicant</th><th>Job seeker ID</th><th>Job ID</th><th>Resume</th><th>Applied</th><th>Status</th><th>Next step</th></tr></thead><tbody>${applications
-        .map((app) => {
-          const person = seekerById.get(app.job_seeker_id);
-          return `<tr><td>${person ? esc(person.full_name) : "Applicant"}</td><td>#${app.job_seeker_id}</td><td>#${app.job_id}</td><td>${esc(app.resume_filename)}</td><td>${date(app.applied_at)}</td><td>${statusBadge(app.status)}</td><td>${statusSelect(app)}</td></tr>`;
-        })
-        .join("")}</tbody></table></div>`
-    : empty(
-        "bi-people",
-        "No applicants yet",
-        "Applications for your job postings will appear here.",
-      );
-  main.innerHTML = `${heading("Applicants", "Review applications for your job postings and update their status.")}${panel("Applicant pipeline", rows)}`;
+  const page = Number(new URLSearchParams(location.search).get("applicantPage") || 0);
+  const filters = new URLSearchParams({limit:String(PAGE_SIZE),offset:String(page*PAGE_SIZE)});
+  ["search","status","qualification","experience_min","experience_max","applied_from","applied_to"].forEach(k=>{const el=$("#app-"+k);if(el?.value)filters.set(k,el.value)});
+  applications = await request(`/application/?${filters}`);
+  const rows = applications.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Applicant</th><th>Job</th><th>Qualification / experience</th><th>Applied</th><th>Status</th><th>Resume</th><th>Actions</th></tr></thead><tbody>${applications.map(app=>`<tr><td><strong>${esc(app.applicant_name)}</strong><div>${esc(app.applicant_email||"—")}</div></td><td>${esc(app.job_title)}</td><td>${esc(app.qualification||"—")} · ${app.experience_years==null?"—":esc(app.experience_years+" yrs")}</td><td>${date(app.applied_at)}</td><td>${statusBadge(app.status)}<div class="mt-2">${statusSelect(app)}</div></td><td><a class="btn btn-sm btn-outline-primary" href="#" data-resume="${app.id}">${esc(app.resume_filename)}</a></td><td><button class="btn btn-sm btn-outline-secondary" data-app-detail="${app.id}">Details</button></td></tr>`).join("")}</tbody></table></div>` : empty("bi-people","No applicants found","Try adjusting your search or filters.");
+  main.innerHTML = `${heading("Applicants", "Review applications for your job postings and update their status.")}<section class="panel"><form id="appFilters" class="filter-grid"><input class="form-control" id="app-search" placeholder="Name, email or job"><select class="form-select" id="app-status"><option value="">Any status</option>${["APPLIED","UNDER_REVIEW","SHORTLISTED","SELECTED","REJECTED"].map(s=>`<option>${s}</option>`).join("")}</select><input class="form-control" id="app-qualification" placeholder="Qualification"><input class="form-control" id="app-experience_min" type="number" min="0" placeholder="Min years"><input class="form-control" id="app-experience_max" type="number" min="0" placeholder="Max years"><input class="form-control" id="app-applied_from" type="date"><input class="form-control" id="app-applied_to" type="date"><button class="btn btn-primary">Search</button></form>${rows}<div class="pagination-row"><span>${applications.length} results · page ${page+1}</span><div><button class="btn btn-sm btn-outline-secondary" id="appPrev" ${page===0?"disabled":""}>Previous</button> <button class="btn btn-sm btn-outline-secondary" id="appNext" ${applications.length<PAGE_SIZE?"disabled":""}>Next</button></div></div></section>`;
+  main.querySelectorAll("[data-resume]").forEach(a=>a.addEventListener("click",async e=>{e.preventDefault();try{const response=await apiRequest(`/application/${a.dataset.resume}/resume`);if(!response.ok)throw new Error("Resume access failed");const blob=await response.blob();const url=URL.createObjectURL(blob);window.open(url,"_blank");}catch(err){Swal.fire({icon:"error",text:message(err)});}}));
+  main.querySelector("#appFilters").addEventListener("submit",e=>{e.preventDefault();history.replaceState({},"","?view=applicants&applicantPage=0");recruiterApplicants().catch(setError);});
+  $("#appPrev").onclick=()=>{if(page>0){history.replaceState({},"",`?view=applicants&applicantPage=${page-1}`);recruiterApplicants();}};
+  $("#appNext").onclick=()=>{history.replaceState({},"",`?view=applicants&applicantPage=${page+1}`);recruiterApplicants();};
+  main.querySelectorAll("[data-app-detail]").forEach(b=>b.onclick=async()=>{const a=applications.find(x=>x.id===Number(b.dataset.appDetail));await Swal.fire({title:esc(a.applicant_name),html:`<p>${esc(a.applicant_email||"—")} · ${esc(a.phone||"—")}</p><p>${esc(a.qualification||"—")} · ${esc(a.specialization||"—")}</p><p>${esc(a.experience_years??"—")} yrs · ${esc(a.current_company||"—")} · ${esc(a.current_designation||"—")}</p><p>${esc(a.job_title)} · ${date(a.applied_at)}</p><a href="#" data-modal-resume="${a.id}">Preview / download resume</a>`});});
   bindStatusActions();
 }
 async function renderRoute() {
