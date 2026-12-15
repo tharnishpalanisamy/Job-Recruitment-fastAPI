@@ -147,6 +147,15 @@ ruff check . --fix
 ruff format .
 ```
 
+## 4.2 Frontend Setup and API Connection
+
+Start the backend as described in Section 11.7. In a second terminal, serve the `frontend` folder from the project root so the browser uses the origin allowed by the API's CORS settings:
+
+```bash
+python -m http.server 5500 --directory frontend --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:5500> in your browser. The frontend sends API requests to `http://127.0.0.1:8000/api/v1` by default. To use a different backend address, update `BASE_URL` in `frontend/scripts/core/api.js`. If you change the frontend host or port, add that origin to the `allow_origins` list in `backend/app/main.py` as well.
 # 5 User Roles & Authorization
 
 The API has four roles. Route dependencies check the caller's role before allowing access to protected operations. Some actions also check resource ownership in the service layer.
@@ -177,9 +186,11 @@ The database uses tables for user accounts, job seeker profiles, job vacancies, 
 
 # 6.1 Database Tables
 
-1) Users Table (users)
+The tables below reflect the current SQLAlchemy models and database migration.
 
-Stores registered user account information and authentication details. 
+1) Users Table (`users`)
+
+Stores registered account credentials, role, and account status. `is_deleted` supports soft deletion.
 
 | Column | Data Type | Constraints |
 |---|---|---|
@@ -187,41 +198,40 @@ Stores registered user account information and authentication details.
 | username | VARCHAR(50) | Not Null |
 | email | VARCHAR(255) | Unique, Indexed, Not Null |
 | password_hash | VARCHAR(255) | Not Null |
-| role | ENUM | Not Null, Default `user` |
+| role | ENUM (`user_role_enum`) | Not Null, Default `user` |
 | is_active | BOOLEAN | Not Null, Default `true` |
+| is_deleted | BOOLEAN | Not Null, Default `false` |
 | created_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
 | updated_at | TIMESTAMP WITH TIME ZONE | Nullable, Default CURRENT_TIMESTAMP |
 
+2) Job Seekers Table (`job_seekers`)
 
+Stores job seeker profile details. The linked user can be unset, and profiles may be anonymized.
 
-2) Job Seekers Table (job_seekers) 
-
-Stores professional and personal information of registered job seekers. 
-
-| Column Name | Data Type | Constraints |
+| Column | Data Type | Constraints |
 |---|---|---|
-| id | INTEGER | Primary Key |
-| user_id | INTEGER | Foreign Key, Unique, Not Null |
+| id | INTEGER | Primary Key, Indexed |
+| user_id | INTEGER | Nullable Foreign Key to `users.id`, Unique, `ON DELETE SET NULL` |
 | full_name | VARCHAR(150) | Not Null |
 | phone | VARCHAR(10) | Not Null |
 | date_of_birth | DATE | Nullable |
 | qualification | VARCHAR(150) | Not Null |
 | specialization | VARCHAR(150) | Nullable |
-| experience_years | NUMERIC(4,1) | Not Null, Default 0 |
+| experience_years | NUMERIC(4,1) | Not Null, Default 0; must be non-negative |
 | current_company | VARCHAR(150) | Nullable |
 | current_designation | VARCHAR(150) | Nullable |
 | current_salary | INTEGER | Not Null |
-| created_at | TIMESTAMP WITH TIME ZONE | Not Null |
-| updated_at | TIMESTAMP WITH TIME ZONE | Not Nul |
+| is_anonymized | BOOLEAN | Not Null, Default `false` |
+| created_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
+| updated_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
 
+3) Jobs Table (`jobs`)
 
-3) Jobs Table (jobs) 
-
-Stores job vacancy details posted by recruiters.
+Stores vacancies posted by recruiters, including qualifications, compensation, and hiring status.
 
 | Column | Data Type | Constraints |
 |---|---|---|
-| id | INTEGER | Primary Key |
+| id | INTEGER | Primary Key, Indexed |
 | title | VARCHAR(150) | Not Null |
 | description | TEXT | Not Null |
 | requirements | TEXT | Not Null |
@@ -230,53 +240,58 @@ Stores job vacancy details posted by recruiters.
 | experience_max | NUMERIC(4,1) | Nullable |
 | salary_min | NUMERIC(12,2) | Nullable |
 | salary_max | NUMERIC(12,2) | Nullable |
-| employment_type | ENUM | Not Null |
+| employment_type | ENUM (`employment_type`) | Not Null |
 | location | VARCHAR(150) | Not Null |
 | vacancies | INTEGER | Not Null, Default 1 |
-| status | ENUM | Not Null, Default OPEN |
-| created_by | INTEGER | Foreign Key, Not Null |
-| created_at | TIMESTAMP WITH TIME ZONE | Not Null |
-| updated_at | TIMESTAMP WITH TIME ZONE | Not Null |
+| status | ENUM (`job_status`) | Not Null, Default `OPEN` |
+| created_by | INTEGER | Foreign Key to `users.id`, Not Null |
+| created_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
+| updated_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
 
+4) Applications Table (`applications`)
 
-4) Applications Table (applications) 
-
-Stores job applications submitted by job seekers, including resume information and application status.
+Stores submitted applications, attached resume paths, and review status. A unique constraint prevents a job seeker from applying to the same job twice.
 
 | Column | Data Type | Constraints |
 |---|---|---|
-| id | INTEGER | Primary Key |
-| job_seeker_id | INTEGER | Foreign Key, Not Null |
-| job_id | INTEGER | Foreign Key, Not Null |
+| id | INTEGER | Primary Key, Indexed |
+| job_seeker_id | INTEGER | Nullable Foreign Key to `job_seekers.id`, `ON DELETE SET NULL` |
+| job_id | INTEGER | Foreign Key to `jobs.id`, Not Null, `ON DELETE CASCADE` |
 | resume_filename | VARCHAR(255) | Not Null |
 | resume_path | VARCHAR(500) | Not Null |
-| status | ENUM | Not Null, Default APPLIED |
-| applied_at | TIMESTAMP WITH TIME ZONE | Not Null |
-| updated_at | TIMESTAMP WITH TIME ZONE | Not Null |
+| status | ENUM (`application_status`) | Not Null, Default `APPLIED` |
+| applied_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
+| updated_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
 
+Application status values are `APPLIED`, `UNDER_REVIEW`, `SHORTLISTED`, `REJECTED`, and `SELECTED`.
 
-Application status values are `APPLIED`, `UNDER_REVIEW`, `SHORTLISTED`, `REJECTED`, and `SELECTED`. A unique constraint prevents a job seeker from applying to the same job twice.
+5) Refresh Tokens Table (`refresh_tokens`)
 
-5) Refresh Tokens Table (refresh_tokens)
-
-Stores hashed refresh tokens, their expiry and revocation times, and the link to a replacement token when a token is rotated.
+Stores hashed refresh tokens, expiry and revocation times, and token rotation links.
 
 | Column | Data Type | Constraints |
 |---|---|---|
 | id | INTEGER | Primary Key |
-| user_id | INTEGER | Foreign Key, Not Null |
-| token_hash | VARCHAR(64) | Unique, Not Null |
+| user_id | INTEGER | Foreign Key to `users.id`, Not Null, Indexed, `ON DELETE CASCADE` |
+| token_hash | VARCHAR(64) | Unique, Not Null, Indexed |
 | expires_at | TIMESTAMP WITH TIME ZONE | Not Null |
 | revoked_at | TIMESTAMP WITH TIME ZONE | Nullable |
-| replaced_by_id | INTEGER | Self-referencing Foreign Key, Nullable |
-| created_at | TIMESTAMP WITH TIME ZONE | Not Null |
+| replaced_by_id | INTEGER | Nullable Self-referencing Foreign Key to `refresh_tokens.id` |
+| created_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP |
 
-6) Admin Audit Logs Table (admin_audit_logs)
+6) Admin Audit Logs Table (`admin_audit_logs`)
 
-Stores admin actions and their affected record IDs. The details JSON contains changed fields without credentials.
+Records admin actions and the affected entity. The `details` JSON field stores action details.
 
-
-
+| Column | Data Type | Constraints |
+|---|---|---|
+| id | INTEGER | Primary Key |
+| admin_id | INTEGER | Nullable Foreign Key to `users.id`, `ON DELETE SET NULL` |
+| action | VARCHAR(80) | Not Null |
+| entity_type | VARCHAR(40) | Not Null |
+| entity_id | INTEGER | Not Null |
+| details | JSON | Not Null, Default empty object |
+| created_at | TIMESTAMP WITH TIME ZONE | Not Null, Default CURRENT_TIMESTAMP, Indexed |
 # 6.2 Database Relationships 
 
 | Relationship | Type | Description |
