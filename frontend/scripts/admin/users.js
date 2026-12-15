@@ -79,19 +79,31 @@ function makeUserRow(person, currentAdminId) {
   active.className = `btn btn-sm ${person.is_active ? "btn-outline-warning" : "btn-outline-success"}`;
   active.textContent = person.is_active ? "Deactivate" : "Reactivate";
   active.addEventListener("click", async () => {
-    if (
-      person.is_active &&
-      !confirm(
-        "Deactivate this account? The user will lose access immediately.",
-      )
-    )
-      return;
+    if (person.is_active) {
+      const result = await Swal.fire({
+        title: "Deactivate this account?",
+        text: "The user will lose access immediately.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Deactivate",
+        cancelButtonText: "Cancel",
+        confirmButtonColor: "#dc3545",
+        reverseButtons: true,
+      });
+      if (!result.isConfirmed) return;
+    }
     active.disabled = true;
     try {
       await request(`/admin/users/${person.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ is_active: !person.is_active }),
+      });
+      await Swal.fire({
+        title: person.is_active ? "Account deactivated" : "Account reactivated",
+        icon: "success",
+        timer: 1600,
+        showConfirmButton: false,
       });
       await loadUsers();
     } catch (error) {
@@ -112,13 +124,33 @@ function makeUserRow(person, currentAdminId) {
   remove.textContent = "Delete";
   remove.disabled = person.id === currentAdminId;
   remove.addEventListener("click", async () => {
-    if (!confirm("Delete this account? This cannot be undone.")) return;
+    const result = await Swal.fire({
+      title: "Delete this account?",
+      text: "This cannot be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Delete account",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#dc3545",
+      reverseButtons: true,
+    });
+    if (!result.isConfirmed) return;
     remove.disabled = true;
     try {
       await request(`/admin/users/${person.id}`, { method: "DELETE" });
+      await Swal.fire({
+        title: "Account deleted",
+        icon: "success",
+        timer: 1600,
+        showConfirmButton: false,
+      });
       await loadUsers();
     } catch (error) {
-      showError(error);
+      await Swal.fire({
+        title: "Could not delete account",
+        text: error.message || "Please try again.",
+        icon: "error",
+      });
       remove.disabled = false;
     }
   });

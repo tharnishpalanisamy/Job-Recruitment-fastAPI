@@ -234,17 +234,23 @@ async function showJobForm(job) {
 }
 
 async function deleteJob(jobId) {
-  if (
-    !confirm(
-      "Delete this job posting? Related applications will also be removed.",
-    )
-  )
-    return;
+  const result = await Swal.fire({
+    title: "Delete this job posting?",
+    text: "Related applications will also be removed.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Delete job",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#dc3545",
+    reverseButtons: true,
+  });
+  if (!result.isConfirmed) return;
   try {
     await request(`/jobs/${jobId}`, { method: "DELETE" });
+    await Swal.fire({ title: "Job deleted", icon: "success", timer: 1600, showConfirmButton: false });
     await loadDashboard();
   } catch (error) {
-    showError(error);
+    await Swal.fire({ title: "Could not delete job", text: error.message || "Please try again.", icon: "error" });
   }
 }
 
