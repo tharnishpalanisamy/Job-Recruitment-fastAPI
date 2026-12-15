@@ -36,71 +36,103 @@ These are the main tools used in the project:
 
 ```text
 project/
-|-- alembic/
-|   |-- versions/
-|-- app/
-|   |-- api/v1/
-|   |   |-- application/
-|   |   |-- auth/
-|   |   |-- health/
-|   |   |-- job/
-|   |   |-- job_seekers/
-|   |-- client/
-|   |-- core/
-|   |-- database/
-|   |-- dependencies/
-|   |-- exception_handlers/
-|   |-- exceptions/
-|   |-- middleware/
-|   |-- models/
-|   |-- repositories/
-|   |   |-- implementations/
-|   |   |-- protocols/
-|   |-- schemas/
-|   |-- services/
-|   |   |-- implementations/
-|   |   |-- protocols/
+|-- backend/
+|   |-- alembic/
+|   |   |-- versions/
+|   |   |-- env.py
+|   |   |-- script.py.mako
+|   |-- app/
+|   |   |-- api/v1/
+|   |   |   |-- admin/
+|   |   |   |-- application/
+|   |   |   |-- auth/
+|   |   |   |-- dashboard/
+|   |   |   |-- health/
+|   |   |   |-- job/
+|   |   |   |-- job_seekers/
+|   |   |   |-- router.py
+|   |   |-- client/
+|   |   |-- core/
+|   |   |-- database/
+|   |   |-- dependencies/
+|   |   |-- exception_handlers/
+|   |   |-- exceptions/
+|   |   |-- middleware/
+|   |   |-- models/
+|   |   |-- repositories/
+|   |   |   |-- implementations/
+|   |   |   |-- protocols/
+|   |   |-- schemas/
+|   |   |-- scripts/
+|   |   |-- services/
+|   |   |   |-- implementations/
+|   |   |   |-- protocols/
+|   |   |-- templates/
+|   |   |-- utilities/
+|   |   |-- main.py
+|   |-- tests/
+|   |   |-- integration/
+|   |   |-- unit/
+|   |-- alembic.ini
+|   |-- pytest.ini
+|   |-- requirements.txt
+|-- frontend/
+|   |-- assets/
+|   |   |-- favicon/
+|   |   |-- svg/
+|   |-- components/
+|   |-- pages/
+|   |   |-- admin/
+|   |   |-- job-seeker/
+|   |   |-- recruiter/
+|   |   |-- user/
 |   |-- scripts/
-|   |   |-- create_admin.py
-|   |   |-- create_recruiter.py
-|   |-- templates/
-|   |-- utilities/
-|   |-- main.py
+|   |   |-- admin/
+|   |   |-- core/
+|   |   |-- job-seeker/
+|   |   |-- recruiter/
+|   |   |-- user/
+|   |-- styles/
+|   |-- dashboard.css
+|   |-- index.html
+|   |-- styles.css
 |-- logs/
-|-- tests/
-|   |-- integration/
-|   |-- unit/
 |-- uploads/
-|   |-- resumes/
-|-- alembic.ini
-|-- pytest.ini
+|-- .gitignore
 |-- README.md
-|-- requirements.txt
 ```
 
 ## 3.2 Directory Description
 
 | Directory | Responsibility |
 |---|---|
-| `app/api/v1/` | Defines versioned API endpoints, grouped by feature. |
-| `app/services/` | Contains application business logic and service protocols. |
-| `app/repositories/` | Handles data access through repository protocols and SQLAlchemy implementations. |
-| `app/models/` | Defines SQLAlchemy database models. |
-| `app/schemas/` | Defines Pydantic request and response schemas. |
-| `app/core/` | Contains configuration, security, enums, and logging setup. |
-| `app/exceptions/` | Defines custom application exceptions. |
-| `app/exception_handlers/` | Maps application exceptions to HTTP responses. |
-| `app/database/` | Configures the database connection and declarative base. |
-| `app/dependencies/` | Provides dependencies used by API routes. |
-| `app/middleware/` | Contains request and response middleware. |
-| `app/client/` | Provides clients for external services such as email. |
-| `app/templates/` | Stores HTML email templates. |
-| `app/utilities/` | Contains shared helpers, including file upload utilities. |
-| `alembic/` | Contains database migration configuration and migration versions. |
-| `tests/` | Contains unit and integration tests. |
-| `uploads/resumes/` | Stores uploaded applicant resumes. |
-| `logs/` | Stores application logs. |
-
+| `backend/app/api/v1/` | Defines versioned FastAPI routes grouped by feature, including authentication, jobs, applications, job seekers, dashboards, admin, and health. |
+| `backend/app/services/` | Contains business logic implementations and service protocols. |
+| `backend/app/repositories/` | Defines repository protocols and SQLAlchemy data access implementations. |
+| `backend/app/models/` | Defines SQLAlchemy database models. |
+| `backend/app/schemas/` | Defines Pydantic request and response schemas. |
+| `backend/app/core/` | Holds application configuration, security, cookies, enums, and logging setup. |
+| `backend/app/exceptions/` | Defines custom application exceptions. |
+| `backend/app/exception_handlers/` | Converts application exceptions into HTTP responses. |
+| `backend/app/database/` | Configures the database connection and declarative base. |
+| `backend/app/dependencies/` | Provides dependencies used by API routes. |
+| `backend/app/middleware/` | Contains request middleware, including request logging. |
+| `backend/app/client/` | Provides clients for external services such as email. |
+| `backend/app/templates/` | Stores HTML email templates. |
+| `backend/app/utilities/` | Contains shared helpers, including file upload utilities. |
+| `backend/app/scripts/` | Contains scripts for creating admin and recruiter accounts. |
+| `backend/alembic/` | Contains database migration configuration and migration versions. |
+| `backend/tests/` | Contains unit and integration tests for backend services and API behavior. |
+| `backend/uploads/` | Stores uploaded files such as applicant resumes. |
+| `backend/logs/` | Stores backend application logs. |
+| `frontend/pages/` | Contains HTML pages organized by user role: admin, job seeker, recruiter, and user. |
+| `frontend/components/` | Stores reusable HTML components such as the sidebar and navbar. |
+| `frontend/scripts/` | Contains JavaScript for shared core behavior and role-specific pages. |
+| `frontend/styles/` | Contains shared frontend stylesheets. |
+| `frontend/assets/` | Stores static assets such as icons and SVG graphics. |
+| `frontend/index.html` | Provides the frontend entry page. |
+| `logs/` | Stores project-level logs. |
+| `uploads/` | Stores project-level uploaded files. |
 # 4 Development Tools
 
 I used Visual Studio Code for editing, PostgreSQL with pgAdmin for database work, Swagger UI for trying API requests, and Git/GitHub for version control.
@@ -497,6 +529,16 @@ MAIL_PORT=587
 MAIL_SERVER=smtp.gmail.com
 MAIL_STARTTLS=true
 MAIL_SSL_TLS=false
+
+ADMIN_EMAIL=admin@gmail.com
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=Admin@2005
+RECRUITER_EMAIL=recruiter@gmail.com
+RECRUITER_USERNAME=recruiter
+RECRUITER_PASSWORD=Recuiter@2005
+
+
+
 ```
 
 `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM` are required settings. Email delivery is best effort once the application is running, but these settings must still be present for startup configuration.
