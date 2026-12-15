@@ -1,3 +1,6 @@
+import logging
+from pathlib import Path
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import UserRole
@@ -13,6 +16,8 @@ from app.repositories.protocols import (
 )
 from app.schemas import JobSeekerCreate, JobSeekerFilterParams, JobSeekerUpdate
 from app.services.protocols import EmailServiceProtocol
+
+logger = logging.getLogger(__name__)
 
 
 class JobSeekerService:
@@ -92,5 +97,23 @@ class JobSeekerService:
         if job_seeker is None:
             raise JobProfileNotFoundException("Your job seeker profile was not found.")
 
-        await self.job_seeker_repository.delete_by_user_id(user_id)
-        await self.db.commit()
+        user = await self.user_repository.get_by_id(user_id)
+        if user is None:
+            raise UserNotFoundException("User not found")
+
+        try:
+            resume_paths = await self.user_repository.anonymize_job_seeker(user)
+            await self.db.commit()
+        except Exception:
+            await self.db.rollback()
+            raise
+
+        # Remove files only after the database commit so a failed transaction
+        # does not leave application records pointing at missing resumes.
+        for resume_path in resume_paths:
+            try:
+                Path(resume_path).unlink(missing_ok=True)
+            except OSError:
+                logger.exception(
+                    "Failed to remove deleted job seeker resume: %s", resume_path
+                )

@@ -362,11 +362,13 @@ Signup accepts `username`, `email`, and `password`. The request does not allow a
 | POST | `/api/v1/job-seekers/create` | Authenticated `USER` account | Create profile and assign the `JOB_SEEKER` role |
 | GET | `/api/v1/job-seekers/me` | Job seeker | Get own profile |
 | PATCH | `/api/v1/job-seekers/me` | Job seeker | Update own profile |
-| DELETE | `/api/v1/job-seekers/me` | Job seeker | Delete own profile |
+| DELETE | `/api/v1/job-seekers/me` | Job seeker | Anonymize own account and profile, revoke refresh tokens, remove saved resumes, and retain anonymized application history |
 | GET | `/api/v1/job-seekers/` | Recruiter or admin | Search profiles with filters and pagination |
 | GET | `/api/v1/job-seekers/{job_seeker_id}` | Recruiter or admin | Get a profile by ID |
 
 The profile creation route is available to accounts with the `USER` role and assigns `JOB_SEEKER` after creating the profile. Other job seeker profile routes require the resulting `JOB_SEEKER` role.
+
+Deleting a job seeker account anonymizes the user and profile instead of removing historical application records. The operation revokes that user's refresh tokens, removes personal profile details and resume file paths from application records, and then deletes saved resume files after the database transaction commits. Applications remain in the system with anonymized applicant details.
 
 ## 7.4 Jobs
 
@@ -407,7 +409,7 @@ A user signs up with a username, email address, and password. The password is ha
 
 On login, the API verifies the password, returns a short-lived JWT access token, and sets the refresh token in an HttpOnly cookie. Protected routes expect the access token in the `Authorization: Bearer <token>` header. The token contains the user ID and role. Admins can deactivate an account; inactive accounts cannot log in or use protected routes.
 
-Refresh tokens are generated randomly and sent in an HttpOnly cookie on login. The database stores only their SHA-256 hashes, along with expiry and revocation details. Refresh and logout use the cookie; for compatibility, both endpoints also accept a refresh token in the request body. Refreshing rotates the token, revokes the old one, and sets the replacement cookie. Reuse of a revoked token revokes the user's remaining refresh tokens. Logging out revokes the refresh token and clears the cookie; an already issued access token remains usable until it expires.
+Refresh tokens are generated randomly and sent in an HttpOnly cookie on login. The database stores only their SHA-256 hashes, along with expiry and revocation details. Refresh and logout use the cookie; for compatibility, both endpoints also accept a refresh token in the request body. Refreshing rotates the token, revokes the old one, and sets the replacement cookie. Reuse of a revoked token revokes the user's remaining refresh tokens. The frontend logout action calls the API to revoke the current refresh token, then clears local authentication state and redirects to the sign-in page. If the API is unavailable, local credentials are still cleared; the server-side refresh token remains valid until it expires. An already issued access token remains usable until it expires.
 
 The role table below summarizes route access at a high level. Resource ownership checks also apply in some service methods, as described in Sections 5 and 7.
 

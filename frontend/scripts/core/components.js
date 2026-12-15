@@ -45,6 +45,7 @@ async function loadComponent(selector, path) {
 
 const role = document.body.dataset.role;
 import { clearAuthState } from "./authStore.js";
+import { request } from "./api.js";
 let resolveComponentsReady;
 window.hiretrackComponentsReady = new Promise((resolve) => {
   resolveComponentsReady = resolve;
@@ -135,6 +136,13 @@ document.querySelector("#logoutButton").addEventListener("click", async () => {
     reverseButtons: true,
   });
   if (result.isConfirmed) {
+    try {
+      await request("/auth/logout", { method: "POST" });
+    } catch (error) {
+      // Always clear local credentials. If the API is unavailable, the
+      // server-side refresh token will expire according to its normal TTL.
+      console.error("Could not revoke the server refresh token:", error);
+    }
     clearAuthState();
     location.replace("../../index.html");
   }
