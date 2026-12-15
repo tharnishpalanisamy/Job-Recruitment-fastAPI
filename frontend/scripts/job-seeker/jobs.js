@@ -5,6 +5,8 @@ import { setCurrentUser } from "../core/authStore.js";
 const pageSize = 20;
 let currentPage = 0;
 let currentFilters = {};
+let appliedJobIds = new Set();
+let hasNextPage = false;
 const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -62,6 +64,38 @@ function addMeta(container, iconName, value) {
   container.appendChild(item);
 }
 
+function showApply(job) {
+  const form = document.querySelector("#applyForm");
+  form.reset();
+  form.dataset.jobId = String(job.id);
+  document.querySelector("#applyModalTitle").textContent =
+    `Apply for ${job.title || "this job"}`;
+  document.querySelector("#applyError").hidden = true;
+  bootstrap.Modal.getOrCreateInstance(document.querySelector("#applyModal")).show();
+}
+
+async function applyToJob(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = document.querySelector("#applySubmit");
+  const payload = new FormData();
+  payload.append("job_id", form.dataset.jobId);
+  payload.append("resume", document.querySelector("#resumeFile").files[0]);
+  button.disabled = true;
+  document.querySelector("#applyError").hidden = true;
+  try {
+    await request("/application/apply", { method: "POST", body: payload });
+    bootstrap.Modal.getInstance(document.querySelector("#applyModal")).hide();
+    await loadJobs();
+  } catch (error) {
+    document.querySelector("#applyError").textContent =
+      error.message || "Could not submit this application.";
+    document.querySelector("#applyError").hidden = false;
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function renderJobs(jobs) {
   const results = document.querySelector("#jobResults");
   if (!jobs.length) {
@@ -112,6 +146,14 @@ function renderJobs(jobs) {
       details.textContent = "View details";
       details.addEventListener("click", () => showJobDetails(job.id));
       actions.appendChild(details);
+      const apply = document.createElement("button");
+      apply.type = "button";
+      apply.className = "btn btn-sm btn-primary";
+      const hasApplied = appliedJobIds.has(String(job.id));
+      apply.textContent = hasApplied ? "Applied" : "Apply";
+      apply.disabled = hasApplied || job.status !== "OPEN";
+      apply.addEventListener("click", () => showApply(job));
+      actions.appendChild(apply);
       card.append(top, meta, actions);
       return card;
     }),
@@ -182,7 +224,7 @@ function updatePagination(count) {
   document.querySelector("#pageSummary").textContent =
     `Page ${currentPage + 1} · ${count} results`;
   document.querySelector("#previousPage").disabled = currentPage === 0;
-  document.querySelector("#nextPage").disabled = count < pageSize;
+  document.querySelector("#nextPage").disabled = !hasNextPage;
 }
 
 async function loadJobs() {
@@ -195,14 +237,16 @@ async function loadJobs() {
   results.setAttribute("aria-busy", "true");
   const query = new URLSearchParams({
     ...currentFilters,
-    limit: String(pageSize),
+    limit: String(pageSize + 1),
     offset: String(currentPage * pageSize),
   });
   try {
     const jobs = await request(`/jobs/?${query}`);
     const list = Array.isArray(jobs) ? jobs : [];
-    renderJobs(list);
-    updatePagination(list.length);
+    hasNextPage = list.length > pageSize;
+    const pageJobs = list.slice(0, pageSize);
+    renderJobs(pageJobs);
+    updatePagination(pageJobs.length);
   } catch (requestError) {
     error.textContent =
       requestError.message || "Could not load jobs. Please try again.";
@@ -225,6 +269,7 @@ async function startPage() {
   }
   setCurrentUser(user);
   showUser(user);
+  document.querySelector("#applyForm").addEventListener("submit", applyToJob);
   const form = document.querySelector("#jobFilters");
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -238,6 +283,16 @@ async function startPage() {
     setTimeout(loadJobs, 0);
   });
   document.querySelector("#retryJobs").addEventListener("click", loadJobs);
+  try {
+    const applications = await request("/application/me");
+    appliedJobIds = new Set(
+      (Array.isArray(applications) ? applications : []).map((application) =>
+        String(application.job_id),
+      ),
+    );
+  } catch {
+    // Applying remains available if the application history request fails.
+  }
   document.querySelector("#previousPage").addEventListener("click", () => {
     if (currentPage > 0) {
       currentPage -= 1;
@@ -245,8 +300,10 @@ async function startPage() {
     }
   });
   document.querySelector("#nextPage").addEventListener("click", () => {
-    currentPage += 1;
-    loadJobs();
+    if (hasNextPage) {
+      currentPage += 1;
+      loadJobs();
+    }
   });
   await loadJobs();
 }

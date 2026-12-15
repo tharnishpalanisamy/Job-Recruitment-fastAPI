@@ -35,8 +35,9 @@ class JobRepository:
             conditions.append(Job.qualification.ilike(f"%{filters.qualification}%"))
 
         if filters.experience_min is not None:
-            # The requested range and posting range must overlap. A missing
-            # posting maximum represents no upper limit.
+            # The job's required experience range must overlap the requested
+            # experience range. A missing maximum means the job has no upper
+            # requirement, while a missing job minimum is treated as zero.
             conditions.append(
                 or_(
                     Job.experience_max.is_(None),
@@ -45,7 +46,9 @@ class JobRepository:
             )
 
         if filters.experience_max is not None:
-            conditions.append(Job.experience_min <= filters.experience_max)
+            conditions.append(
+                Job.experience_min <= filters.experience_max
+            )
 
         if filters.salary_min is not None:
             conditions.append(
@@ -77,7 +80,7 @@ class JobRepository:
         if conditions:
             query = query.where(*conditions)
 
-        query = query.order_by(Job.id.asc()).limit(limit).offset(offset)
+        query = query.order_by(Job.created_at.desc(), Job.id.desc()).limit(limit).offset(offset)
         result = await self.db.execute(query)
         return result.scalars().all()
 
