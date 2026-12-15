@@ -178,13 +178,20 @@ ruff format .
 
 ## 4.2 Frontend Setup and API Connection
 
-Start the backend as described in Section 11.7. In a second terminal, serve the `frontend` folder from the project root so the browser uses the origin allowed by the API's CORS settings:
+To open the frontend in Visual Studio Code with Live Server:
+
+1. Install the **Live Server** extension by Ritwick Dey from the VS Code Extensions view.
+2. Start the backend as described in Section 11.7.
+3. In VS Code, open `frontend/index.html`, right-click in the editor, and select **Open with Live Server**.
+4. Confirm the page opens at `http://127.0.0.1:5500`. The backend CORS settings allow this origin.
+
+If Live Server is unavailable, start a static server from the project root in a second terminal:
 
 ```bash
 python -m http.server 5500 --directory frontend --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:5500> in your browser. The frontend sends API requests to `http://127.0.0.1:8000/api/v1` by default. To use a different backend address, update `BASE_URL` in `frontend/scripts/core/api.js`. If you change the frontend host or port, add that origin to the `allow_origins` list in `backend/app/main.py` as well.
+Then open <http://127.0.0.1:5500> in your browser. The frontend sends API requests to `http://127.0.0.1:8000/api/v1` by default. To use a different backend address, update `BASE_URL` in `frontend/scripts/core/api.js`. If Live Server uses a different host or port, add that origin to the `allow_origins` list in `backend/app/main.py` as well.
 # 5 User Roles & Authorization
 
 The API has four roles. Route dependencies check the caller's role before allowing access to protected operations. Some actions also check resource ownership in the service layer.
