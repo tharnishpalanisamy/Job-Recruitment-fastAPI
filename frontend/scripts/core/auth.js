@@ -30,8 +30,12 @@ document
 const loginButton = document.getElementById("loginSubmit");
 const signupButton = document.getElementById("signupSubmit");
 const signupButtonText = signupButton.querySelector(".signup-submit-text");
-const signupButtonSpinner = signupButton.querySelector(".signup-submit-spinner");
-const signupButtonLoadingText = signupButton.querySelector(".signup-submit-loading");
+const signupButtonSpinner = signupButton.querySelector(
+  ".signup-submit-spinner",
+);
+const signupButtonLoadingText = signupButton.querySelector(
+  ".signup-submit-loading",
+);
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
 
