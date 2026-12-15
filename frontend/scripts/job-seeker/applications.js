@@ -1,4 +1,4 @@
-import { request } from "../core/api.js";
+import { apiRequest, request } from "../core/api.js";
 import { requireRole } from "../core/guards.js";
 import { setCurrentUser } from "../core/authStore.js";
 
@@ -48,11 +48,17 @@ function renderApplications(applications) {
   document.querySelector("#applicationsTable").hidden = !hasApplications;
   applications.forEach((application) => {
     const row = document.createElement("tr");
-    for (const value of [
-      `#${application.id}`,
-      `#${application.job_id}`,
-      formatDate(application.applied_at),
-    ]) {
+    const jobCell = document.createElement("td");
+    const jobTitle = document.createElement("strong");
+    jobTitle.textContent = application.job_title || `Job #${application.job_id}`;
+    const jobId = document.createElement("div");
+    jobId.className = "text-small";
+    jobId.textContent = `Job #${application.job_id}`;
+    jobCell.append(jobTitle, jobId);
+    const idCell = document.createElement("td");
+    idCell.textContent = `#${application.id}`;
+    row.append(idCell, jobCell);
+    for (const value of [formatDate(application.applied_at)]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.appendChild(cell);
@@ -60,8 +66,41 @@ function renderApplications(applications) {
     const status = document.createElement("td");
     status.appendChild(statusBadge(application.status));
     row.appendChild(status);
+    const detailsCell = document.createElement("td");
+    const detailsButton = document.createElement("button");
+    detailsButton.type = "button";
+    detailsButton.className = "btn btn-sm btn-outline-primary";
+    detailsButton.textContent = "View details";
+    detailsButton.setAttribute("aria-label", `View details for application ${application.id}`);
+    detailsButton.addEventListener("click", () => showApplicationDetails(application));
+    detailsCell.appendChild(detailsButton);
+    row.appendChild(detailsCell);
     body.appendChild(row);
   });
+}
+
+function showApplicationDetails(application) {
+  document.querySelector("#applicationDetailsTitle").textContent = `Application #${application.id}`;
+  document.querySelector("#applicationDetailsJob").textContent = application.job_title || `Job #${application.job_id}`;
+  document.querySelector("#detailApplicationId").textContent = `#${application.id}`;
+  document.querySelector("#detailJobId").textContent = `#${application.job_id}`;
+  document.querySelector("#detailAppliedAt").textContent = formatDate(application.applied_at);
+  document.querySelector("#detailStatus").replaceChildren(statusBadge(application.status));
+  document.querySelector("#detailResume").textContent = application.resume_filename || "Resume not available";
+  document.querySelector("#openApplicationResume").onclick = () => openResume(application.id);
+  bootstrap.Modal.getOrCreateInstance(document.querySelector("#applicationDetailsModal")).show();
+}
+
+async function openResume(id) {
+  try {
+    const response = await apiRequest(`/application/${id}/resume`);
+    if (!response.ok) throw new Error("Could not open this resume.");
+    const url = URL.createObjectURL(await response.blob());
+    window.open(url, "_blank", "noopener");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (error) {
+    Swal.fire({ icon: "error", text: error.message || "Could not open this resume." });
+  }
 }
 
 async function loadApplications() {
