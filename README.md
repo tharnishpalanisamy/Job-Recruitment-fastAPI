@@ -6,6 +6,35 @@ The sysetm is built with python, FastAPi, and PostgreSQL for backend and HTML , 
 
 There are four roles in the project: User, Job Seeker, Recruiter, and Admin. Each role is checked at the endpoints that need access control. A public signup creates a User account. then the user can browse the available job and can create job seeker profile and on creating , they can navigate to job seekers dadhboard where they can apply to jobs and maintain their applications
 
+# 1.1 Application Screenshots
+
+A look at the main screens for each role in the recruitment system.
+
+### Home
+
+![Home page](frontend/assets/screenshots/home.png)
+
+### User
+
+![User dashboard](frontend/assets/screenshots/user.png)
+
+### Job Seeker
+
+| Dashboard | Jobs | Profile | Applications |
+|---|---|---|---|
+| ![Job seeker dashboard](frontend/assets/screenshots/job_seeker.png) | ![Job seeker jobs](frontend/assets/screenshots/job_seeker_jobs.png) | ![Job seeker profile](frontend/assets/screenshots/job_seeker_profile.png) | ![Job seeker applications](frontend/assets/screenshots/job_seeker_applications.png) |
+
+### Recruiter
+
+| Dashboard | Jobs | Applications |
+|---|---|---|
+| ![Recruiter dashboard](frontend/assets/screenshots/recruiter.png) | ![Recruiter jobs](frontend/assets/screenshots/recruiter_jobs.png) | ![Recruiter applications](frontend/assets/screenshots/recruiter_applications.png) |
+
+### Admin
+
+| Dashboard | Users | Audit History |
+|---|---|---|
+| ![Admin dashboard](frontend/assets/screenshots/admin.png) | ![Admin users](frontend/assets/screenshots/admin_users.png) | ![Admin audit history](frontend/assets/screenshots/admin_audit_history.png) |
 # 2 Technology Stack
 
 These are the main tools used in the project:
