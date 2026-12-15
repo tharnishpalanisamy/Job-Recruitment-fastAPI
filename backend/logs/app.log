@@ -13588,3 +13588,77 @@ WHERE jobs.created_by = $1::INTEGER ORDER BY applications.applied_at DESC
 2026-12-15 19:45:09,755 | INFO | sqlalchemy.engine.Engine | [cached since 98.41s ago] (3, 20, 0)
 2026-12-15 19:45:09,762 | INFO | app.middleware.logging_middleware | Process timing 0.1369 seconds | Status code: 200
 2026-12-15 19:45:09,767 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-15 19:47:50,562 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/auth/login
+2026-12-15 19:47:50,562 | INFO | app.middleware.logging_middleware | Process timing 0.0009 seconds | Status code: 200
+2026-12-15 19:47:50,576 | INFO | app.middleware.logging_middleware | Incoming request POST /api/v1/auth/login
+2026-12-15 19:47:50,873 | INFO | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-15 19:47:50,874 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-15 19:47:50,879 | INFO | sqlalchemy.engine.Engine | select current_schema()
+2026-12-15 19:47:50,880 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-15 19:47:50,885 | INFO | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-15 19:47:50,886 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-12-15 19:47:50,890 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-15 19:47:50,910 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.is_active, users.is_deleted, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-12-15 19:47:50,910 | INFO | sqlalchemy.engine.Engine | [generated in 0.00089s] ('tharnishpalanisamy3@gmail.com',)
+2026-12-15 19:47:51,144 | INFO | sqlalchemy.engine.Engine | INSERT INTO refresh_tokens (user_id, token_hash, expires_at, revoked_at, replaced_by_id, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::TIMESTAMP WITH TIME ZONE, $4::TIMESTAMP WITH TIME ZONE, $5::INTEGER, $6::TIMESTAMP WITH TIME ZONE) RETURNING refresh_tokens.id
+2026-12-15 19:47:51,145 | INFO | sqlalchemy.engine.Engine | [generated in 0.00104s] (1, '4397258125000ef39767ba56563d570b5db3cffd36112c3508fc2a26d45f2e51', datetime.datetime(2026, 12, 22, 14, 17, 51, 142038, tzinfo=datetime.timezone.utc), None, None, datetime.datetime(2026, 12, 15, 14, 17, 43, 463207, tzinfo=datetime.timezone.utc))
+2026-12-15 19:47:51,155 | INFO | sqlalchemy.engine.Engine | SELECT refresh_tokens.id, refresh_tokens.user_id, refresh_tokens.token_hash, refresh_tokens.expires_at, refresh_tokens.revoked_at, refresh_tokens.replaced_by_id, refresh_tokens.created_at 
+FROM refresh_tokens 
+WHERE refresh_tokens.id = $1::INTEGER
+2026-12-15 19:47:51,156 | INFO | sqlalchemy.engine.Engine | [generated in 0.00126s] (9,)
+2026-12-15 19:47:51,169 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-12-15 19:47:51,179 | INFO | app.middleware.logging_middleware | Process timing 0.6034 seconds | Status code: 200
+2026-12-15 19:47:51,305 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/auth/me
+2026-12-15 19:47:51,308 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-15 19:47:51,310 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.is_active, users.is_deleted, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::INTEGER AND users.is_deleted IS false
+2026-12-15 19:47:51,310 | INFO | sqlalchemy.engine.Engine | [generated in 0.00060s] (1,)
+2026-12-15 19:47:51,313 | INFO | app.middleware.logging_middleware | Process timing 0.0082 seconds | Status code: 200
+2026-12-15 19:47:51,316 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-15 19:47:51,366 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/dashboard/job-seeker/stats
+2026-12-15 19:47:51,368 | INFO | app.middleware.logging_middleware | Process timing 0.0020 seconds | Status code: 200
+2026-12-15 19:47:51,376 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/application/me
+2026-12-15 19:47:51,377 | INFO | app.middleware.logging_middleware | Incoming request OPTIONS /api/v1/jobs/
+2026-12-15 19:47:51,444 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-15 19:47:51,444 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.is_active, users.is_deleted, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::INTEGER AND users.is_deleted IS false
+2026-12-15 19:47:51,445 | INFO | sqlalchemy.engine.Engine | [cached since 0.135s ago] (1,)
+2026-12-15 19:47:51,446 | INFO | app.middleware.logging_middleware | Process timing 0.0691 seconds | Status code: 200
+2026-12-15 19:47:51,448 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/dashboard/job-seeker/stats
+2026-12-15 19:47:51,466 | INFO | app.middleware.logging_middleware | Incoming request GET /api/v1/jobs/
+2026-12-15 19:47:51,484 | INFO | sqlalchemy.engine.Engine | SELECT job_seekers.id, job_seekers.user_id, job_seekers.full_name, job_seekers.phone, job_seekers.date_of_birth, job_seekers.qualification, job_seekers.specialization, job_seekers.experience_years, job_seekers.current_company, job_seekers.current_designation, job_seekers.current_salary, job_seekers.is_anonymized, job_seekers.created_at, job_seekers.updated_at 
+FROM job_seekers 
+WHERE job_seekers.user_id = $1::INTEGER
+2026-12-15 19:47:51,485 | INFO | sqlalchemy.engine.Engine | [generated in 0.00090s] (1,)
+2026-12-15 19:47:51,508 | INFO | sqlalchemy.engine.Engine | SELECT applications.id, applications.job_seeker_id, applications.job_id, applications.resume_filename, applications.resume_path, applications.status, applications.applied_at, applications.updated_at, jobs.id AS id_1, jobs.title, jobs.description, jobs.requirements, jobs.qualification, jobs.experience_min, jobs.experience_max, jobs.salary_min, jobs.salary_max, jobs.employment_type, jobs.location, jobs.vacancies, jobs.status AS status_1, jobs.created_by, jobs.created_at, jobs.updated_at AS updated_at_1, job_seekers.id AS id_2, job_seekers.user_id, job_seekers.full_name, job_seekers.phone, job_seekers.date_of_birth, job_seekers.qualification AS qualification_1, job_seekers.specialization, job_seekers.experience_years, job_seekers.current_company, job_seekers.current_designation, job_seekers.current_salary, job_seekers.is_anonymized, job_seekers.created_at AS created_at_1, job_seekers.updated_at AS updated_at_2, users.id AS id_3, users.username, users.email, users.password_hash, users.role, users.is_active, users.is_deleted, users.created_at AS created_at_2, users.updated_at AS updated_at_3 
+FROM applications JOIN jobs ON applications.job_id = jobs.id LEFT OUTER JOIN job_seekers ON applications.job_seeker_id = job_seekers.id LEFT OUTER JOIN users ON job_seekers.user_id = users.id 
+WHERE applications.job_seeker_id = $1::INTEGER ORDER BY applications.applied_at DESC
+2026-12-15 19:47:51,509 | INFO | sqlalchemy.engine.Engine | [generated in 0.00089s] (1,)
+2026-12-15 19:47:51,560 | INFO | app.middleware.logging_middleware | Process timing 0.1841 seconds | Status code: 200
+2026-12-15 19:47:51,562 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-15 19:47:51,624 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-15 19:47:51,625 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.is_active, users.is_deleted, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::INTEGER AND users.is_deleted IS false
+2026-12-15 19:47:51,625 | INFO | sqlalchemy.engine.Engine | [cached since 0.3155s ago] (1,)
+2026-12-15 19:47:51,678 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-15 19:47:51,679 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.email, users.password_hash, users.role, users.is_active, users.is_deleted, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::INTEGER AND users.is_deleted IS false
+2026-12-15 19:47:51,680 | INFO | sqlalchemy.engine.Engine | [cached since 0.3699s ago] (1,)
+2026-12-15 19:47:51,854 | INFO | sqlalchemy.engine.Engine | SELECT count(applications.id) AS total_applications, count(applications.id) FILTER (WHERE applications.status IN ($4::application_status, $5::application_status)) AS under_review, count(applications.id) FILTER (WHERE applications.status = $1::application_status) AS shortlisted, count(applications.id) FILTER (WHERE applications.status = $2::application_status) AS selected 
+FROM job_seekers LEFT OUTER JOIN applications ON applications.job_seeker_id = job_seekers.id 
+WHERE job_seekers.user_id = $3::INTEGER
+2026-12-15 19:47:51,855 | INFO | sqlalchemy.engine.Engine | [generated in 0.00143s] ('SHORTLISTED', 'SELECTED', 1, 'APPLIED', 'UNDER_REVIEW')
+2026-12-15 19:47:51,886 | INFO | sqlalchemy.engine.Engine | SELECT jobs.id, jobs.title, jobs.description, jobs.requirements, jobs.qualification, jobs.experience_min, jobs.experience_max, jobs.salary_min, jobs.salary_max, jobs.employment_type, jobs.location, jobs.vacancies, jobs.status, jobs.created_by, jobs.created_at, jobs.updated_at 
+FROM jobs ORDER BY jobs.created_at DESC, jobs.id DESC 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-12-15 19:47:51,887 | INFO | sqlalchemy.engine.Engine | [generated in 0.00097s] (20, 0)
+2026-12-15 19:47:51,904 | INFO | app.middleware.logging_middleware | Process timing 0.4561 seconds | Status code: 200
+2026-12-15 19:47:51,907 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-15 19:47:51,912 | INFO | app.middleware.logging_middleware | Process timing 0.4463 seconds | Status code: 200
+2026-12-15 19:47:51,913 | INFO | sqlalchemy.engine.Engine | ROLLBACK

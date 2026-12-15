@@ -1,6 +1,33 @@
+# Local environment variables and secrets
 .env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python virtual environments
 .venv/
+venv/
+ENV/
+
+# Python bytecode and test/type/lint caches
 __pycache__/
-.pytest_cache/  
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+htmlcov/
+.coverage
+.coverage.*
+
+# Generated application data
 uploads/
-logs/ 
+logs/
+*.log
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
