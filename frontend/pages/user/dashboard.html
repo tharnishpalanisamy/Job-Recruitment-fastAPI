@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-      <link rel="icon" href="../../../assets/favicon/favicon.ico" type="image/x-icon" />
-<meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="../../../assets/favicon/favicon.ico"
+      type="image/x-icon"
+    />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HireTrack | Overview</title>
     <link
@@ -24,13 +28,26 @@
           <div class="page-heading">
             <div>
               <h1>Your dashboard</h1>
-              <p id="welcomeMessage">A quick look at jobs and hiring activity.</p>
+              <p id="welcomeMessage">
+                A quick look at jobs and hiring activity.
+              </p>
             </div>
           </div>
 
-          <div class="alert alert-danger error-state" id="dashboardError" role="alert" hidden>
+          <div
+            class="alert alert-danger error-state"
+            id="dashboardError"
+            role="alert"
+            hidden
+          >
             <p class="mb-3" id="dashboardErrorText"></p>
-            <button class="btn btn-outline-danger" id="retryDashboard" type="button">Try again</button>
+            <button
+              class="btn btn-outline-danger"
+              id="retryDashboard"
+              type="button"
+            >
+              Try again
+            </button>
           </div>
 
           <div id="dashboardContent">
@@ -56,13 +73,17 @@
             <div class="alert-inline">
               <strong>Looking to apply?</strong>
               Create a job seeker profile to unlock applications and tracking.
-              <a class="btn btn-sm btn-primary ms-2" href="profile.html">Create profile</a>
+              <a class="btn btn-sm btn-primary ms-2" href="profile.html"
+                >Create profile</a
+              >
             </div>
 
             <section class="panel" aria-labelledby="recentJobsHeading">
               <div class="panel-head">
                 <h2 id="recentJobsHeading">Recently posted jobs</h2>
-                <a class="btn btn-sm btn-outline-primary" href="jobs.html">Browse all</a>
+                <a class="btn btn-sm btn-outline-primary" href="jobs.html"
+                  >Browse all</a
+                >
               </div>
               <div class="job-grid" id="recentJobs" aria-live="polite">
                 <div class="loading-state">Loading recently posted jobs…</div>
@@ -74,7 +95,13 @@
     </div>
     <div class="sidebar-scrim" id="sidebarScrim"></div>
 
-    <div class="modal fade detail-modal" id="jobDetailsModal" tabindex="-1" aria-labelledby="jobDetailsTitle" aria-hidden="true">
+    <div
+      class="modal fade detail-modal"
+      id="jobDetailsModal"
+      tabindex="-1"
+      aria-labelledby="jobDetailsTitle"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-body detail-box">
@@ -83,7 +110,12 @@
                 <h2 id="jobDetailsTitle">Job details</h2>
                 <p class="text-secondary" id="jobDetailsSummary"></p>
               </div>
-              <button class="icon-button" type="button" data-bs-dismiss="modal" aria-label="Close job details">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-dismiss="modal"
+                aria-label="Close job details"
+              >
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
             </div>
@@ -98,7 +130,10 @@
             <p id="jobDetailsDescription"></p>
             <h3 class="fs-6 mt-4">Requirements</h3>
             <p id="jobDetailsRequirements"></p>
-            <p class="text-small"><span id="jobDetailsVacancies"></span> · <span id="jobDetailsPosted"></span></p>
+            <p class="text-small">
+              <span id="jobDetailsVacancies"></span> ·
+              <span id="jobDetailsPosted"></span>
+            </p>
           </div>
         </div>
       </div>

@@ -1,141 +1,271 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <link rel="icon" href="../../../assets/favicon/favicon.ico" type="image/x-icon" />
-<meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HireTrack | Jobs</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="../../dashboard.css" />
-</head>
-<body data-role="user" data-view="jobs">
-  <div class="app-shell">
-    <div data-component="sidebar"></div>
-    <div class="main-column">
-      <div data-component="navbar"></div>
-      <main class="content" id="mainContent" tabindex="-1">
-        <div class="page-heading">
-          <div>
-            <h1>Browse jobs</h1>
-            <p>Search current job postings and review the details.</p>
-          </div>
-        </div>
-
-        <div class="alert alert-danger" id="jobsError" role="alert" hidden></div>
-
-        <section class="panel" aria-label="Job search results">
-          <form class="job-filters" id="jobFilters">
-            <div class="filter-primary">
-              <div class="search-wrap">
-                <i class="bi bi-search" aria-hidden="true"></i>
-                <label class="visually-hidden" for="jobSearch">Search job titles</label>
-                <input class="form-control" id="jobSearch" name="title" placeholder="Search job titles" />
-              </div>
-              <div class="filter-field">
-                <label for="locationFilter">Location</label>
-                <input class="form-control" id="locationFilter" name="location" />
-              </div>
-              <div class="filter-field">
-                <label for="typeFilter">Employment type</label>
-                <select class="form-select" id="typeFilter" name="employment_type">
-                  <option value="">Any type</option>
-                  <option value="full_time">Full time</option>
-                  <option value="part_time">Part time</option>
-                  <option value="contract">Contract</option>
-                  <option value="internship">Internship</option>
-                </select>
-              </div>
-            </div>
-
-            <details class="filter-more">
-              <summary><i class="bi bi-sliders me-1" aria-hidden="true"></i>More filters</summary>
-              <div class="filter-grid">
-                <div class="filter-field">
-                  <label for="requirementsFilter">Requirements keyword</label>
-                  <input class="form-control" id="requirementsFilter" name="requirements" />
-                </div>
-                <div class="filter-field">
-                  <label for="qualificationFilter">Qualification</label>
-                  <input class="form-control" id="qualificationFilter" name="qualification" />
-                </div>
-                <div class="filter-field">
-                  <label for="experienceMinFilter">Minimum experience (years)</label>
-                  <input class="form-control" id="experienceMinFilter" name="experience_min" type="number" min="0" step="0.1" />
-                </div>
-                <div class="filter-field">
-                  <label for="experienceMaxFilter">Maximum experience (years)</label>
-                  <input class="form-control" id="experienceMaxFilter" name="experience_max" type="number" min="0" step="0.1" />
-                </div>
-                <div class="filter-field">
-                  <label for="salaryMinFilter">Minimum salary</label>
-                  <input class="form-control" id="salaryMinFilter" name="salary_min" type="number" min="0" />
-                </div>
-                <div class="filter-field">
-                  <label for="salaryMaxFilter">Maximum salary</label>
-                  <input class="form-control" id="salaryMaxFilter" name="salary_max" type="number" min="0" />
-                </div>
-                <div class="filter-field">
-                  <label for="createdAtFilter">Posted on or after</label>
-                  <input class="form-control" id="createdAtFilter" name="created_at" type="date" />
-                </div>
-              </div>
-            </details>
-
-            <div class="filter-actions">
-              <button class="btn btn-primary" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Apply filters</button>
-              <button class="btn btn-outline-secondary" type="reset" id="clearJobFilters">Clear all</button>
-            </div>
-          </form>
-
-          <div class="job-grid" id="jobResults" aria-live="polite" aria-busy="true">
-            <div class="loading-state">Loading jobs…</div>
-          </div>
-          <div class="d-flex justify-content-center mt-3" id="jobRetryRow" hidden>
-            <button class="btn btn-outline-primary" id="retryJobs" type="button">Try again</button>
-          </div>
-          <div class="pagination-row">
-            <span id="pageSummary">Page 1</span>
-            <div class="d-flex gap-2">
-              <button class="btn btn-sm btn-outline-secondary" id="previousPage" type="button" disabled>Previous</button>
-              <button class="btn btn-sm btn-outline-secondary" id="nextPage" type="button" disabled>Next</button>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-  <div class="sidebar-scrim" id="sidebarScrim"></div>
-  <div class="modal fade detail-modal" id="jobDetailsModal" tabindex="-1" aria-labelledby="jobDetailsTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-body detail-box">
-          <div class="d-flex justify-content-between gap-3">
+  <head>
+    <link
+      rel="icon"
+      href="../../../assets/favicon/favicon.ico"
+      type="image/x-icon"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HireTrack | Jobs</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../dashboard.css" />
+  </head>
+  <body data-role="user" data-view="jobs">
+    <div class="app-shell">
+      <div data-component="sidebar"></div>
+      <div class="main-column">
+        <div data-component="navbar"></div>
+        <main class="content" id="mainContent" tabindex="-1">
+          <div class="page-heading">
             <div>
-              <h2 id="jobDetailsTitle">Job details</h2>
-              <p class="text-secondary" id="jobDetailsSummary"></p>
+              <h1>Browse jobs</h1>
+              <p>Search current job postings and review the details.</p>
             </div>
-            <button class="icon-button" type="button" data-bs-dismiss="modal" aria-label="Close job details"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
           </div>
-          <div class="job-meta">
-            <span class="badge-status" id="jobDetailsStatus"></span>
-            <span id="jobDetailsType"></span>
-            <span id="jobDetailsSalary"></span>
-            <span id="jobDetailsExperience"></span>
+
+          <div
+            class="alert alert-danger"
+            id="jobsError"
+            role="alert"
+            hidden
+          ></div>
+
+          <section class="panel" aria-label="Job search results">
+            <form class="job-filters" id="jobFilters">
+              <div class="filter-primary">
+                <div class="search-wrap">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <label class="visually-hidden" for="jobSearch"
+                    >Search job titles</label
+                  >
+                  <input
+                    class="form-control"
+                    id="jobSearch"
+                    name="title"
+                    placeholder="Search job titles"
+                  />
+                </div>
+                <div class="filter-field">
+                  <label for="locationFilter">Location</label>
+                  <input
+                    class="form-control"
+                    id="locationFilter"
+                    name="location"
+                  />
+                </div>
+                <div class="filter-field">
+                  <label for="typeFilter">Employment type</label>
+                  <select
+                    class="form-select"
+                    id="typeFilter"
+                    name="employment_type"
+                  >
+                    <option value="">Any type</option>
+                    <option value="full_time">Full time</option>
+                    <option value="part_time">Part time</option>
+                    <option value="contract">Contract</option>
+                    <option value="internship">Internship</option>
+                  </select>
+                </div>
+              </div>
+
+              <details class="filter-more">
+                <summary>
+                  <i class="bi bi-sliders me-1" aria-hidden="true"></i>More
+                  filters
+                </summary>
+                <div class="filter-grid">
+                  <div class="filter-field">
+                    <label for="requirementsFilter">Requirements keyword</label>
+                    <input
+                      class="form-control"
+                      id="requirementsFilter"
+                      name="requirements"
+                    />
+                  </div>
+                  <div class="filter-field">
+                    <label for="qualificationFilter">Qualification</label>
+                    <input
+                      class="form-control"
+                      id="qualificationFilter"
+                      name="qualification"
+                    />
+                  </div>
+                  <div class="filter-field">
+                    <label for="experienceMinFilter"
+                      >Minimum experience (years)</label
+                    >
+                    <input
+                      class="form-control"
+                      id="experienceMinFilter"
+                      name="experience_min"
+                      type="number"
+                      min="0"
+                      step="0.1"
+                    />
+                  </div>
+                  <div class="filter-field">
+                    <label for="experienceMaxFilter"
+                      >Maximum experience (years)</label
+                    >
+                    <input
+                      class="form-control"
+                      id="experienceMaxFilter"
+                      name="experience_max"
+                      type="number"
+                      min="0"
+                      step="0.1"
+                    />
+                  </div>
+                  <div class="filter-field">
+                    <label for="salaryMinFilter">Minimum salary</label>
+                    <input
+                      class="form-control"
+                      id="salaryMinFilter"
+                      name="salary_min"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                  <div class="filter-field">
+                    <label for="salaryMaxFilter">Maximum salary</label>
+                    <input
+                      class="form-control"
+                      id="salaryMaxFilter"
+                      name="salary_max"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                  <div class="filter-field">
+                    <label for="createdAtFilter">Posted on or after</label>
+                    <input
+                      class="form-control"
+                      id="createdAtFilter"
+                      name="created_at"
+                      type="date"
+                    />
+                  </div>
+                </div>
+              </details>
+
+              <div class="filter-actions">
+                <button class="btn btn-primary" type="submit">
+                  <i class="bi bi-search me-1" aria-hidden="true"></i>Apply
+                  filters
+                </button>
+                <button
+                  class="btn btn-outline-secondary"
+                  type="reset"
+                  id="clearJobFilters"
+                >
+                  Clear all
+                </button>
+              </div>
+            </form>
+
+            <div
+              class="job-grid"
+              id="jobResults"
+              aria-live="polite"
+              aria-busy="true"
+            >
+              <div class="loading-state">Loading jobs…</div>
+            </div>
+            <div
+              class="d-flex justify-content-center mt-3"
+              id="jobRetryRow"
+              hidden
+            >
+              <button
+                class="btn btn-outline-primary"
+                id="retryJobs"
+                type="button"
+              >
+                Try again
+              </button>
+            </div>
+            <div class="pagination-row">
+              <span id="pageSummary">Page 1</span>
+              <div class="d-flex gap-2">
+                <button
+                  class="btn btn-sm btn-outline-secondary"
+                  id="previousPage"
+                  type="button"
+                  disabled
+                >
+                  Previous
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-secondary"
+                  id="nextPage"
+                  type="button"
+                  disabled
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div
+      class="modal fade detail-modal"
+      id="jobDetailsModal"
+      tabindex="-1"
+      aria-labelledby="jobDetailsTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-body detail-box">
+            <div class="d-flex justify-content-between gap-3">
+              <div>
+                <h2 id="jobDetailsTitle">Job details</h2>
+                <p class="text-secondary" id="jobDetailsSummary"></p>
+              </div>
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-dismiss="modal"
+                aria-label="Close job details"
+              >
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="job-meta">
+              <span class="badge-status" id="jobDetailsStatus"></span>
+              <span id="jobDetailsType"></span>
+              <span id="jobDetailsSalary"></span>
+              <span id="jobDetailsExperience"></span>
+            </div>
+            <p class="text-danger" id="jobDetailsError" role="alert" hidden></p>
+            <h3 class="fs-6 mt-4">About the role</h3>
+            <p id="jobDetailsDescription"></p>
+            <h3 class="fs-6 mt-4">Requirements</h3>
+            <p id="jobDetailsRequirements"></p>
+            <p class="text-small">
+              <span id="jobDetailsVacancies"></span> ·
+              <span id="jobDetailsPosted"></span>
+            </p>
           </div>
-          <p class="text-danger" id="jobDetailsError" role="alert" hidden></p>
-          <h3 class="fs-6 mt-4">About the role</h3>
-          <p id="jobDetailsDescription"></p>
-          <h3 class="fs-6 mt-4">Requirements</h3>
-          <p id="jobDetailsRequirements"></p>
-          <p class="text-small"><span id="jobDetailsVacancies"></span> · <span id="jobDetailsPosted"></span></p>
         </div>
       </div>
     </div>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script type="module" src="../../scripts/core/components.js"></script>
-  <script type="module" src="../../scripts/user/jobs.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="../../scripts/core/components.js"></script>
+    <script type="module" src="../../scripts/user/jobs.js"></script>
+  </body>
 </html>

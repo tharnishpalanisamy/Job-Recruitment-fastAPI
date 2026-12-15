@@ -1,52 +1,309 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <link rel="icon" href="../../../assets/favicon/favicon.ico" type="image/x-icon" />
-<meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HireTrack | Applications</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="../../dashboard.css" />
-</head>
-<body data-role="admin" data-view="applications">
-  <div class="app-shell">
-    <div data-component="sidebar"></div>
-    <div class="main-column"><div data-component="navbar"></div><main class="content" id="mainContent" tabindex="-1">
-      <div class="page-heading"><div><h1>Application management</h1><p>Search, review, and update application records across the platform.</p></div></div>
-      <div class="alert alert-danger" id="applicationsError" role="alert" hidden></div>
-      <section class="panel" aria-label="Application records">
-        <form id="applicationFilters" class="job-filters">
-          <div class="filter-primary">
-            <div class="filter-field"><label for="applicationSearch">Applicant or job</label><input class="form-control" id="applicationSearch" name="search"></div>
-            <div class="filter-field"><label for="applicationJobId">Job ID</label><input class="form-control" id="applicationJobId" name="job_id" type="number" min="1"></div>
-            <div class="filter-field"><label for="applicationStatus">Status</label><select class="form-select" id="applicationStatus" name="status"><option value="">All statuses</option><option value="APPLIED">Applied</option><option value="UNDER_REVIEW">Under review</option><option value="SHORTLISTED">Shortlisted</option><option value="REJECTED">Rejected</option><option value="SELECTED">Selected</option></select></div>
+  <head>
+    <link
+      rel="icon"
+      href="../../../assets/favicon/favicon.ico"
+      type="image/x-icon"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HireTrack | Applications</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../dashboard.css" />
+  </head>
+  <body data-role="admin" data-view="applications">
+    <div class="app-shell">
+      <div data-component="sidebar"></div>
+      <div class="main-column">
+        <div data-component="navbar"></div>
+        <main class="content" id="mainContent" tabindex="-1">
+          <div class="page-heading">
+            <div>
+              <h1>Application management</h1>
+              <p>
+                Search, review, and update application records across the
+                platform.
+              </p>
+            </div>
           </div>
-          <div class="filter-grid"><div class="filter-field"><label for="appliedFrom">Applied from</label><input class="form-control" id="appliedFrom" name="applied_from" type="date"></div><div class="filter-field"><label for="appliedTo">Applied to</label><input class="form-control" id="appliedTo" name="applied_to" type="date"></div></div>
-          <div class="filter-actions"><button class="btn btn-primary" type="submit">Filter applications</button><button class="btn btn-outline-secondary" id="clearApplicationFilters" type="button">Clear</button></div>
-        </form>
-        <div class="empty-state" id="applicationsEmpty" hidden>No applications found. Try changing your filters.</div>
-        <div class="table-wrap" id="applicationsTable"><table class="table"><thead><tr><th>ID</th><th>Applicant</th><th>Job</th><th>Applied</th><th>Status / next step</th><th>Actions</th></tr></thead><tbody id="applicationRows"><tr><td colspan="6" class="loading-state">Loading applications…</td></tr></tbody></table></div>
-        <div class="d-flex justify-content-center mt-3" id="retryApplicationsRow"><button class="btn btn-outline-primary" id="retryApplications" type="button">Try again</button></div>
-        <div class="pagination-row"><span id="applicationPageSummary">Loading…</span><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary" id="previousApplications" type="button" disabled>Previous</button><button class="btn btn-sm btn-outline-secondary" id="nextApplications" type="button" disabled>Next</button></div></div>
-      </section>
-    </main></div>
-  </div>
-  <div class="sidebar-scrim" id="sidebarScrim"></div>
-  <div class="modal fade detail-modal" id="applicationDetailsModal" tabindex="-1" aria-labelledby="applicationDetailsTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body detail-box">
-    <div class="d-flex justify-content-between gap-3"><div><h2 id="applicationDetailsTitle">Application details</h2><div id="applicationDetailStatus"></div></div><button class="icon-button" type="button" data-bs-dismiss="modal" aria-label="Close application details"><i class="bi bi-x-lg"></i></button></div>
-    <div class="alert alert-danger mt-3" id="applicationDetailsError" role="alert" hidden></div>
-    <h3 class="fs-6 mt-4">Applicant</h3><div class="profile-grid">
-      <div><span class="field-label">Name</span><div class="field-value" id="applicationApplicant"></div></div><div><span class="field-label">Email</span><div class="field-value" id="applicationEmail"></div></div><div><span class="field-label">Phone</span><div class="field-value" id="applicationPhone"></div></div><div><span class="field-label">Date of birth</span><div class="field-value" id="applicationDob"></div></div><div><span class="field-label">Qualification</span><div class="field-value" id="applicationQualification"></div></div><div><span class="field-label">Specialization</span><div class="field-value" id="applicationSpecialization"></div></div><div><span class="field-label">Experience</span><div class="field-value" id="applicationExperience"></div></div><div><span class="field-label">Current company</span><div class="field-value" id="applicationCompany"></div></div><div><span class="field-label">Current designation</span><div class="field-value" id="applicationDesignation"></div></div><div><span class="field-label">Current salary</span><div class="field-value" id="applicationSalary"></div></div><div><span class="field-label">Applied</span><div class="field-value" id="applicationApplied"></div></div><div><span class="field-label">Resume</span><div class="field-value" id="applicationResumeName"></div></div>
+          <div
+            class="alert alert-danger"
+            id="applicationsError"
+            role="alert"
+            hidden
+          ></div>
+          <section class="panel" aria-label="Application records">
+            <form id="applicationFilters" class="job-filters">
+              <div class="filter-primary">
+                <div class="filter-field">
+                  <label for="applicationSearch">Applicant or job</label
+                  ><input
+                    class="form-control"
+                    id="applicationSearch"
+                    name="search"
+                  />
+                </div>
+                <div class="filter-field">
+                  <label for="applicationJobId">Job ID</label
+                  ><input
+                    class="form-control"
+                    id="applicationJobId"
+                    name="job_id"
+                    type="number"
+                    min="1"
+                  />
+                </div>
+                <div class="filter-field">
+                  <label for="applicationStatus">Status</label
+                  ><select
+                    class="form-select"
+                    id="applicationStatus"
+                    name="status"
+                  >
+                    <option value="">All statuses</option>
+                    <option value="APPLIED">Applied</option>
+                    <option value="UNDER_REVIEW">Under review</option>
+                    <option value="SHORTLISTED">Shortlisted</option>
+                    <option value="REJECTED">Rejected</option>
+                    <option value="SELECTED">Selected</option>
+                  </select>
+                </div>
+              </div>
+              <div class="filter-grid">
+                <div class="filter-field">
+                  <label for="appliedFrom">Applied from</label
+                  ><input
+                    class="form-control"
+                    id="appliedFrom"
+                    name="applied_from"
+                    type="date"
+                  />
+                </div>
+                <div class="filter-field">
+                  <label for="appliedTo">Applied to</label
+                  ><input
+                    class="form-control"
+                    id="appliedTo"
+                    name="applied_to"
+                    type="date"
+                  />
+                </div>
+              </div>
+              <div class="filter-actions">
+                <button class="btn btn-primary" type="submit">
+                  Filter applications</button
+                ><button
+                  class="btn btn-outline-secondary"
+                  id="clearApplicationFilters"
+                  type="button"
+                >
+                  Clear
+                </button>
+              </div>
+            </form>
+            <div class="empty-state" id="applicationsEmpty" hidden>
+              No applications found. Try changing your filters.
+            </div>
+            <div class="table-wrap" id="applicationsTable">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Applicant</th>
+                    <th>Job</th>
+                    <th>Applied</th>
+                    <th>Status / next step</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationRows">
+                  <tr>
+                    <td colspan="6" class="loading-state">
+                      Loading applications…
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              class="d-flex justify-content-center mt-3"
+              id="retryApplicationsRow"
+            >
+              <button
+                class="btn btn-outline-primary"
+                id="retryApplications"
+                type="button"
+              >
+                Try again
+              </button>
+            </div>
+            <div class="pagination-row">
+              <span id="applicationPageSummary">Loading…</span>
+              <div class="d-flex gap-2">
+                <button
+                  class="btn btn-sm btn-outline-secondary"
+                  id="previousApplications"
+                  type="button"
+                  disabled
+                >
+                  Previous</button
+                ><button
+                  class="btn btn-sm btn-outline-secondary"
+                  id="nextApplications"
+                  type="button"
+                  disabled
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
-    <h3 class="fs-6 mt-4">Job</h3><div class="profile-grid">
-      <div><span class="field-label">Title</span><div class="field-value" id="applicationJobTitle"></div></div><div><span class="field-label">Location</span><div class="field-value" id="applicationJobLocation"></div></div><div><span class="field-label">Qualification</span><div class="field-value" id="applicationJobQualification"></div></div><div><span class="field-label">Employment type</span><div class="field-value" id="applicationJobType"></div></div><div><span class="field-label">Salary</span><div class="field-value" id="applicationJobSalary"></div></div><div><span class="field-label">Experience</span><div class="field-value" id="applicationJobExperience"></div></div><div><span class="field-label">Vacancies</span><div class="field-value" id="applicationJobVacancies"></div></div><div><span class="field-label">Job status</span><div class="field-value" id="applicationJobStatus"></div></div>
-    </div><h3 class="fs-6 mt-3">Description</h3><p id="applicationJobDescription"></p><h3 class="fs-6 mt-3">Requirements</h3><p id="applicationJobRequirements"></p>
-    <button class="btn btn-outline-primary mt-3" id="applicationDetailsResume" type="button">Open resume</button>
-  </div></div></div></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script type="module" src="../../scripts/core/components.js"></script>
-  <script type="module" src="../../scripts/admin/applications.js"></script>
-</body>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div
+      class="modal fade detail-modal"
+      id="applicationDetailsModal"
+      tabindex="-1"
+      aria-labelledby="applicationDetailsTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-body detail-box">
+            <div class="d-flex justify-content-between gap-3">
+              <div>
+                <h2 id="applicationDetailsTitle">Application details</h2>
+                <div id="applicationDetailStatus"></div>
+              </div>
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-dismiss="modal"
+                aria-label="Close application details"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div
+              class="alert alert-danger mt-3"
+              id="applicationDetailsError"
+              role="alert"
+              hidden
+            ></div>
+            <h3 class="fs-6 mt-4">Applicant</h3>
+            <div class="profile-grid">
+              <div>
+                <span class="field-label">Name</span>
+                <div class="field-value" id="applicationApplicant"></div>
+              </div>
+              <div>
+                <span class="field-label">Email</span>
+                <div class="field-value" id="applicationEmail"></div>
+              </div>
+              <div>
+                <span class="field-label">Phone</span>
+                <div class="field-value" id="applicationPhone"></div>
+              </div>
+              <div>
+                <span class="field-label">Date of birth</span>
+                <div class="field-value" id="applicationDob"></div>
+              </div>
+              <div>
+                <span class="field-label">Qualification</span>
+                <div class="field-value" id="applicationQualification"></div>
+              </div>
+              <div>
+                <span class="field-label">Specialization</span>
+                <div class="field-value" id="applicationSpecialization"></div>
+              </div>
+              <div>
+                <span class="field-label">Experience</span>
+                <div class="field-value" id="applicationExperience"></div>
+              </div>
+              <div>
+                <span class="field-label">Current company</span>
+                <div class="field-value" id="applicationCompany"></div>
+              </div>
+              <div>
+                <span class="field-label">Current designation</span>
+                <div class="field-value" id="applicationDesignation"></div>
+              </div>
+              <div>
+                <span class="field-label">Current salary</span>
+                <div class="field-value" id="applicationSalary"></div>
+              </div>
+              <div>
+                <span class="field-label">Applied</span>
+                <div class="field-value" id="applicationApplied"></div>
+              </div>
+              <div>
+                <span class="field-label">Resume</span>
+                <div class="field-value" id="applicationResumeName"></div>
+              </div>
+            </div>
+            <h3 class="fs-6 mt-4">Job</h3>
+            <div class="profile-grid">
+              <div>
+                <span class="field-label">Title</span>
+                <div class="field-value" id="applicationJobTitle"></div>
+              </div>
+              <div>
+                <span class="field-label">Location</span>
+                <div class="field-value" id="applicationJobLocation"></div>
+              </div>
+              <div>
+                <span class="field-label">Qualification</span>
+                <div class="field-value" id="applicationJobQualification"></div>
+              </div>
+              <div>
+                <span class="field-label">Employment type</span>
+                <div class="field-value" id="applicationJobType"></div>
+              </div>
+              <div>
+                <span class="field-label">Salary</span>
+                <div class="field-value" id="applicationJobSalary"></div>
+              </div>
+              <div>
+                <span class="field-label">Experience</span>
+                <div class="field-value" id="applicationJobExperience"></div>
+              </div>
+              <div>
+                <span class="field-label">Vacancies</span>
+                <div class="field-value" id="applicationJobVacancies"></div>
+              </div>
+              <div>
+                <span class="field-label">Job status</span>
+                <div class="field-value" id="applicationJobStatus"></div>
+              </div>
+            </div>
+            <h3 class="fs-6 mt-3">Description</h3>
+            <p id="applicationJobDescription"></p>
+            <h3 class="fs-6 mt-3">Requirements</h3>
+            <p id="applicationJobRequirements"></p>
+            <button
+              class="btn btn-outline-primary mt-3"
+              id="applicationDetailsResume"
+              type="button"
+            >
+              Open resume
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="../../scripts/core/components.js"></script>
+    <script type="module" src="../../scripts/admin/applications.js"></script>
+  </body>
 </html>

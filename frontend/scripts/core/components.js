@@ -31,8 +31,6 @@ const ROLE_PAGES = {
       "file-earmark-text",
     ],
     ["users", "users.html", "User management", "people"],
-    ["recruiters", "recruiters.html", "Recruiters", "person-badge"],
-    ["job-seekers", "job-seekers.html", "Job seekers", "people"],
     ["audit", "audit-logs.html", "Audit history", "clock-history"],
   ],
 };
@@ -100,8 +98,6 @@ const pageFiles = {
     jobs: "jobs.html",
     applications: "applications.html",
     users: "users.html",
-    recruiters: "recruiters.html",
-    "job-seekers": "job-seekers.html",
     audit: "audit-logs.html",
   },
 };
