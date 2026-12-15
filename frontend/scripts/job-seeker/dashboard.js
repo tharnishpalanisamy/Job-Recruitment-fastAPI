@@ -2,7 +2,11 @@ import { request } from "../core/api.js";
 import { requireRole } from "../core/guards.js";
 import { setCurrentUser } from "../core/authStore.js";
 
-const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const currency = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
 
 function showUser(user) {
   const name = user.username || user.email || "Account";
@@ -11,21 +15,28 @@ function showUser(user) {
   document.querySelector("#sideRole").textContent = "Job Seeker";
   document.querySelector("#sideAvatar").textContent = name[0].toUpperCase();
   document.querySelector("#topAvatar").textContent = name[0].toUpperCase();
-  document.querySelector("#welcomeMessage").textContent = `Welcome back, ${name}. Here's your application activity.`;
+  document.querySelector("#welcomeMessage").textContent =
+    `Welcome back, ${name}. Here's your application activity.`;
 }
 
 function formatDate(value) {
   if (!value) return "Date not available";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Date not available" : date.toLocaleDateString();
+  return Number.isNaN(date.getTime())
+    ? "Date not available"
+    : date.toLocaleDateString();
 }
 
 function label(value) {
-  return String(value || "Not listed").toLowerCase().replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return String(value || "Not listed")
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function salary(job) {
-  if (job.salary_min == null && job.salary_max == null) return "Salary not listed";
+  if (job.salary_min == null && job.salary_max == null)
+    return "Salary not listed";
   if (job.salary_min == null) return `Up to ${currency.format(job.salary_max)}`;
   if (job.salary_max == null) return `From ${currency.format(job.salary_min)}`;
   return `${currency.format(job.salary_min)} – ${currency.format(job.salary_max)}`;
@@ -36,8 +47,20 @@ function badge(value) {
   const element = document.createElement("span");
   element.className = "badge-status";
   const normalized = status.toLowerCase();
-  if (["open", "closed", "applied", "under_review", "shortlisted", "selected", "rejected"].includes(normalized)) {
-    element.classList.add(`badge-${normalized === "under_review" ? "review" : normalized}`);
+  if (
+    [
+      "open",
+      "closed",
+      "applied",
+      "under_review",
+      "shortlisted",
+      "selected",
+      "rejected",
+    ].includes(normalized)
+  ) {
+    element.classList.add(
+      `badge-${normalized === "under_review" ? "review" : normalized}`,
+    );
   }
   element.textContent = label(status);
   return element;
@@ -104,18 +127,27 @@ function renderJobs(jobs, applications) {
     list.appendChild(empty);
     return;
   }
-  const appliedIds = new Set(applications.map((application) => String(application.job_id)));
-  jobs.slice(0, 4).forEach((job) => list.appendChild(makeJobCard(job, appliedIds)));
+  const appliedIds = new Set(
+    applications.map((application) => String(application.job_id)),
+  );
+  jobs
+    .slice(0, 4)
+    .forEach((job) => list.appendChild(makeJobCard(job, appliedIds)));
 }
 
 function renderApplications(applications) {
   const body = document.querySelector("#applicationRows");
   body.replaceChildren();
   document.querySelector("#applicationsEmpty").hidden = applications.length > 0;
-  document.querySelector("#applicationsTable").hidden = applications.length === 0;
+  document.querySelector("#applicationsTable").hidden =
+    applications.length === 0;
   applications.slice(0, 5).forEach((application) => {
     const row = document.createElement("tr");
-    for (const value of [`#${application.id}`, `#${application.job_id}`, formatDate(application.applied_at)]) {
+    for (const value of [
+      `#${application.id}`,
+      `#${application.job_id}`,
+      formatDate(application.applied_at),
+    ]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.appendChild(cell);
@@ -132,28 +164,50 @@ async function showJobDetails(jobId) {
   const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
   const error = document.querySelector("#jobDetailsError");
   error.hidden = true;
-  document.querySelector("#jobDetailsTitle").textContent = "Loading job details…";
-  for (const name of ["Summary", "Type", "Salary", "Experience", "Description", "Requirements", "Vacancies", "Posted"]) {
+  document.querySelector("#jobDetailsTitle").textContent =
+    "Loading job details…";
+  for (const name of [
+    "Summary",
+    "Type",
+    "Salary",
+    "Experience",
+    "Description",
+    "Requirements",
+    "Vacancies",
+    "Posted",
+  ]) {
     document.querySelector(`#jobDetails${name}`).textContent = "";
   }
   document.querySelector("#jobDetailsStatus").replaceChildren();
   modal.show();
   try {
     const job = await request(`/jobs/${jobId}`);
-    document.querySelector("#jobDetailsTitle").textContent = job.title || "Untitled job";
-    document.querySelector("#jobDetailsSummary").textContent = `${job.qualification || "Qualification not listed"} · ${job.location || "Location not listed"}`;
-    document.querySelector("#jobDetailsStatus").replaceChildren(badge(job.status));
-    document.querySelector("#jobDetailsType").textContent = label(job.employment_type);
+    document.querySelector("#jobDetailsTitle").textContent =
+      job.title || "Untitled job";
+    document.querySelector("#jobDetailsSummary").textContent =
+      `${job.qualification || "Qualification not listed"} · ${job.location || "Location not listed"}`;
+    document
+      .querySelector("#jobDetailsStatus")
+      .replaceChildren(badge(job.status));
+    document.querySelector("#jobDetailsType").textContent = label(
+      job.employment_type,
+    );
     document.querySelector("#jobDetailsSalary").textContent = salary(job);
-    document.querySelector("#jobDetailsExperience").textContent = `${job.experience_min ?? 0}–${job.experience_max ?? "Any"} years`;
-    document.querySelector("#jobDetailsDescription").textContent = job.description || "No description provided.";
-    document.querySelector("#jobDetailsRequirements").textContent = job.requirements || "No requirements listed.";
-    document.querySelector("#jobDetailsVacancies").textContent = `${job.vacancies ?? 0} vacancy/vacancies`;
-    document.querySelector("#jobDetailsPosted").textContent = `Posted ${formatDate(job.created_at)}`;
+    document.querySelector("#jobDetailsExperience").textContent =
+      `${job.experience_min ?? 0}–${job.experience_max ?? "Any"} years`;
+    document.querySelector("#jobDetailsDescription").textContent =
+      job.description || "No description provided.";
+    document.querySelector("#jobDetailsRequirements").textContent =
+      job.requirements || "No requirements listed.";
+    document.querySelector("#jobDetailsVacancies").textContent =
+      `${job.vacancies ?? 0} vacancy/vacancies`;
+    document.querySelector("#jobDetailsPosted").textContent =
+      `Posted ${formatDate(job.created_at)}`;
   } catch (requestError) {
     error.textContent = requestError.message || "Could not load job details.";
     error.hidden = false;
-    document.querySelector("#jobDetailsTitle").textContent = "Job details unavailable";
+    document.querySelector("#jobDetailsTitle").textContent =
+      "Job details unavailable";
   }
 }
 
@@ -161,9 +215,12 @@ function showApply(job) {
   const form = document.querySelector("#applyForm");
   form.reset();
   form.dataset.jobId = String(job.id);
-  document.querySelector("#applyModalTitle").textContent = `Apply for ${job.title || "this job"}`;
+  document.querySelector("#applyModalTitle").textContent =
+    `Apply for ${job.title || "this job"}`;
   document.querySelector("#applyError").hidden = true;
-  bootstrap.Modal.getOrCreateInstance(document.querySelector("#applyModal")).show();
+  bootstrap.Modal.getOrCreateInstance(
+    document.querySelector("#applyModal"),
+  ).show();
 }
 
 async function applyToJob(event) {
@@ -180,7 +237,8 @@ async function applyToJob(event) {
     bootstrap.Modal.getInstance(document.querySelector("#applyModal")).hide();
     location.reload();
   } catch (error) {
-    document.querySelector("#applyError").textContent = error.message || "Could not submit this application.";
+    document.querySelector("#applyError").textContent =
+      error.message || "Could not submit this application.";
     document.querySelector("#applyError").hidden = false;
   } finally {
     button.disabled = false;
@@ -188,7 +246,8 @@ async function applyToJob(event) {
 }
 
 function setStats(stats) {
-  document.querySelector("#totalApplications").textContent = stats.total_applications ?? 0;
+  document.querySelector("#totalApplications").textContent =
+    stats.total_applications ?? 0;
   document.querySelector("#underReview").textContent = stats.under_review ?? 0;
   document.querySelector("#shortlisted").textContent = stats.shortlisted ?? 0;
   document.querySelector("#selected").textContent = stats.selected ?? 0;
@@ -212,7 +271,8 @@ async function loadDashboard() {
     renderApplications(applicationList);
     document.querySelector("#dashboardContent").hidden = false;
   } catch (requestError) {
-    document.querySelector("#dashboardErrorText").textContent = requestError.message || "Could not load your dashboard.";
+    document.querySelector("#dashboardErrorText").textContent =
+      requestError.message || "Could not load your dashboard.";
     error.hidden = false;
     document.querySelector("#dashboardContent").hidden = true;
   } finally {
@@ -231,7 +291,9 @@ async function startPage() {
   }
   setCurrentUser(user);
   showUser(user);
-  document.querySelector("#retryDashboard").addEventListener("click", loadDashboard);
+  document
+    .querySelector("#retryDashboard")
+    .addEventListener("click", loadDashboard);
   document.querySelector("#applyForm").addEventListener("submit", applyToJob);
   await loadDashboard();
 }

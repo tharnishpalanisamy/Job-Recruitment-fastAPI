@@ -2,23 +2,30 @@ import { apiRequest } from "./api.js";
 import { setCurrentUser, setAccessToken } from "./authStore.js";
 const savedToken = sessionStorage.getItem("hiretrackAccessToken");
 const savedUser = JSON.parse(sessionStorage.getItem("hiretrackUser") || "null");
-document.querySelectorAll(".password-toggle[data-password-target]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const passwordInput = document.getElementById(button.dataset.passwordTarget);
-    if (!passwordInput) return;
+document
+  .querySelectorAll(".password-toggle[data-password-target]")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const passwordInput = document.getElementById(
+        button.dataset.passwordTarget,
+      );
+      if (!passwordInput) return;
 
-    const shouldShow = passwordInput.type === "password";
-    passwordInput.type = shouldShow ? "text" : "password";
-    button.setAttribute("aria-pressed", String(shouldShow));
-    button.setAttribute("aria-label", shouldShow ? "Hide password" : "Show password");
+      const shouldShow = passwordInput.type === "password";
+      passwordInput.type = shouldShow ? "text" : "password";
+      button.setAttribute("aria-pressed", String(shouldShow));
+      button.setAttribute(
+        "aria-label",
+        shouldShow ? "Hide password" : "Show password",
+      );
 
-    const icon = button.querySelector("i");
-    if (icon) {
-      icon.classList.toggle("bi-eye", !shouldShow);
-      icon.classList.toggle("bi-eye-slash", shouldShow);
-    }
+      const icon = button.querySelector("i");
+      if (icon) {
+        icon.classList.toggle("bi-eye", !shouldShow);
+        icon.classList.toggle("bi-eye-slash", shouldShow);
+      }
+    });
   });
-});
 
 const loginButton = document.getElementById("loginSubmit");
 const signupButton = document.getElementById("signupSubmit");
@@ -97,7 +104,8 @@ async function login(event) {
       recruiter: "pages/recruiter/dashboard.html",
       admin: "pages/admin/dashboard.html",
     };
-    window.location.href = dashboardByRole[data.user.role] || "pages/user/dashboard.html";
+    window.location.href =
+      dashboardByRole[data.user.role] || "pages/user/dashboard.html";
     return data;
   } catch (error) {
     showAuthToast("error", "Could not reach the server. Please try again.");
@@ -189,9 +197,3 @@ async function signup(event) {
 }
 
 signupForm.addEventListener("submit", signup);
-
-
-
-
-
-

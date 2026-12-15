@@ -7,12 +7,16 @@ let currentPage = 0;
 let currentFilters = {};
 
 function showUser(user) {
-  const name = user.username || user.email || "Account";
+  const name = user.username || "Account";
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "User";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
 }
 
 function readFilters() {
@@ -34,7 +38,9 @@ function formatLabel(value) {
 function formatDate(value) {
   if (!value) return "Date not available";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Date not available" : date.toLocaleDateString();
+  return Number.isNaN(date.getTime())
+    ? "Date not available"
+    : date.toLocaleDateString();
 }
 
 const moneyFormat = new Intl.NumberFormat("en-IN", {
@@ -44,9 +50,12 @@ const moneyFormat = new Intl.NumberFormat("en-IN", {
 });
 
 function formatSalary(job) {
-  if (job.salary_min == null && job.salary_max == null) return "Salary not listed";
-  if (job.salary_min == null) return `Up to ${moneyFormat.format(job.salary_max)}`;
-  if (job.salary_max == null) return `From ${moneyFormat.format(job.salary_min)}`;
+  if (job.salary_min == null && job.salary_max == null)
+    return "Salary not listed";
+  if (job.salary_min == null)
+    return `Up to ${moneyFormat.format(job.salary_max)}`;
+  if (job.salary_max == null)
+    return `From ${moneyFormat.format(job.salary_min)}`;
   return `${moneyFormat.format(job.salary_min)} – ${moneyFormat.format(job.salary_max)}`;
 }
 
@@ -135,7 +144,8 @@ async function showJobDetails(jobId) {
   const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
   const error = document.querySelector("#jobDetailsError");
   error.hidden = true;
-  document.querySelector("#jobDetailsTitle").textContent = "Loading job details…";
+  document.querySelector("#jobDetailsTitle").textContent =
+    "Loading job details…";
   document.querySelector("#jobDetailsSummary").textContent = "";
   document.querySelector("#jobDetailsStatus").textContent = "";
   document.querySelector("#jobDetailsType").textContent = "";
@@ -149,25 +159,39 @@ async function showJobDetails(jobId) {
 
   try {
     const job = await request(`/jobs/${jobId}`);
-    document.querySelector("#jobDetailsTitle").textContent = job.title || "Untitled job";
-    document.querySelector("#jobDetailsSummary").textContent = `${job.qualification || "Qualification not listed"} · ${job.location || "Location not listed"}`;
-    document.querySelector("#jobDetailsStatus").textContent = formatLabel(job.status);
-    document.querySelector("#jobDetailsType").textContent = formatLabel(job.employment_type);
+    document.querySelector("#jobDetailsTitle").textContent =
+      job.title || "Untitled job";
+    document.querySelector("#jobDetailsSummary").textContent =
+      `${job.qualification || "Qualification not listed"} · ${job.location || "Location not listed"}`;
+    document.querySelector("#jobDetailsStatus").textContent = formatLabel(
+      job.status,
+    );
+    document.querySelector("#jobDetailsType").textContent = formatLabel(
+      job.employment_type,
+    );
     document.querySelector("#jobDetailsSalary").textContent = formatSalary(job);
-    document.querySelector("#jobDetailsExperience").textContent = `${job.experience_min ?? 0}–${job.experience_max ?? "Any"} years`;
-    document.querySelector("#jobDetailsDescription").textContent = job.description || "No description provided.";
-    document.querySelector("#jobDetailsRequirements").textContent = job.requirements || "No requirements listed.";
-    document.querySelector("#jobDetailsVacancies").textContent = `${job.vacancies ?? 0} vacancy/vacancies`;
-    document.querySelector("#jobDetailsPosted").textContent = `Posted ${formatDate(job.created_at)}`;
+    document.querySelector("#jobDetailsExperience").textContent =
+      `${job.experience_min ?? 0}–${job.experience_max ?? "Any"} years`;
+    document.querySelector("#jobDetailsDescription").textContent =
+      job.description || "No description provided.";
+    document.querySelector("#jobDetailsRequirements").textContent =
+      job.requirements || "No requirements listed.";
+    document.querySelector("#jobDetailsVacancies").textContent =
+      `${job.vacancies ?? 0} vacancy/vacancies`;
+    document.querySelector("#jobDetailsPosted").textContent =
+      `Posted ${formatDate(job.created_at)}`;
   } catch (requestError) {
-    error.textContent = requestError.message || "Could not load job details. Please try again.";
+    error.textContent =
+      requestError.message || "Could not load job details. Please try again.";
     error.hidden = false;
-    document.querySelector("#jobDetailsTitle").textContent = "Job details unavailable";
+    document.querySelector("#jobDetailsTitle").textContent =
+      "Job details unavailable";
   }
 }
 
 function updatePagination(resultCount) {
-  document.querySelector("#pageSummary").textContent = `Page ${currentPage + 1} · ${resultCount} results`;
+  document.querySelector("#pageSummary").textContent =
+    `Page ${currentPage + 1} · ${resultCount} results`;
   document.querySelector("#previousPage").disabled = currentPage === 0;
   document.querySelector("#nextPage").disabled = resultCount < pageSize;
 }
@@ -192,7 +216,8 @@ async function loadJobs() {
     renderJobs(Array.isArray(jobs) ? jobs : []);
     updatePagination(Array.isArray(jobs) ? jobs.length : 0);
   } catch (requestError) {
-    error.textContent = requestError.message || "Could not load jobs. Please try again.";
+    error.textContent =
+      requestError.message || "Could not load jobs. Please try again.";
     error.hidden = false;
     document.querySelector("#jobRetryRow").hidden = false;
   } finally {
@@ -243,7 +268,8 @@ async function startPage() {
 startPage().catch((error) => {
   const message = document.querySelector("#jobsError");
   if (message) {
-    message.textContent = error.message || "Could not load jobs. Please try again.";
+    message.textContent =
+      error.message || "Could not load jobs. Please try again.";
     message.hidden = false;
   }
 });

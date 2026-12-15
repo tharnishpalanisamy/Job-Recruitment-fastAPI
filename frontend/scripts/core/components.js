@@ -7,7 +7,12 @@ const ROLE_PAGES = {
   job_seeker: [
     ["overview", "dashboard.html", "Overview", "grid"],
     ["jobs", "jobs.html", "Browse jobs", "search"],
-    ["applications", "applications.html", "My applications", "file-earmark-text"],
+    [
+      "applications",
+      "applications.html",
+      "My applications",
+      "file-earmark-text",
+    ],
     ["profile", "profile.html", "Profile", "person"],
   ],
   recruiter: [
@@ -19,7 +24,12 @@ const ROLE_PAGES = {
   admin: [
     ["overview", "dashboard.html", "Overview", "grid"],
     ["jobs", "jobs.html", "Job management", "briefcase"],
-    ["applications", "applications.html", "Application management", "file-earmark-text"],
+    [
+      "applications",
+      "applications.html",
+      "Application management",
+      "file-earmark-text",
+    ],
     ["users", "users.html", "User management", "people"],
     ["recruiters", "recruiters.html", "Recruiters", "person-badge"],
     ["job-seekers", "job-seekers.html", "Job seekers", "people"],
@@ -43,8 +53,14 @@ window.hiretrackComponentsReady = new Promise((resolve) => {
 });
 try {
   await Promise.all([
-    loadComponent("[data-component='sidebar']", new URL("../../components/sidebar.html", document.baseURI)),
-    loadComponent("[data-component='navbar']", new URL("../../components/navbar.html", document.baseURI)),
+    loadComponent(
+      "[data-component='sidebar']",
+      new URL("../../components/sidebar.html", document.baseURI),
+    ),
+    loadComponent(
+      "[data-component='navbar']",
+      new URL("../../components/navbar.html", document.baseURI),
+    ),
   ]);
 } catch (error) {
   const main = document.querySelector("#mainContent");
@@ -57,17 +73,46 @@ try {
 const nav = document.querySelector("#sideNav");
 const currentView = document.body.dataset.view;
 const pageDirectory = new URL(".", window.location.href);
-document.querySelector("[data-home-link]").href = new URL("dashboard.html", pageDirectory).href;
+document.querySelector("[data-home-link]").href = new URL(
+  "dashboard.html",
+  pageDirectory,
+).href;
 const pageFiles = {
-  user: { overview: "dashboard.html", jobs: "jobs.html", profile: "profile.html" },
-  job_seeker: { overview: "dashboard.html", jobs: "jobs.html", applications: "applications.html", profile: "profile.html" },
-  recruiter: { overview: "dashboard.html", jobs: "jobs.html", applicants: "applicants.html", profile: "profile.html" },
-  admin: { overview: "dashboard.html", jobs: "jobs.html", applications: "applications.html", users: "users.html", recruiters: "recruiters.html", "job-seekers": "job-seekers.html", audit: "audit-logs.html" },
+  user: {
+    overview: "dashboard.html",
+    jobs: "jobs.html",
+    profile: "profile.html",
+  },
+  job_seeker: {
+    overview: "dashboard.html",
+    jobs: "jobs.html",
+    applications: "applications.html",
+    profile: "profile.html",
+  },
+  recruiter: {
+    overview: "dashboard.html",
+    jobs: "jobs.html",
+    applicants: "applicants.html",
+    profile: "profile.html",
+  },
+  admin: {
+    overview: "dashboard.html",
+    jobs: "jobs.html",
+    applications: "applications.html",
+    users: "users.html",
+    recruiters: "recruiters.html",
+    "job-seekers": "job-seekers.html",
+    audit: "audit-logs.html",
+  },
 };
 nav.innerHTML = (ROLE_PAGES[role] || ROLE_PAGES.user)
-  .map(([key, file, label, icon]) => `<a class="side-link ${key === currentView ? "active" : ""}" href="${new URL(pageFiles[role]?.[key] || file, pageDirectory).href}" ${key === currentView ? 'aria-current="page"' : ""}><i class="bi bi-${icon}"></i><span>${label}</span></a>`)
+  .map(
+    ([key, file, label, icon]) =>
+      `<a class="side-link ${key === currentView ? "active" : ""}" href="${new URL(pageFiles[role]?.[key] || file, pageDirectory).href}" ${key === currentView ? 'aria-current="page"' : ""}><i class="bi bi-${icon}"></i><span>${label}</span></a>`,
+  )
   .join("");
-document.querySelector("#pageCrumb").textContent = nav.querySelector("[aria-current='page'] span")?.textContent || "Overview";
+document.querySelector("#pageCrumb").textContent =
+  nav.querySelector("[aria-current='page'] span")?.textContent || "Overview";
 document.querySelector("#menuToggle").addEventListener("click", () => {
   document.querySelector("#sidebar").classList.add("open");
   document.querySelector("#sidebarScrim").classList.add("open");
@@ -76,10 +121,12 @@ document.querySelector("#sidebarScrim").addEventListener("click", () => {
   document.querySelector("#sidebar").classList.remove("open");
   document.querySelector("#sidebarScrim").classList.remove("open");
 });
-nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  document.querySelector("#sidebar").classList.remove("open");
-  document.querySelector("#sidebarScrim").classList.remove("open");
-}));
+nav.querySelectorAll("a").forEach((link) =>
+  link.addEventListener("click", () => {
+    document.querySelector("#sidebar").classList.remove("open");
+    document.querySelector("#sidebarScrim").classList.remove("open");
+  }),
+);
 document.querySelector("#logoutButton").addEventListener("click", async () => {
   const result = await Swal.fire({
     title: "Sign out?",
@@ -97,4 +144,3 @@ document.querySelector("#logoutButton").addEventListener("click", async () => {
   }
 });
 resolveComponentsReady();
-

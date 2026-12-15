@@ -7,8 +7,12 @@ function showUser(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Admin";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
 }
 
 function addCell(row, value) {
@@ -28,11 +32,16 @@ async function loadAuditLogs() {
     document.querySelector("#auditTable").hidden = logs.length === 0;
     logs.forEach((entry) => {
       const row = document.createElement("tr");
-      const date = entry.created_at ? new Date(entry.created_at).toLocaleString() : "—";
+      const date = entry.created_at
+        ? new Date(entry.created_at).toLocaleString()
+        : "—";
       addCell(row, date);
       addCell(row, entry.admin_id == null ? "Removed" : `#${entry.admin_id}`);
       addCell(row, entry.action);
-      addCell(row, `${entry.entity_type || "Record"} #${entry.entity_id ?? "—"}`);
+      addCell(
+        row,
+        `${entry.entity_type || "Record"} #${entry.entity_id ?? "—"}`,
+      );
       const details = document.createElement("td");
       const code = document.createElement("code");
       code.textContent = JSON.stringify(entry.details ?? {});
@@ -51,10 +60,15 @@ async function startPage() {
   const storedUser = requireRole(["admin"]);
   if (!storedUser) return;
   const user = await request("/auth/me");
-  if (user.role !== "admin") { location.replace("../../index.html"); return; }
+  if (user.role !== "admin") {
+    location.replace("../../index.html");
+    return;
+  }
   setCurrentUser(user);
   showUser(user);
-  document.querySelector("#retryAudit").addEventListener("click", loadAuditLogs);
+  document
+    .querySelector("#retryAudit")
+    .addEventListener("click", loadAuditLogs);
   await loadAuditLogs();
 }
 

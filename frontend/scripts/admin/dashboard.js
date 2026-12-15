@@ -7,9 +7,14 @@ function showUser(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Admin";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#welcomeMessage").textContent = `Welcome back, ${name}. Here's the platform overview.`;
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#welcomeMessage").textContent =
+    `Welcome back, ${name}. Here's the platform overview.`;
 }
 
 function formatDate(value) {
@@ -29,10 +34,25 @@ function statusBadge(value) {
   badge.className = "badge-status";
   const status = String(value || "Unknown");
   const cssStatus = status.toLowerCase();
-  if (["open", "closed", "applied", "under_review", "shortlisted", "selected", "rejected"].includes(cssStatus)) {
-    badge.classList.add(`badge-${cssStatus === "under_review" ? "review" : cssStatus}`);
+  if (
+    [
+      "open",
+      "closed",
+      "applied",
+      "under_review",
+      "shortlisted",
+      "selected",
+      "rejected",
+    ].includes(cssStatus)
+  ) {
+    badge.classList.add(
+      `badge-${cssStatus === "under_review" ? "review" : cssStatus}`,
+    );
   }
-  badge.textContent = status.toLowerCase().replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  badge.textContent = status
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
   return badge;
 }
 
@@ -66,7 +86,10 @@ function renderApplications(applications) {
   document.querySelector("#recentApplicationsEmpty").hidden = true;
   applications.forEach((application) => {
     const row = document.createElement("tr");
-    addCell(row, application.applicant_name || `Applicant #${application.job_seeker_id}`);
+    addCell(
+      row,
+      application.applicant_name || `Applicant #${application.job_seeker_id}`,
+    );
     addCell(row, application.job_title || `Job #${application.job_id}`);
     addCell(row, formatDate(application.applied_at));
     const status = document.createElement("td");
@@ -82,9 +105,11 @@ function setStats(stats) {
   document.querySelector("#recruiters").textContent = stats.recruiters;
   document.querySelector("#openJobs").textContent = stats.open_jobs;
   document.querySelector("#closedJobs").textContent = stats.closed_jobs;
-  document.querySelector("#totalApplications").textContent = stats.total_applications;
+  document.querySelector("#totalApplications").textContent =
+    stats.total_applications;
   document.querySelector("#pendingReview").textContent = stats.pending_review;
-  document.querySelector("#selectedApplications").textContent = stats.selected_applications;
+  document.querySelector("#selectedApplications").textContent =
+    stats.selected_applications;
 }
 
 async function loadDashboard() {
@@ -102,7 +127,8 @@ async function loadDashboard() {
     renderApplications(Array.isArray(applications) ? applications : []);
     document.querySelector("#dashboardContent").hidden = false;
   } catch (requestError) {
-    document.querySelector("#dashboardErrorText").textContent = requestError.message || "Could not load the admin dashboard.";
+    document.querySelector("#dashboardErrorText").textContent =
+      requestError.message || "Could not load the admin dashboard.";
     error.hidden = false;
     document.querySelector("#dashboardContent").hidden = true;
   } finally {
@@ -121,14 +147,17 @@ async function startPage() {
   }
   setCurrentUser(user);
   showUser(user);
-  document.querySelector("#retryDashboard").addEventListener("click", loadDashboard);
+  document
+    .querySelector("#retryDashboard")
+    .addEventListener("click", loadDashboard);
   await loadDashboard();
 }
 
 startPage().catch((error) => {
   const message = document.querySelector("#dashboardErrorText");
   if (message) {
-    message.textContent = error.message || "Could not load the admin dashboard.";
+    message.textContent =
+      error.message || "Could not load the admin dashboard.";
     document.querySelector("#dashboardError").hidden = false;
   }
 });

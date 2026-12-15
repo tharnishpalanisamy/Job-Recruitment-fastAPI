@@ -2,7 +2,17 @@ import { request } from "../core/api.js";
 import { requireRole } from "../core/guards.js";
 import { setCurrentUser } from "../core/authStore.js";
 
-const fields = ["full_name", "phone", "date_of_birth", "qualification", "specialization", "experience_years", "current_company", "current_designation", "current_salary"];
+const fields = [
+  "full_name",
+  "phone",
+  "date_of_birth",
+  "qualification",
+  "specialization",
+  "experience_years",
+  "current_company",
+  "current_designation",
+  "current_salary",
+];
 
 function showUser(user) {
   const name = user.username || user.email || "Account";
@@ -23,7 +33,8 @@ function showMessage(text, type = "danger") {
 function populateProfile(profile) {
   for (const name of fields) {
     const value = profile[name] ?? "";
-    document.querySelector(`#profileForm [name="${name}"]`).value = name === "date_of_birth" && value ? String(value).slice(0, 10) : value;
+    document.querySelector(`#profileForm [name="${name}"]`).value =
+      name === "date_of_birth" && value ? String(value).slice(0, 10) : value;
   }
 }
 
@@ -53,7 +64,9 @@ async function saveProfile(event) {
   const form = event.currentTarget;
   const submit = document.querySelector("#saveProfile");
   const payload = Object.fromEntries(new FormData(form).entries());
-  Object.keys(payload).forEach((name) => { if (payload[name] === "") delete payload[name]; });
+  Object.keys(payload).forEach((name) => {
+    if (payload[name] === "") delete payload[name];
+  });
   for (const name of ["experience_years", "current_salary"]) {
     if (payload[name] != null) payload[name] = Number(payload[name]);
   }
@@ -68,7 +81,9 @@ async function saveProfile(event) {
     populateProfile(updated);
     showMessage("Your profile has been updated.", "success");
   } catch (error) {
-    showMessage(error.message || "Could not save your profile. Please try again.");
+    showMessage(
+      error.message || "Could not save your profile. Please try again.",
+    );
   } finally {
     submit.disabled = false;
   }
@@ -85,8 +100,12 @@ async function startPage() {
   }
   setCurrentUser(user);
   showUser(user);
-  document.querySelector("#retryProfile").addEventListener("click", loadProfile);
-  document.querySelector("#profileForm").addEventListener("submit", saveProfile);
+  document
+    .querySelector("#retryProfile")
+    .addEventListener("click", loadProfile);
+  document
+    .querySelector("#profileForm")
+    .addEventListener("submit", saveProfile);
   await loadProfile();
 }
 

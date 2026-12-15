@@ -14,7 +14,9 @@ function showUser(user) {
 function formatDate(value) {
   if (!value) return "Date not available";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Date not available" : date.toLocaleDateString();
+  return Number.isNaN(date.getTime())
+    ? "Date not available"
+    : date.toLocaleDateString();
 }
 
 function statusBadge(value) {
@@ -22,10 +24,19 @@ function statusBadge(value) {
   const badge = document.createElement("span");
   badge.className = "badge-status";
   const normalized = status.toLowerCase();
-  if (["applied", "under_review", "shortlisted", "selected", "rejected"].includes(normalized)) {
-    badge.classList.add(`badge-${normalized === "under_review" ? "review" : normalized}`);
+  if (
+    ["applied", "under_review", "shortlisted", "selected", "rejected"].includes(
+      normalized,
+    )
+  ) {
+    badge.classList.add(
+      `badge-${normalized === "under_review" ? "review" : normalized}`,
+    );
   }
-  badge.textContent = status.toLowerCase().replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  badge.textContent = status
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
   return badge;
 }
 
@@ -37,7 +48,11 @@ function renderApplications(applications) {
   document.querySelector("#applicationsTable").hidden = !hasApplications;
   applications.forEach((application) => {
     const row = document.createElement("tr");
-    for (const value of [`#${application.id}`, `#${application.job_id}`, formatDate(application.applied_at)]) {
+    for (const value of [
+      `#${application.id}`,
+      `#${application.job_id}`,
+      formatDate(application.applied_at),
+    ]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.appendChild(cell);
@@ -61,7 +76,8 @@ async function loadApplications() {
     const result = await request("/application/me");
     renderApplications(Array.isArray(result) ? result : []);
   } catch (requestError) {
-    error.textContent = requestError.message || "Could not load your applications.";
+    error.textContent =
+      requestError.message || "Could not load your applications.";
     error.hidden = false;
   } finally {
     document.querySelector("#applicationsLoading").hidden = true;
@@ -80,7 +96,9 @@ async function startPage() {
   }
   setCurrentUser(user);
   showUser(user);
-  document.querySelector("#retryApplications").addEventListener("click", loadApplications);
+  document
+    .querySelector("#retryApplications")
+    .addEventListener("click", loadApplications);
   await loadApplications();
 }
 

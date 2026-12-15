@@ -7,8 +7,12 @@ function displayAccount(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Admin";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
   document.querySelector("#accountUsername").textContent = user.username || "—";
   document.querySelector("#accountEmail").textContent = user.email || "—";
   document.querySelector("#accountRole").textContent = "Admin";
@@ -19,7 +23,10 @@ async function startPage() {
   const storedUser = requireRole(["admin"]);
   if (!storedUser) return;
   const user = await request("/auth/me");
-  if (user.role !== "admin") { location.replace("../../index.html"); return; }
+  if (user.role !== "admin") {
+    location.replace("../../index.html");
+    return;
+  }
   setCurrentUser(user);
   displayAccount(user);
 }

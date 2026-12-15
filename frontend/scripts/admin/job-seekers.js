@@ -13,8 +13,12 @@ function showUser(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Admin";
-  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
-  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
+  document.querySelector("#topAvatar").textContent = name
+    .slice(0, 1)
+    .toUpperCase();
 }
 
 function formatDate(value) {
@@ -24,7 +28,9 @@ function formatDate(value) {
 }
 
 function formatRole(value) {
-  return String(value).replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return String(value)
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function makeRoleSelect(person) {
@@ -74,7 +80,13 @@ function makeUserRow(person, currentAdminId) {
   active.className = `btn btn-sm ${person.is_active ? "btn-outline-warning" : "btn-outline-success"}`;
   active.textContent = person.is_active ? "Deactivate" : "Reactivate";
   active.addEventListener("click", async () => {
-    if (person.is_active && !confirm("Deactivate this account? The user will lose access immediately.")) return;
+    if (
+      person.is_active &&
+      !confirm(
+        "Deactivate this account? The user will lose access immediately.",
+      )
+    )
+      return;
     active.disabled = true;
     try {
       await request(`/admin/users/${person.id}`, {
@@ -128,7 +140,8 @@ function renderUsers(users, adminId) {
   document.querySelector("#usersEmpty").hidden = users.length > 0;
   document.querySelector("#usersTable").hidden = users.length === 0;
   users.forEach((person) => body.appendChild(makeUserRow(person, adminId)));
-  document.querySelector("#userPageSummary").textContent = `Page ${page + 1} · ${users.length} records`;
+  document.querySelector("#userPageSummary").textContent =
+    `Page ${page + 1} · ${users.length} records`;
   document.querySelector("#previousUsers").disabled = page === 0;
   document.querySelector("#nextUsers").disabled = users.length < pageSize;
 }
@@ -136,7 +149,10 @@ function renderUsers(users, adminId) {
 async function loadUsers() {
   const alert = document.querySelector("#usersError");
   alert.hidden = true;
-  const query = new URLSearchParams({ limit: String(pageSize), offset: String(page * pageSize) });
+  const query = new URLSearchParams({
+    limit: String(pageSize),
+    offset: String(page * pageSize),
+  });
   if (search) query.set("search", search);
   if (roleFilter) query.set("role", roleFilter);
   try {
@@ -153,7 +169,10 @@ async function startPage() {
   const storedUser = requireRole(["admin"]);
   if (!storedUser) return;
   const user = await request("/auth/me");
-  if (user.role !== "admin") { location.replace("../../index.html"); return; }
+  if (user.role !== "admin") {
+    location.replace("../../index.html");
+    return;
+  }
   setCurrentUser(user);
   document.body.dataset.currentAdminId = String(user.id);
   showUser(user);
@@ -163,8 +182,12 @@ async function startPage() {
   const routeDefaultRole = "job_seeker";
   roleField.value = routeDefaultRole;
   roleFilter = routeDefaultRole;
-  searchField.addEventListener("input", () => { search = searchField.value.trim(); });
-  roleField.addEventListener("change", () => { roleFilter = roleField.value; });
+  searchField.addEventListener("input", () => {
+    search = searchField.value.trim();
+  });
+  roleField.addEventListener("change", () => {
+    roleFilter = roleField.value;
+  });
   document.querySelector("#userFilters").addEventListener("submit", (event) => {
     event.preventDefault();
     search = searchField.value.trim();
@@ -172,29 +195,53 @@ async function startPage() {
     page = 0;
     loadUsers();
   });
-  document.querySelector("#previousUsers").addEventListener("click", () => { if (page > 0) { page -= 1; loadUsers(); } });
-  document.querySelector("#nextUsers").addEventListener("click", () => { page += 1; loadUsers(); });
+  document.querySelector("#previousUsers").addEventListener("click", () => {
+    if (page > 0) {
+      page -= 1;
+      loadUsers();
+    }
+  });
+  document.querySelector("#nextUsers").addEventListener("click", () => {
+    page += 1;
+    loadUsers();
+  });
   document.querySelector("#createAdminUser").addEventListener("click", () => {
     document.querySelector("#newUserForm").reset();
-    document.querySelector("#newUserForm").elements.role.value = routeDefaultRole;
+    document.querySelector("#newUserForm").elements.role.value =
+      routeDefaultRole;
     document.querySelector("#newUserError").hidden = true;
-    bootstrap.Modal.getOrCreateInstance(document.querySelector("#newUserModal")).show();
+    bootstrap.Modal.getOrCreateInstance(
+      document.querySelector("#newUserModal"),
+    ).show();
   });
-  document.querySelector("#newUserForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const button = document.querySelector("#newUserSubmit");
-    button.disabled = true;
-    document.querySelector("#newUserError").hidden = true;
-    const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
-    try {
-      await request("/admin/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      bootstrap.Modal.getInstance(document.querySelector("#newUserModal")).hide();
-      await loadUsers();
-    } catch (error) {
-      document.querySelector("#newUserError").textContent = error.message || "Could not create this account.";
-      document.querySelector("#newUserError").hidden = false;
-    } finally { button.disabled = false; }
-  });
+  document
+    .querySelector("#newUserForm")
+    .addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.querySelector("#newUserSubmit");
+      button.disabled = true;
+      document.querySelector("#newUserError").hidden = true;
+      const payload = Object.fromEntries(
+        new FormData(event.currentTarget).entries(),
+      );
+      try {
+        await request("/admin/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        bootstrap.Modal.getInstance(
+          document.querySelector("#newUserModal"),
+        ).hide();
+        await loadUsers();
+      } catch (error) {
+        document.querySelector("#newUserError").textContent =
+          error.message || "Could not create this account.";
+        document.querySelector("#newUserError").hidden = false;
+      } finally {
+        button.disabled = false;
+      }
+    });
   await loadUsers();
 }
 
