@@ -1,18 +1,18 @@
 # 1 Project Overview
 
-This project is a backend for a Job Recruitment and Applicant Tracking System. It brings job postings, applicant profiles, and applications into one cetralized place. Recruiters can post vacancies and review applications; job seekers can browse jobs, maintain a profile, apply, and follow application status changes.
+This is a full stack project for a Job Recruitment and Applicant Tracking System. It brings job postings, applicant profiles, and applications into one cetralized place. Recruiters can post vacancies and review applications; job seekers can browse jobs, maintain a profile, apply, and follow application status changes.
 
-The sysetm is built with python, FastAPi, and PostgreSQL. It uses JWT access tokens and rotating refresh tokens for authentication, and sends email notifications for account creation, applications, and status updates. Email is best effort: a missing recipient or delivery failure does not prevent the main operation from completing.
+The sysetm is built with python, FastAPi, and PostgreSQL for backend and HTML , CSS and JavaScript for the frontend . It uses JWT access tokens and rotating refresh tokens for authentication, and sends email notifications for account creation, applications, and status updates. 
 
-There are four roles in the code: User, Job Seeker, Recruiter, and Admin. Each role is checked at the routes that need access control. A public signup creates a User account; there is no API for changing a user's role. The job seeker profile routes require an account that already has the Job Seeker role.
+There are four roles in the project: User, Job Seeker, Recruiter, and Admin. Each role is checked at the endpoints that need access control. A public signup creates a User account. then the user can browse the available job and can create job seeker profile and on creating , they can navigate to job seekers dadhboard where they can apply to jobs and maintain their applications
 
 # 2 Technology Stack
 
 These are the main tools used in the project:
-
+# Frontend
 1. Python 3 - application language.
 2. FastAPI - API framework.
-3. Uvicoen - ASGI server used to run the application (the dependency is named `uvicorn`).
+3. Uvicoen - ASGI server used to run the application .
 4. PostgreSQL - relational database.
 5. SQLAlchemy - ORM and database access layer.
 6. Alembic - database migration tool.
@@ -23,6 +23,12 @@ These are the main tools used in the project:
 11. Jinja2 - renders the HTML email templates.
 12. Git and GitHub - source control and project hosting.
 13. Swagger UI - interactive API documentation served by FastAPI.
+
+# Backend
+1. Html - Used to define or create the skeleton of the project 
+2. CSS - Used for styling 
+3. Bootstrap - Frontend CSS Framework for styling  
+4. JavaScript - Used to create user Interactions and dynamic behavior 
 
 # 3 Project Folder Structure
 

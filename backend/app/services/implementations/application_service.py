@@ -71,6 +71,12 @@ class ApplicationService:
         if job is None:
             raise JobNotFoundException(f"Job with job id {job_id} not found ")
 
+        if float(job.experience_min or 0) > float(job_seeker.experience_years or 0):
+            raise JobNotAcceptingApplicationsException(
+                f"This job requires at least {float(job.experience_min):g} years of experience. "
+                f"Your profile lists {float(job_seeker.experience_years):g} years."
+            )
+
         if job.vacancies == 0 or job.status == JobStatus.CLOSED:
             raise JobNotAcceptingApplicationsException(
                 "Job no longer accepts applications"

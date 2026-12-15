@@ -88,9 +88,14 @@ async function applyToJob(event) {
     bootstrap.Modal.getInstance(document.querySelector("#applyModal")).hide();
     await loadJobs();
   } catch (error) {
-    document.querySelector("#applyError").textContent =
-      error.message || "Could not submit this application.";
-    document.querySelector("#applyError").hidden = false;
+    const message = error.message || "Could not submit this application.";
+    bootstrap.Modal.getInstance(document.querySelector("#applyModal"))?.hide();
+    await Swal.fire({
+      icon: "warning",
+      title: "Unable to apply",
+      text: message,
+      confirmButtonText: "OK",
+    });
   } finally {
     button.disabled = false;
   }
