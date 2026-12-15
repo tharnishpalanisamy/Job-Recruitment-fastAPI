@@ -8,7 +8,7 @@ from app.core import ApplicationStatus
 class ApplicationResponse(BaseModel):
     id: int
     job_id: int
-    job_seeker_id: int
+    job_seeker_id: int | None
     resume_filename: str
     status: ApplicationStatus
     applied_at: datetime
@@ -17,7 +17,7 @@ class ApplicationResponse(BaseModel):
 class ApplicationDetailedResponse(BaseModel):
     id: int
     job_id: int
-    job_seeker_id: int
+    job_seeker_id: int | None
     resume_filename: str
     status: ApplicationStatus
     applied_at: datetime

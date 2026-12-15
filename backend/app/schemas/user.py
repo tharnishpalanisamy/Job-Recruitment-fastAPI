@@ -12,6 +12,7 @@ class UserResponse(BaseModel):
     email: str
     role: str
     is_active: bool = True
+    is_deleted: bool = False
     created_at: datetime | None = None
 
 

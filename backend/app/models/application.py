@@ -33,8 +33,8 @@ class Application(Base):
     )
 
     job_seeker_id: Mapped[int] = mapped_column(
-        ForeignKey("job_seekers.id", ondelete="CASCADE"),
-        nullable=False,
+        ForeignKey("job_seekers.id", ondelete="SET NULL", name="fk_applications_job_seeker_id_job_seekers"),
+        nullable=True,
     )
 
     job_id: Mapped[int] = mapped_column(

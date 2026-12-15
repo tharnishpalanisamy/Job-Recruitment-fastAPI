@@ -7,12 +7,8 @@ function showUser(user) {
   document.querySelector("#sideName").textContent = name;
   document.querySelector("#topName").textContent = name;
   document.querySelector("#sideRole").textContent = "Admin";
-  document.querySelector("#sideAvatar").textContent = name
-    .slice(0, 1)
-    .toUpperCase();
-  document.querySelector("#topAvatar").textContent = name
-    .slice(0, 1)
-    .toUpperCase();
+  document.querySelector("#sideAvatar").textContent = name.slice(0, 1).toUpperCase();
+  document.querySelector("#topAvatar").textContent = name.slice(0, 1).toUpperCase();
 }
 
 function addCell(row, value) {
@@ -21,11 +17,58 @@ function addCell(row, value) {
   row.appendChild(cell);
 }
 
+function humanize(value) {
+  return String(value ?? "")
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function describeDetails(details) {
+  if (!details || typeof details !== "object" || Array.isArray(details)) {
+    return "No additional details";
+  }
+  const { before, after } = details;
+  if (before && after && typeof before === "object" && typeof after === "object") {
+    const changes = Object.keys(after)
+      .filter((key) => before[key] !== after[key])
+      .map((key) => `${humanize(key)}: ${humanize(before[key])} → ${humanize(after[key])}`);
+    return changes.join(" · ") || "No changes recorded";
+  }
+  if ("from" in details && "to" in details) {
+    return `${humanize(details.from)} → ${humanize(details.to)}`;
+  }
+  const entries = Object.entries(details).map(([key, value]) => {
+    const readable = typeof value === "boolean" ? (value ? "Yes" : "No") : humanize(value);
+    return `${humanize(key)}: ${readable}`;
+  });
+  return entries.join(" · ") || "No additional details";
+}
+
+function userLabel(user) {
+  return user?.username || user?.email || (user?.id != null ? `#${user.id}` : null);
+}
+
+async function loadUsers() {
+  const users = [];
+  const pageSize = 100;
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await request(`/admin/users?limit=${pageSize}&offset=${offset}`);
+    users.push(...page);
+    if (page.length < pageSize) return users;
+  }
+}
+
 async function loadAuditLogs() {
   const error = document.querySelector("#auditError");
   error.hidden = true;
   try {
-    const logs = await request("/admin/audit-logs?limit=50&offset=0");
+    const [logs, users] = await Promise.all([
+      request("/admin/audit-logs?limit=50&offset=0"),
+      loadUsers().catch(() => []),
+    ]);
+    const usersById = new Map(users.map((user) => [user.id, user]));
     const body = document.querySelector("#auditRows");
     body.replaceChildren();
     document.querySelector("#auditEmpty").hidden = logs.length > 0;
@@ -36,16 +79,25 @@ async function loadAuditLogs() {
         ? new Date(entry.created_at).toLocaleString()
         : "—";
       addCell(row, date);
-      addCell(row, entry.admin_id == null ? "Removed" : `#${entry.admin_id}`);
-      addCell(row, entry.action);
+      const admin = entry.admin_id == null ? null : usersById.get(entry.admin_id);
       addCell(
         row,
-        `${entry.entity_type || "Record"} #${entry.entity_id ?? "—"}`,
+        admin
+          ? userLabel(admin)
+          : entry.admin_id == null
+            ? "Removed"
+            : `#${entry.admin_id}`,
+      );
+      addCell(row, humanize(entry.action));
+      const affected = entry.entity_type === "user" ? usersById.get(entry.entity_id) : null;
+      addCell(
+        row,
+        affected
+          ? `${userLabel(affected)} (User)`
+          : `${humanize(entry.entity_type || "Record")} #${entry.entity_id ?? "—"}`,
       );
       const details = document.createElement("td");
-      const code = document.createElement("code");
-      code.textContent = JSON.stringify(entry.details ?? {});
-      details.appendChild(code);
+      details.textContent = describeDetails(entry.details);
       row.appendChild(details);
       body.appendChild(row);
     });
@@ -66,9 +118,7 @@ async function startPage() {
   }
   setCurrentUser(user);
   showUser(user);
-  document
-    .querySelector("#retryAudit")
-    .addEventListener("click", loadAuditLogs);
+  document.querySelector("#retryAudit").addEventListener("click", loadAuditLogs);
   await loadAuditLogs();
 }
 

@@ -1,4 +1,5 @@
 from sqlalchemy import delete, or_, select, update
+from datetime import UTC, datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import UserRole
@@ -35,6 +36,7 @@ class UserRepository:
         query = select(User)
         if role is not None:
             query = query.where(User.role == role)
+        query = query.where(User.is_deleted.is_(False))
         if is_active is not None:
             query = query.where(User.is_active.is_(is_active))
         if search:
@@ -58,3 +60,38 @@ class UserRepository:
         )
         await self.db.execute(delete(User).where(User.id == user.id))
         await self.db.flush()
+
+    async def deactivate(self, user: User) -> User:
+        user.is_active = False
+        await self.db.execute(update(RefreshToken).where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None)).values(revoked_at=datetime.now(UTC)))
+        await self.db.flush()
+        return user
+
+    async def anonymize_job_seeker(self, user: User) -> list[str]:
+        from app.models import Application, JobSeeker
+
+        seeker = await self.db.scalar(select(JobSeeker).where(JobSeeker.user_id == user.id).with_for_update())
+        if seeker is None:
+            raise ValueError("Job seeker profile not found")
+        applications = (await self.db.scalars(select(Application).where(Application.job_seeker_id == seeker.id))).all()
+        paths = [application.resume_path for application in applications if application.resume_path]
+        await self.db.execute(update(RefreshToken).where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None)).values(revoked_at=datetime.now(UTC)))
+        await self.db.execute(update(Application).where(Application.job_seeker_id == seeker.id).values(resume_filename="removed", resume_path="", job_seeker_id=None))
+        seeker.full_name = "Deleted applicant"
+        seeker.phone = "0000000000"
+        seeker.date_of_birth = None
+        seeker.qualification = "Removed"
+        seeker.specialization = None
+        seeker.experience_years = 0
+        seeker.current_company = None
+        seeker.current_designation = None
+        seeker.current_salary = 0
+        seeker.user_id = None
+        seeker.is_anonymized = True
+        user.username = f"deleted-{user.id}"
+        user.email = f"deleted-{user.id}@invalid.local"
+        user.password_hash = "!deleted!"
+        user.is_active = False
+        user.is_deleted = True
+        await self.db.flush()
+        return paths

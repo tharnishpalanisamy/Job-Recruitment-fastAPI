@@ -96,7 +96,7 @@ async def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    statement = select(User).where(User.id == user_id)
+    statement = select(User).where(User.id == user_id, User.is_deleted.is_(False))
 
     user = await db.scalar(statement)
     if user is None:

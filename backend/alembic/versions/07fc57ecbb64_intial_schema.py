@@ -1,8 +1,8 @@
-"""initial schema
+"""intial schema
 
-Revision ID: bf38b72334cc
+Revision ID: 07fc57ecbb64
 Revises: 
-Create Date: 2026-12-10 17:48:23.890415
+Create Date: 2026-12-15 12:45:16.247299
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'bf38b72334cc'
+revision: str = '07fc57ecbb64'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -27,15 +27,28 @@ def upgrade() -> None:
     sa.Column('email', sa.String(length=255), nullable=False),
     sa.Column('password_hash', sa.String(length=255), nullable=False),
     sa.Column('role', sa.Enum('user', 'admin', 'recruiter', 'job_seeker', name='user_role_enum'), nullable=False),
-    sa.Column('phone_number', sa.Integer(), nullable=True),
+    sa.Column('is_active', sa.Boolean(), server_default='true', nullable=False),
+    sa.Column('is_deleted', sa.Boolean(), server_default='false', nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_users_email'), 'users', ['email'], unique=True)
+    op.create_table('admin_audit_logs',
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('admin_id', sa.Integer(), nullable=True),
+    sa.Column('action', sa.String(length=80), nullable=False),
+    sa.Column('entity_type', sa.String(length=40), nullable=False),
+    sa.Column('entity_id', sa.Integer(), nullable=False),
+    sa.Column('details', sa.JSON(), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.ForeignKeyConstraint(['admin_id'], ['users.id'], ondelete='SET NULL'),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_index(op.f('ix_admin_audit_logs_created_at'), 'admin_audit_logs', ['created_at'], unique=False)
     op.create_table('job_seekers',
     sa.Column('id', sa.Integer(), nullable=False),
-    sa.Column('user_id', sa.Integer(), nullable=False),
+    sa.Column('user_id', sa.Integer(), nullable=True),
     sa.Column('full_name', sa.String(length=150), nullable=False),
     sa.Column('phone', sa.String(length=10), nullable=False),
     sa.Column('date_of_birth', sa.Date(), nullable=True),
@@ -45,10 +58,11 @@ def upgrade() -> None:
     sa.Column('current_company', sa.String(length=150), nullable=True),
     sa.Column('current_designation', sa.String(length=150), nullable=True),
     sa.Column('current_salary', sa.Integer(), nullable=False),
+    sa.Column('is_anonymized', sa.Boolean(), server_default='false', nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.CheckConstraint('experience_years >= 0', name='ck_job_seekers_experience_non_negative'),
-    sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['user_id'], ['users.id'], name='fk_job_seekers_user_id_users', ondelete='SET NULL'),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('user_id')
     )
@@ -90,7 +104,7 @@ def upgrade() -> None:
     op.create_index(op.f('ix_refresh_tokens_user_id'), 'refresh_tokens', ['user_id'], unique=False)
     op.create_table('applications',
     sa.Column('id', sa.Integer(), nullable=False),
-    sa.Column('job_seeker_id', sa.Integer(), nullable=False),
+    sa.Column('job_seeker_id', sa.Integer(), nullable=True),
     sa.Column('job_id', sa.Integer(), nullable=False),
     sa.Column('resume_filename', sa.String(length=255), nullable=False),
     sa.Column('resume_path', sa.String(length=500), nullable=False),
@@ -98,7 +112,7 @@ def upgrade() -> None:
     sa.Column('applied_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.ForeignKeyConstraint(['job_id'], ['jobs.id'], ondelete='CASCADE'),
-    sa.ForeignKeyConstraint(['job_seeker_id'], ['job_seekers.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['job_seeker_id'], ['job_seekers.id'], name='fk_applications_job_seeker_id_job_seekers', ondelete='SET NULL'),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('job_seeker_id', 'job_id', name='uq_job_seeker_job')
     )
@@ -118,6 +132,8 @@ def downgrade() -> None:
     op.drop_table('jobs')
     op.drop_index(op.f('ix_job_seekers_id'), table_name='job_seekers')
     op.drop_table('job_seekers')
+    op.drop_index(op.f('ix_admin_audit_logs_created_at'), table_name='admin_audit_logs')
+    op.drop_table('admin_audit_logs')
     op.drop_index(op.f('ix_users_email'), table_name='users')
     op.drop_table('users')
     # ### end Alembic commands ###

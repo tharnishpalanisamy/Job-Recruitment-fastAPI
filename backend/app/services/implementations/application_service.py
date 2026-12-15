@@ -136,16 +136,16 @@ class ApplicationService:
                 "id": app.id, "job_id": app.job_id, "job_seeker_id": app.job_seeker_id,
                 "resume_filename": app.resume_filename, "status": app.status,
                 "applied_at": app.applied_at,
-                "applicant_name": seeker.full_name if seeker else (person.username if person else "Applicant"),
-                "applicant_email": person.email if person else None,
-                "phone": seeker.phone if seeker else None,
-                "date_of_birth": seeker.date_of_birth if seeker else None,
-                "qualification": seeker.qualification if seeker else None,
-                "specialization": seeker.specialization if seeker else None,
-                "experience_years": float(seeker.experience_years) if seeker else None,
-                "current_company": seeker.current_company if seeker else None,
-                "current_designation": seeker.current_designation if seeker else None,
-                "current_salary": seeker.current_salary if seeker else None,
+                "applicant_name": seeker.full_name if seeker and not seeker.is_anonymized else "Applicant",
+                "applicant_email": person.email if person and not person.is_deleted else None,
+                "phone": seeker.phone if seeker and not seeker.is_anonymized else None,
+                "date_of_birth": seeker.date_of_birth if seeker and not seeker.is_anonymized else None,
+                "qualification": seeker.qualification if seeker and not seeker.is_anonymized else None,
+                "specialization": seeker.specialization if seeker and not seeker.is_anonymized else None,
+                "experience_years": float(seeker.experience_years) if seeker and not seeker.is_anonymized else None,
+                "current_company": seeker.current_company if seeker and not seeker.is_anonymized else None,
+                "current_designation": seeker.current_designation if seeker and not seeker.is_anonymized else None,
+                "current_salary": seeker.current_salary if seeker and not seeker.is_anonymized else None,
                 "job_title": job.title,
             }
             for app, job, seeker, person in result
@@ -170,22 +170,24 @@ class ApplicationService:
                 "id": app.id, "job_id": app.job_id, "job_seeker_id": app.job_seeker_id,
                 "resume_filename": app.resume_filename, "status": app.status,
                 "applied_at": app.applied_at,
-                "applicant_name": seeker.full_name if seeker else (person.username if person else "Applicant"),
-                "applicant_email": person.email if person else None,
-                "phone": seeker.phone if seeker else None,
-                "date_of_birth": seeker.date_of_birth if seeker else None,
-                "qualification": seeker.qualification if seeker else None,
-                "specialization": seeker.specialization if seeker else None,
-                "experience_years": float(seeker.experience_years) if seeker else None,
-                "current_company": seeker.current_company if seeker else None,
-                "current_designation": seeker.current_designation if seeker else None,
-                "current_salary": seeker.current_salary if seeker else None,
+                "applicant_name": seeker.full_name if seeker and not seeker.is_anonymized else "Applicant",
+                "applicant_email": person.email if person and not person.is_deleted else None,
+                "phone": seeker.phone if seeker and not seeker.is_anonymized else None,
+                "date_of_birth": seeker.date_of_birth if seeker and not seeker.is_anonymized else None,
+                "qualification": seeker.qualification if seeker and not seeker.is_anonymized else None,
+                "specialization": seeker.specialization if seeker and not seeker.is_anonymized else None,
+                "experience_years": float(seeker.experience_years) if seeker and not seeker.is_anonymized else None,
+                "current_company": seeker.current_company if seeker and not seeker.is_anonymized else None,
+                "current_designation": seeker.current_designation if seeker and not seeker.is_anonymized else None,
+                "current_salary": seeker.current_salary if seeker and not seeker.is_anonymized else None,
                 "job_title": job.title,
             }
             for app, job, seeker, person in result
         ]
     async def get_resume(self, user: User, application_id: int):
         app = await self.get_application_by_id(user, application_id)
+        if not app.resume_path:
+            raise ApplicationNotFoundException("Resume has been removed")
         path = Path(app.resume_path)
         if not path.is_file():
             raise ApplicationNotFoundException("Resume not found")

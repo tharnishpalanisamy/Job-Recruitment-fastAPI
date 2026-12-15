@@ -65,22 +65,23 @@ function makeRoleSelect(person) {
 function makeUserRow(person, currentAdminId) {
   const row = document.createElement("tr");
   const name = document.createElement("td");
-  name.textContent = person.username;
+  name.textContent = person.is_deleted ? "Deleted applicant" : person.username;
   row.appendChild(name);
   const email = document.createElement("td");
-  email.textContent = person.email;
+  email.textContent = person.is_deleted ? "Removed" : person.email;
   row.appendChild(email);
   const role = document.createElement("td");
-  role.appendChild(makeRoleSelect(person));
+  role.textContent = person.is_deleted ? "Job seeker (deleted)" : "";
+  if (!person.is_deleted) role.appendChild(makeRoleSelect(person));
   row.appendChild(role);
 
   const account = document.createElement("td");
   const active = document.createElement("button");
   active.type = "button";
   active.className = `btn btn-sm ${person.is_active ? "btn-outline-warning" : "btn-outline-success"}`;
-  active.textContent = person.is_active ? "Deactivate" : "Reactivate";
+  active.textContent = person.is_active ? "Deactivate" : "Restore";
   const isCurrentAdmin = person.id === currentAdminId;
-  if (isCurrentAdmin && person.is_active) {
+  if ((isCurrentAdmin && person.is_active) || person.is_deleted) {
     active.disabled = true;
     active.title = "You cannot deactivate your own account";
     active.setAttribute("aria-label", "You cannot deactivate your own account");
@@ -89,7 +90,7 @@ function makeUserRow(person, currentAdminId) {
     if (person.is_active) {
       const result = await Swal.fire({
         title: "Deactivate this account?",
-        text: "The user will lose access immediately.",
+        text: "The job seeker will lose access immediately and all active refresh sessions will be revoked. Their profile and applications will be preserved.",
         icon: "warning",
         showCancelButton: true,
         confirmButtonText: "Deactivate",
@@ -101,13 +102,17 @@ function makeUserRow(person, currentAdminId) {
     }
     active.disabled = true;
     try {
-      await request(`/admin/users/${person.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ is_active: !person.is_active }),
-      });
+      if (person.role === "job_seeker") {
+        await request(`/admin/job-seekers/${person.id}/${person.is_active ? "deactivate" : "restore"}`, { method: "POST" });
+      } else {
+        await request(`/admin/users/${person.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ is_active: !person.is_active }),
+        });
+      }
       await Swal.fire({
-        title: person.is_active ? "Account deactivated" : "Account reactivated",
+        title: person.is_active ? "Account deactivated" : "Account restored",
         icon: "success",
         timer: 1600,
         showConfirmButton: false,
@@ -118,7 +123,10 @@ function makeUserRow(person, currentAdminId) {
       active.disabled = false;
     }
   });
-  account.appendChild(active);
+  const status = document.createElement("span");
+  status.className = `badge ${person.is_deleted ? "text-bg-secondary" : person.is_active ? "text-bg-success" : "text-bg-warning"} ms-2`;
+  status.textContent = person.is_deleted ? "Deleted" : person.is_active ? "Active" : "Deactivated";
+  account.append(active, status);
   row.appendChild(account);
 
   const created = document.createElement("td");
@@ -129,11 +137,11 @@ function makeUserRow(person, currentAdminId) {
   remove.type = "button";
   remove.className = "btn btn-sm btn-outline-danger";
   remove.textContent = "Delete";
-  remove.disabled = person.id === currentAdminId;
+  remove.disabled = person.id === currentAdminId || person.role !== "job_seeker" || person.is_deleted;
   remove.addEventListener("click", async () => {
     const result = await Swal.fire({
-      title: "Delete this account?",
-      text: "This cannot be undone.",
+      title: "Anonymize and delete this job seeker?",
+      text: "This cannot be undone. The account will be deactivated, refresh sessions revoked, profile details anonymized, application history retained without applicant identity, and stored resumes removed.",
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Delete account",
@@ -144,7 +152,7 @@ function makeUserRow(person, currentAdminId) {
     if (!result.isConfirmed) return;
     remove.disabled = true;
     try {
-      await request(`/admin/users/${person.id}`, { method: "DELETE" });
+      await request(`/admin/job-seekers/${person.id}`, { method: "DELETE" });
       await Swal.fire({
         title: "Account deleted",
         icon: "success",
@@ -221,14 +229,15 @@ async function startPage() {
   const searchField = document.querySelector("#userSearch");
   const roleField = document.querySelector("#userRoleFilter");
   const statusField = document.querySelector("#userStatusFilter");
-  searchField.addEventListener("input", () => {
-    search = searchField.value.trim();
-  });
   roleField.addEventListener("change", () => {
     roleFilter = roleField.value;
+    page = 0;
+    loadUsers();
   });
   statusField.addEventListener("change", () => {
     statusFilter = statusField.value;
+    page = 0;
+    loadUsers();
   });
   document.querySelector("#userFilters").addEventListener("submit", (event) => {
     event.preventDefault();

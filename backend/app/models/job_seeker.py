@@ -32,9 +32,9 @@ class JobSeeker(Base):
         index=True,
     )
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        ForeignKey("users.id", ondelete="SET NULL", name="fk_job_seekers_user_id_users"),
         unique=True,
-        nullable=False,
+        nullable=True,
     )
 
     full_name: Mapped[str] = mapped_column(
@@ -78,6 +78,8 @@ class JobSeeker(Base):
     )
 
     current_salary: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    is_anonymized: Mapped[bool] = mapped_column(default=False, nullable=False, server_default="false")
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

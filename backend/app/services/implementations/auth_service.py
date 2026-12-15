@@ -29,14 +29,14 @@ class AuthService:
     async def authenticate_user(self, user_data: UserCreate) -> dict[str, str | User]:
         user = await self.user_repository.get_by_email(user_data.email)
 
-        if not user:
+        if not user or getattr(user, "is_deleted", False):
             raise InvalidCredentialsException("Invalid username or password ")
 
         authenticated = verify_password(user_data.password, user.password_hash)
 
         if not authenticated:
             raise InvalidCredentialsException("Invalid username or password ")
-        if not user.is_active:
+        if not getattr(user, "is_active", True):
             raise InvalidCredentialsException("This account has been deactivated")
 
         access_token = create_access_token(user.id, user.role)

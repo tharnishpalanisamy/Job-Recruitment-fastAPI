@@ -147,9 +147,11 @@ body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 Manrope,Int
 .filter-actions{display:flex;gap:8px;justify-content:flex-end}
 .user-filter-primary{grid-template-columns:minmax(220px,1.4fr) minmax(160px,.8fr) minmax(180px,.8fr) auto}
 .user-filter-primary .filter-actions{align-self:end}
+.user-filter-primary .filter-actions .btn{min-height:40px}
 .job-filters .search-wrap{padding-bottom:0}
 .job-filters .search-wrap input{height:40px}
 @media(max-width:1050px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:27px 22px}}
 @media(max-width:900px){.filter-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-primary .search-wrap{grid-column:1/-1}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.user-filter-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.user-filter-primary .filter-actions{grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .2s ease}.sidebar.open{transform:translateX(0)}.sidebar-scrim.open{display:block;position:fixed;inset:0;background:rgba(41,43,41,.42);z-index:20}.main-column{margin-left:0}.topbar{padding:0 16px}.menu-toggle{display:grid;margin-right:8px}.content{padding:23px 15px 40px}.job-grid{grid-template-columns:1fr}.topbar-user>span:last-child{display:none}}
 @media(max-width:480px){.stat-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-card{padding:14px}.stat-value{font-size:22px}.page-heading h1{font-size:24px}.form-grid,.profile-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.filter-primary,.filter-grid{grid-template-columns:1fr}.filter-primary .search-wrap{grid-column:auto}.filter-actions{justify-content:stretch}.filter-actions .btn{flex:1}.panel{padding:16px}}
