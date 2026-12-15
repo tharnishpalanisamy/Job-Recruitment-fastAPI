@@ -24,7 +24,7 @@ These are the main tools used in the project:
 12. Git and GitHub - source control and project hosting.
 13. Swagger UI - interactive API documentation served by FastAPI.
 
-# Backend
+# Frontend
 1. Html - Used to define or create the skeleton of the project 
 2. CSS - Used for styling 
 3. Bootstrap - Frontend CSS Framework for styling  
@@ -320,9 +320,9 @@ All application routes are mounted under `/api/v1`. FastAPI serves Swagger UI at
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | POST | `/api/v1/auth/signup` | Public | Register a `USER` account |
-| POST | `/api/v1/auth/login` | Public | Authenticate and return access and refresh tokens |
-| POST | `/api/v1/auth/refresh` | Refresh token supplied in request body | Rotate refresh token and issue a new access token |
-| POST | `/api/v1/auth/logout` | Refresh token supplied in request body | Revoke the supplied refresh token |
+| POST | `/api/v1/auth/login` | Public | Authenticate, return an access token, and set the refresh token in an HttpOnly cookie |
+| POST | `/api/v1/auth/refresh` | Refresh token in the HttpOnly cookie (request-body token is also accepted for compatibility) | Rotate refresh token and issue a new access token; set the replacement cookie |
+| POST | `/api/v1/auth/logout` | Refresh token in the HttpOnly cookie (request-body token is also accepted for compatibility) | Revoke the refresh token and clear the cookie |
 
 Signup accepts `username`, `email`, and `password`. The request does not allow a caller to choose an account role.
 
@@ -330,7 +330,7 @@ Signup accepts `username`, `email`, and `password`. The request does not allow a
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/v1/job-seekers/create` | Account with `JOB_SEEKER` role | Create profile |
+| POST | `/api/v1/job-seekers/create` | Authenticated `USER` account | Create profile and assign the `JOB_SEEKER` role |
 | GET | `/api/v1/job-seekers/me` | Job seeker | Get own profile |
 | PATCH | `/api/v1/job-seekers/me` | Job seeker | Update own profile |
 | DELETE | `/api/v1/job-seekers/me` | Job seeker | Delete own profile |
@@ -359,6 +359,7 @@ The profile creation route is available to accounts with the `USER` role and ass
 | GET | `/api/v1/application/{application_id}` | Job seeker, recruiter, or admin | Get application details, subject to ownership checks for job seekers and recruiters |
 | DELETE | `/api/v1/application/{application_id}` | Job seeker, recruiter, or admin | Delete an application, subject to role and ownership rules |
 | PATCH | `/api/v1/application/{application_id}/update_resume` | Job seeker | Replace resume while application is still `APPLIED` |
+| GET | `/api/v1/application/{application_id}/resume` | Job seeker, recruiter, or admin | Retrieve the resume, subject to application ownership checks for job seekers and recruiters; PDFs are served inline, while DOC/DOCX files download as attachments |
 | PATCH | `/api/v1/application/{application_id}/status?status={status}` | Recruiter or admin | Update status using allowed transition rules; recruiters must own the job, admins can manage all jobs |
 
 | GET | `/api/v1/dashboard/admin/stats` | Admin | Platform totals for users, jobs, and applications |
@@ -368,16 +369,16 @@ The profile creation route is available to accounts with the `USER` role and ass
 | DELETE | `/api/v1/admin/users/{user_id}` | Admin | Delete an account without linked recruitment records |
 | GET | `/api/v1/admin/audit-logs` | Admin | Review recent admin actions |
 
-The detailed recruiter/admin application list response includes applicant and job details. Resume files are available through the application resume endpoint and are subject to ownership checks for recruiters and job seekers.
+The detailed recruiter/admin application list response includes applicant and job details. Resume access is checked against the application: job seekers can access their own application resumes, recruiters can access resumes for their own jobs, and admins can access all resumes.
 
 
 # 8. Authentication Flow
 
 A user signs up with a username, email address, and password. The password is hashed before it is stored. Public signup assigns the `user` role; the signup request cannot set a role.
 
-On login, the API verifies the password and returns a short-lived JWT access token and a refresh token. Protected routes expect the access token in the `Authorization: Bearer <token>` header. The token contains the user ID and role. Admins can deactivate an account; inactive accounts cannot log in or use protected routes.
+On login, the API verifies the password, returns a short-lived JWT access token, and sets the refresh token in an HttpOnly cookie. Protected routes expect the access token in the `Authorization: Bearer <token>` header. The token contains the user ID and role. Admins can deactivate an account; inactive accounts cannot log in or use protected routes.
 
-Refresh tokens are generated randomly. The database stores only their SHA-256 hashes, along with expiry and revocation details. Refreshing rotates the token: the old token is revoked and linked to its replacement. Reuse of a revoked token revokes the user's remaining refresh tokens. Logging out revokes the supplied refresh token; an already issued access token remains usable until it expires.
+Refresh tokens are generated randomly and sent in an HttpOnly cookie on login. The database stores only their SHA-256 hashes, along with expiry and revocation details. Refresh and logout use the cookie; for compatibility, both endpoints also accept a refresh token in the request body. Refreshing rotates the token, revokes the old one, and sets the replacement cookie. Reuse of a revoked token revokes the user's remaining refresh tokens. Logging out revokes the refresh token and clears the cookie; an already issued access token remains usable until it expires.
 
 The role table below summarizes route access at a high level. Resource ownership checks also apply in some service methods, as described in Sections 5 and 7.
 
@@ -455,10 +456,10 @@ Integration tests use an async SQLAlchemy session configured from `TEST_DATABASE
 
 ## 10.3 Test Execution
 
-Run the complete test suite from the project root with:
+Run the complete test suite from the `backend` directory with its virtual environment active:
 
-```powershell
-.venv\Scripts\python.exe -m pytest -q
+```bash
+python -m pytest -q
 ```
 
 The integration-test fixture uses `TEST_DATABASE_URL` and creates and drops the mapped tables for each test. Configure it to point to a dedicated test database before running the suite.
@@ -488,7 +489,7 @@ The steps below set up the API on a local machine. The database and mail setting
 
 ```bash
 git clone https://github.com/tharnishpalanisamy/Job-Recruitment-fastAPI.git
-cd Job-Recruitment-fastAPI
+cd Job-Recruitment-fastAPI\backend
 ```
 
 ## 11.3 Create a Virtual Environment
@@ -519,7 +520,7 @@ python -m pip install -r requirements.txt
 
 ## 11.5 Database and Environment Configuration
 
-Create a PostgreSQL database for the application and a separate database for tests. Copy `.env.example` to `.env` (`cp .env.example .env` on Linux/macOS, or `Copy-Item .env.example .env` in PowerShell), then fill in the required values. The test fixtures create and drop the mapped tables in `TEST_DATABASE_URL`, so it must point to a disposable test database rather than the application database.
+From the `backend` directory, create a PostgreSQL database for the application and a separate database for tests. Copy `.env.example` to `.env` (`cp .env.example .env` on Linux/macOS, or `Copy-Item .env.example .env` in PowerShell), then fill in the required values. The test fixtures create and drop the mapped tables in `TEST_DATABASE_URL`, so it must point to a disposable test database rather than the application database.
 
 The settings used by the application include:
 
@@ -560,7 +561,7 @@ RECRUITER_PASSWORD=Recuiter@2005
 
 ## 11.6 Run Database Migrations
 
-From the project root, apply the schema migrations to the application database:
+From the `backend` directory, apply the schema migrations to the application database:
 
 ```bash
 alembic upgrade head
@@ -580,7 +581,7 @@ Set `ADMIN_EMAIL`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD`, and/or
 `RECRUITER_EMAIL`, `RECRUITER_USERNAME`, and `RECRUITER_PASSWORD` in `.env`.
 Use passwords that satisfy the account password validation rules.
 
-Run the relevant script from the project root:
+Run the relevant script from the `backend` directory:
 
 ```bash
 python -m app.scripts.create_admin
@@ -598,7 +599,7 @@ account with the configured role and credentials.
 
 ## 11.10 Run Tests
 
-With the virtual environment active and `TEST_DATABASE_URL` pointing to the test database, run `python -m pytest -q`. See Section 10 for the test inventory and the last recorded result.
+From the `backend` directory, with its virtual environment active and `TEST_DATABASE_URL` pointing to the test database, run `python -m pytest -q`. See Section 10 for the test inventory and the last recorded result.
 
 # 12. Conclusion
 
