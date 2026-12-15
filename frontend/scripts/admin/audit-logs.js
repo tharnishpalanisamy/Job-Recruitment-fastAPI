@@ -34,7 +34,7 @@ function describeDetails(details) {
     const changes = Object.keys(after)
       .filter((key) => before[key] !== after[key])
       .map((key) => `${humanize(key)}: ${humanize(before[key])} → ${humanize(after[key])}`);
-    return changes.join(" · ") || "No changes recorded";
+    return changes.join(" · ") || "Account updated; submitted values match the existing details.";
   }
   if ("from" in details && "to" in details) {
     return `${humanize(details.from)} → ${humanize(details.to)}`;
@@ -43,7 +43,25 @@ function describeDetails(details) {
     const readable = typeof value === "boolean" ? (value ? "Yes" : "No") : humanize(value);
     return `${humanize(key)}: ${readable}`;
   });
-  return entries.join(" · ") || "No additional details";
+  return entries.join(" · ") || "No extra information was saved for this action.";
+}
+
+function actionSummary(entry, affected) {
+  const who = affected ? userLabel(affected) : `${humanize(entry.entity_type || "Record")} #${entry.entity_id ?? "—"}`;
+  const details = entry.details && typeof entry.details === "object" ? entry.details : {};
+  switch (entry.action) {
+    case "user.created": return `Created account for ${details.email || who} with the ${humanize(details.role || "user")} role.`;
+    case "user.updated": return `Updated account details for ${who}.`;
+    case "user.deleted": return `Deleted account ${details.email || who} (${humanize(details.role || "user")}).`;
+    case "job_seeker.deactivated": return `Deactivated job seeker account ${who}.`;
+    case "job_seeker.restored": return `Restored job seeker account ${who}.`;
+    case "job_seeker.deleted": return `Deleted job seeker account ${who}; related applications were anonymized and resumes removed.`;
+    case "job.created": return `Created job posting “${details.title || who}”.`;
+    case "job.updated": return `Updated job posting “${details.title || who}”.`;
+    case "job.deleted": return `Deleted job posting “${details.title || who}”.`;
+    case "application.status_changed": return `Changed application status from ${humanize(details.from)} to ${humanize(details.to)}.`;
+    default: return `${humanize(entry.action)} for ${who}.`;
+  }
 }
 
 function userLabel(user) {
@@ -97,7 +115,15 @@ async function loadAuditLogs() {
           : `${humanize(entry.entity_type || "Record")} #${entry.entity_id ?? "—"}`,
       );
       const details = document.createElement("td");
-      details.textContent = describeDetails(entry.details);
+      const summary = document.createElement("div");
+      summary.textContent = actionSummary(entry, affected);
+      details.appendChild(summary);
+      const detailText = describeDetails(entry.details);
+      if (detailText !== "No extra information was saved for this action.") {
+        const extra = document.createElement("small");
+        extra.textContent = detailText;
+        details.appendChild(extra);
+      }
       row.appendChild(details);
       body.appendChild(row);
     });

@@ -505,6 +505,13 @@ body {
   background: var(--red);
   border-color: var(--red);
 }
+.btn.restricted-action:disabled {
+  color: #777b82;
+  background: #eceef1;
+  border-color: #c9cdd3;
+  opacity: 1;
+  cursor: not-allowed;
+}
 .empty-state,
 .loading-state,
 .error-state {

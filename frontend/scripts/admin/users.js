@@ -90,7 +90,7 @@ function makeUserRow(person, currentAdminId) {
     if (person.is_active) {
       const result = await Swal.fire({
         title: "Deactivate this account?",
-        text: "The job seeker will lose access immediately and all active refresh sessions will be revoked. Their profile and applications will be preserved.",
+        text: "This account will be deactivated and the user will lose access until it is restored.",
         icon: "warning",
         showCancelButton: true,
         confirmButtonText: "Deactivate",
@@ -138,10 +138,19 @@ function makeUserRow(person, currentAdminId) {
   remove.className = "btn btn-sm btn-outline-danger";
   remove.textContent = "Delete";
   remove.disabled = person.id === currentAdminId || person.role !== "job_seeker" || person.is_deleted;
+  if (remove.disabled) {
+    remove.classList.add("restricted-action");
+    remove.title = person.is_deleted
+      ? "Deleted accounts cannot be deleted again"
+      : person.id === currentAdminId
+        ? "You cannot delete your own account"
+        : "Only job seeker accounts can be deleted here";
+    remove.setAttribute("aria-label", remove.title);
+  }
   remove.addEventListener("click", async () => {
     const result = await Swal.fire({
       title: "Anonymize and delete this job seeker?",
-      text: "This cannot be undone. The account will be deactivated, refresh sessions revoked, profile details anonymized, application history retained without applicant identity, and stored resumes removed.",
+      text: "This permanently deletes the job seeker's account. Their personal details and saved resumes will be removed. Their applications will remain, but won't show who submitted them. This cannot be undone.",
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Delete account",
