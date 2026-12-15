@@ -110,7 +110,9 @@
               </div>
             </form>
             <div class="empty-state" id="applicationsEmpty" hidden>
-              No applications found. Try changing your filters.
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <strong>No applications found</strong>
+              <span>Try changing your filters to see more results.</span>
             </div>
             <div class="table-wrap" id="applicationsTable">
               <table class="table">
@@ -136,6 +138,7 @@
             <div
               class="d-flex justify-content-center mt-3"
               id="retryApplicationsRow"
+              hidden
             >
               <button
                 class="btn btn-outline-primary"
@@ -145,7 +148,7 @@
                 Try again
               </button>
             </div>
-            <div class="pagination-row">
+            <div class="pagination-row" id="applicationPagination">
               <span id="applicationPageSummary">Loading…</span>
               <div class="d-flex gap-2">
                 <button

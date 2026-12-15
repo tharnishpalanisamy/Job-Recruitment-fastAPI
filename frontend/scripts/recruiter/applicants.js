@@ -96,6 +96,7 @@ function renderApplications() {
   body.replaceChildren();
   emptyState.hidden = applications.length > 0;
   document.querySelector("#applicantTable").hidden = applications.length === 0;
+  document.querySelector("#applicantPagination").hidden = applications.length === 0;
 
   applications.forEach((application) => {
     const row = document.createElement("tr");

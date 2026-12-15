@@ -112,8 +112,14 @@ function renderJobs(jobs) {
   if (!jobs.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent =
-      "No matching jobs. Try changing your filters or create a job posting.";
+    const icon = document.createElement("i");
+    icon.className = "bi bi-briefcase";
+    icon.setAttribute("aria-hidden", "true");
+    const title = document.createElement("strong");
+    title.textContent = "No matching jobs";
+    const detail = document.createElement("span");
+    detail.textContent = "Try changing your filters or create a job posting.";
+    empty.append(icon, title, detail);
     list.appendChild(empty);
     return;
   }

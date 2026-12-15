@@ -114,7 +114,9 @@
             </form>
             <div id="applicantResults" aria-busy="true">
               <div class="empty-state" id="applicantsEmpty" hidden>
-                No applicants found. Try adjusting your search or filters.
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <strong>No applicants found</strong>
+                <span>Try adjusting your search or filters.</span>
               </div>
               <div class="table-wrap" id="applicantTable">
                 <table class="table">
@@ -152,7 +154,7 @@
                 Try again
               </button>
             </div>
-            <div class="pagination-row">
+            <div class="pagination-row" id="applicantPagination">
               <span id="applicantPageSummary">Loading…</span>
               <div class="d-flex gap-2">
                 <button

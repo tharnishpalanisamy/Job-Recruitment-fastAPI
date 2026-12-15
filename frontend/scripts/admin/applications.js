@@ -109,6 +109,8 @@ function renderApplications() {
   document.querySelector("#applicationsEmpty").hidden = applications.length > 0;
   document.querySelector("#applicationsTable").hidden =
     applications.length === 0;
+  document.querySelector("#applicationPagination").hidden =
+    applications.length === 0;
 
   applications.forEach((application) => {
     const row = document.createElement("tr");
@@ -291,6 +293,7 @@ async function loadApplications() {
 
 async function startPage() {
   await window.hiretrackComponentsReady;
+  document.querySelector("#retryApplicationsRow").hidden = true;
   const storedUser = requireRole(["admin"]);
   if (!storedUser) return;
   const user = await request("/auth/me");
@@ -342,5 +345,6 @@ startPage().catch((error) => {
   if (alert) {
     alert.textContent = error.message || "Could not load applications.";
     alert.hidden = false;
+    document.querySelector("#retryApplicationsRow").hidden = false;
   }
 });

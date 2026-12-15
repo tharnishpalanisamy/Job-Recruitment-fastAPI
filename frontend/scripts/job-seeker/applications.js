@@ -67,7 +67,9 @@ function renderApplications(applications) {
 async function loadApplications() {
   const error = document.querySelector("#applicationsError");
   const retry = document.querySelector("#retryApplications");
+  const retryRow = document.querySelector("#retryApplicationsRow");
   error.hidden = true;
+  retryRow.hidden = true;
   retry.disabled = true;
   document.querySelector("#applicationsLoading").hidden = false;
   document.querySelector("#applicationsTable").hidden = true;
@@ -79,6 +81,7 @@ async function loadApplications() {
     error.textContent =
       requestError.message || "Could not load your applications.";
     error.hidden = false;
+    retryRow.hidden = false;
   } finally {
     document.querySelector("#applicationsLoading").hidden = true;
     retry.disabled = false;

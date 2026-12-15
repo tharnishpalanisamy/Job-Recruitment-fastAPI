@@ -24,10 +24,11 @@ async def list_users(
     repository: Annotated[UserRepositoryProtocol, Depends(get_user_repository)],
     search: str | None = Query(default=None, max_length=150),
     role: UserRole | None = None,
+    is_active: bool | None = None,
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
-    return await repository.list_users(limit, offset, search, role)
+    return await repository.list_users(limit, offset, search, role, is_active)
 
 
 @router.post("/users", response_model=UserResponse, status_code=status.HTTP_201_CREATED)

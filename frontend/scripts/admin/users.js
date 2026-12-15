@@ -6,6 +6,7 @@ const pageSize = 20;
 let page = 0;
 let search = "";
 let roleFilter = "";
+let statusFilter = "";
 
 function showUser(user) {
   const name = user.username || user.email || "Account";
@@ -78,6 +79,12 @@ function makeUserRow(person, currentAdminId) {
   active.type = "button";
   active.className = `btn btn-sm ${person.is_active ? "btn-outline-warning" : "btn-outline-success"}`;
   active.textContent = person.is_active ? "Deactivate" : "Reactivate";
+  const isCurrentAdmin = person.id === currentAdminId;
+  if (isCurrentAdmin && person.is_active) {
+    active.disabled = true;
+    active.title = "You cannot deactivate your own account";
+    active.setAttribute("aria-label", "You cannot deactivate your own account");
+  }
   active.addEventListener("click", async () => {
     if (person.is_active) {
       const result = await Swal.fire({
@@ -186,6 +193,7 @@ async function loadUsers() {
   });
   if (search) query.set("search", search);
   if (roleFilter) query.set("role", roleFilter);
+  if (statusFilter) query.set("is_active", statusFilter);
   try {
     const users = await request(`/admin/users?${query}`);
     renderUsers(
@@ -212,16 +220,21 @@ async function startPage() {
 
   const searchField = document.querySelector("#userSearch");
   const roleField = document.querySelector("#userRoleFilter");
+  const statusField = document.querySelector("#userStatusFilter");
   searchField.addEventListener("input", () => {
     search = searchField.value.trim();
   });
   roleField.addEventListener("change", () => {
     roleFilter = roleField.value;
   });
+  statusField.addEventListener("change", () => {
+    statusFilter = statusField.value;
+  });
   document.querySelector("#userFilters").addEventListener("submit", (event) => {
     event.preventDefault();
     search = searchField.value.trim();
     roleFilter = roleField.value;
+    statusFilter = statusField.value;
     page = 0;
     loadUsers();
   });

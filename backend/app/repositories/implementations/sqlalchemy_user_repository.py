@@ -31,10 +31,12 @@ class UserRepository:
         result = await self.db.execute(query)
         return result.scalar_one_or_none()
 
-    async def list_users(self, limit: int, offset: int, search: str | None = None, role: UserRole | None = None) -> list[User]:
+    async def list_users(self, limit: int, offset: int, search: str | None = None, role: UserRole | None = None, is_active: bool | None = None) -> list[User]:
         query = select(User)
         if role is not None:
             query = query.where(User.role == role)
+        if is_active is not None:
+            query = query.where(User.is_active.is_(is_active))
         if search:
             term = f"%{search.strip()}%"
             query = query.where(or_(User.username.ilike(term), User.email.ilike(term)))

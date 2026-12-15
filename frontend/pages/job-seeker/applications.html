@@ -43,13 +43,6 @@
           <section class="panel" aria-labelledby="applicationsHeading">
             <div class="panel-head">
               <h2 id="applicationsHeading">Application records</h2>
-              <button
-                class="btn btn-sm btn-outline-primary"
-                id="retryApplications"
-                type="button"
-              >
-                Refresh
-              </button>
             </div>
             <div class="loading-state" id="applicationsLoading">
               Loading your applications…
@@ -73,6 +66,19 @@
                 </thead>
                 <tbody id="applicationRows"></tbody>
               </table>
+            </div>
+            <div
+              class="d-flex justify-content-center mt-3"
+              id="retryApplicationsRow"
+              hidden
+            >
+              <button
+                class="btn btn-outline-primary"
+                id="retryApplications"
+                type="button"
+              >
+                Try again
+              </button>
             </div>
           </section>
         </main>
