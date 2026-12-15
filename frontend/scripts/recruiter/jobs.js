@@ -110,6 +110,7 @@ function renderJobs(jobs) {
   const list = document.querySelector("#jobResults");
   list.replaceChildren();
   if (!jobs.length) {
+    list.classList.add("has-empty-state");
     const empty = document.createElement("div");
     empty.className = "empty-state";
     const icon = document.createElement("i");
@@ -123,6 +124,7 @@ function renderJobs(jobs) {
     list.appendChild(empty);
     return;
   }
+  list.classList.remove("has-empty-state");
   jobs.forEach((job) => list.appendChild(makeJobCard(job)));
 }
 

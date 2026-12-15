@@ -79,7 +79,9 @@ function renderEmptyResults() {
   const detail = document.createElement("span");
   detail.textContent = "Try changing your search or filters.";
   empty.append(icon, title, detail);
-  document.querySelector("#jobResults").replaceChildren(empty);
+  const results = document.querySelector("#jobResults");
+  results.classList.add("has-empty-state");
+  results.replaceChildren(empty);
 }
 
 function renderJobs(jobs) {
@@ -89,6 +91,7 @@ function renderJobs(jobs) {
     renderEmptyResults();
     return;
   }
+  results.classList.remove("has-empty-state");
 
   jobs.forEach((job) => {
     const card = document.createElement("article");

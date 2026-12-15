@@ -78,6 +78,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 Manrope,Int
 .search-wrap i{position:absolute;left:12px;top:12px;color:var(--muted-soft)}
 .search-wrap input{padding-left:34px}
 .job-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.job-grid.has-empty-state{display:flex;justify-content:center}
 .job-card{padding:19px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .job-card:hover{border-color:#D8C6BC;box-shadow:0 6px 18px rgba(41,43,41,.05)}
 .job-card-top{display:flex;align-items:flex-start;gap:12px}
@@ -146,8 +147,23 @@ body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 Manrope,Int
 .filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:14px}
 .filter-actions{display:flex;gap:8px;justify-content:flex-end}
 .user-filter-primary{grid-template-columns:minmax(220px,1.4fr) minmax(160px,.8fr) minmax(180px,.8fr) auto}
-.user-filter-primary .filter-actions{align-self:end}
-.user-filter-primary .filter-actions .btn{min-height:40px}
+.user-filter-primary .filter-actions{align-self:end;justify-content:flex-end}
+.user-filter-primary .filter-actions .btn{min-height:40px;white-space:nowrap}
+.users-table{min-width:900px;table-layout:fixed}
+.users-table th:nth-child(1),.users-table td:nth-child(1){width:16%}
+.users-table th:nth-child(2),.users-table td:nth-child(2){width:25%}
+.users-table th:nth-child(3),.users-table td:nth-child(3){width:19%}
+.users-table th:nth-child(4),.users-table td:nth-child(4){width:22%}
+.users-table th:nth-child(5),.users-table td:nth-child(5){width:13%}
+.users-table th:nth-child(6),.users-table td:nth-child(6){width:105px}
+.users-table td:nth-child(2){overflow-wrap:anywhere}
+.users-table td:nth-child(4){white-space:nowrap}
+.users-table tbody td{background:#fff;border-color:var(--line)}
+.users-table tbody tr:hover td{background:#FCFBF8}
+.users-table td:nth-child(4) .btn{margin-right:8px}
+.users-table td:nth-child(4) .badge{vertical-align:middle}
+.users-table td:nth-child(4) .text-bg-warning{background:var(--warning-wash)!important;color:var(--warning)!important}
+.users-table td:nth-child(4) .btn:disabled,.users-table td:nth-child(4) .btn.disabled{color:#77766F;background:#F0EEE8;border-color:#D8D2C7;opacity:1}
 .job-filters .search-wrap{padding-bottom:0}
 .job-filters .search-wrap input{height:40px}
 @media(max-width:1050px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:27px 22px}}

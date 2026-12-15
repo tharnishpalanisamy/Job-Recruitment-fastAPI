@@ -19,7 +19,7 @@ const ROLE_PAGES = {
     ["overview", "dashboard.html", "Overview", "grid"],
     ["jobs", "jobs.html", "Jobs", "briefcase"],
     ["applicants", "applicants.html", "Applicants", "people"],
-    ["profile", "profile.html", "Company / profile", "person"],
+    ["profile", "profile.html", "Profile", "person"],
   ],
   admin: [
     ["overview", "dashboard.html", "Overview", "grid"],

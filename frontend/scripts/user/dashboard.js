@@ -73,7 +73,9 @@ function showEmptyJobs() {
   detail.textContent = "New job postings will appear here.";
 
   empty.append(icon, title, detail);
-  document.querySelector("#recentJobs").replaceChildren(empty);
+  const list = document.querySelector("#recentJobs");
+  list.classList.add("has-empty-state");
+  list.replaceChildren(empty);
 }
 
 function renderJobs(jobs) {
@@ -84,6 +86,7 @@ function renderJobs(jobs) {
     showEmptyJobs();
     return;
   }
+  jobList.classList.remove("has-empty-state");
 
   jobs.slice(0, 4).forEach((job) => {
     const card = document.createElement("article");

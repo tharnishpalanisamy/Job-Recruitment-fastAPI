@@ -65,6 +65,7 @@ function addMeta(container, iconName, value) {
 function renderJobs(jobs) {
   const results = document.querySelector("#jobResults");
   if (!jobs.length) {
+    results.classList.add("has-empty-state");
     const empty = document.createElement("div");
     empty.className = "empty-state";
     const icon = document.createElement("i");
@@ -78,6 +79,7 @@ function renderJobs(jobs) {
     results.replaceChildren(empty);
     return;
   }
+  results.classList.remove("has-empty-state");
   results.replaceChildren(
     ...jobs.map((job) => {
       const card = document.createElement("article");
